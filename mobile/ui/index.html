@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>SBW Player</title><link rel="stylesheet" href="ui.css">
+<script defer src="index-data.js"></script><script defer src="visualizer.js"></script><script defer src="ui.js"></script></head>
+<body>
+<header><img src="player-192.png" alt="">SBW Player<button data-do="info" id="about">About</button></header>
+<main>
+<section id="home">
+<div id="hero"><img id="front" alt=""><div><small id="source">ON DEVICE</small><h1 id="title"></h1><span>XALPHYN</span>
+<button data-do="visual" id="enter">Visualizer ↗</button></div></div>
+<nav><button data-tab="Music">Music</button><button data-tab="Favorites">Favorites</button><button data-tab="People">People</button><button data-tab="Wiki">Wiki</button></nav>
+<input type="search" id="search" placeholder="Search the library" aria-label="Search the library">
+<div id="count"></div><div id="rows"></div>
+</section><section id="reader" hidden></section></main>
+<section id="visual" hidden><canvas></canvas><button data-do="close">↓ Library</button><button id="motion" data-do="motion">Pause motion</button><h2 id="label"></h2></section>
+<footer>
+<div class="bar"><button data-do="details" id="now"></button><span id="time">0:00</span></div>
+<input type="range" min="0" step="1" value="0" id="seek" aria-label="Seek">
+<div class="bar controls"><button data-do="shuffle" id="shuffle">Shuffle</button><button data-do="prev" aria-label="Previous track">❮</button><button data-do="play" id="play">Play</button><button data-do="next" aria-label="Next track">❯</button><button data-do="repeat" id="repeat">Repeat</button></div>
+</footer>
+<dialog id="sheet"><button data-do="dismiss">Close</button><div id="options"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

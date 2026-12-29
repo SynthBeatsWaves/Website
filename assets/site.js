@@ -318,6 +318,34 @@
     form.addEventListener('input',update);
     form.addEventListener('reset',()=>requestAnimationFrame(update));update();
   }
+  function recordShelf(){
+    const rail=$('.shelf');
+    if(!rail)return;
+    const records=all('article',rail);
+    const [prev,next]=all('.stepper button');
+    let queued=false;
+    function draw(){
+      queued=false;
+      const middle=rail.scrollLeft+rail.clientWidth/2;
+      const motion=!frozen&&!reduced.matches;
+      for(const item of records){
+        const displacement=(item.offsetLeft+item.offsetWidth/2-middle)/rail.clientWidth;
+        const lean=motion?Math.max(-1,Math.min(1,displacement*2)):0;
+        item.style.setProperty('--yaw',(-lean*28)+'deg');
+        item.style.setProperty('--z',(-Math.abs(lean)*55)+'px');
+      }
+      prev.disabled=rail.scrollLeft<2;
+      next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+    }
+    function refresh(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+    rail.addEventListener('scroll',refresh,{passive:true});
+    new ResizeObserver(refresh).observe(rail);
+    for(const b of [prev,next])b.onclick=()=>{
+      const pitch=records[1].offsetLeft-records[0].offsetLeft;
+      rail.scrollBy({left:Number(b.dataset.step)*pitch,behavior:reduced.matches||frozen?'instant':'smooth'});
+    };
+    draw();
+  }
   let frozen=false;
   function setupWiki(){
     const input=$('#lookup');
@@ -335,9 +363,12 @@
       $('.directory').hidden=!$('.directory a:not([hidden])');
       $('#found').textContent=!input.value?'':n?n+' matching links':'No matches. Try a shorter search.';
     }
-    input.value=history.state?.wikiQuery||'';
+    input.value=new URLSearchParams(location.search).get('q')||history.state?.wikiQuery||'';
     input.addEventListener('input',()=>{
-      history.replaceState({...history.state,wikiQuery:input.value},'');
+      const link=new URL(location.href);
+      if(input.value)link.searchParams.set('q',input.value);else link.searchParams.delete('q');
+      history.replaceState({...history.state,wikiQuery:input.value},'',link);
+      docURL=link.pathname+link.search;
       filter();
     });filter();
   }
@@ -438,7 +469,7 @@
     choose:t=>{if(!started){current=t;syncTrack();}}
   });
   function init(){
-    initSearch();setupWiki();
+    initSearch();setupWiki();recordShelf();
     const pick=library.init();
     if(!started) current=pick||trackById($('#main').dataset.first)||tracks[0];
     else if(pick && !playing() && pick!==current && new URLSearchParams(location.search).has('track')){

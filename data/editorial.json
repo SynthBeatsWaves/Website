@@ -114,6 +114,18 @@
       {
         "label": "2027 plans",
         "url": "/articles/2027-a-quieter-chapter/"
+      },
+      {
+        "label": "Skadoucher’s bass-boosted XALPHYN tracks",
+        "url": "https://youtube.com/playlist?list=PLUBSZ3VPIH8X0TMOSXZQX1DNQTEYOIVEV"
+      },
+      {
+        "label": "Explore the square sleeves",
+        "url": "/artwork/#covers"
+      },
+      {
+        "label": "Using a recording in an edit",
+        "url": "/articles/crediting-the-edit/"
       }
     ]
   },
@@ -191,6 +203,10 @@
         {
           "label": "Music for creators",
           "url": "/usage/"
+        },
+        {
+          "label": "Who to credit when you share an edit",
+          "url": "/articles/crediting-the-edit/"
         }
       ]
     },
@@ -425,7 +441,7 @@
           "heading": "Reading the poster",
           "paragraphs": [
             "The poster condenses the collaboration into one view. Two figures sit above a neon street. A violet moon hangs over them and the headphones emblem appears both at the top and on the jacket. At the bottom, the credit panel names XALPHYN for music and Metsu for the AMV edit. The handle beside that shorter name is @MetsuVR.",
-            "Open the poster gallery to see the whole vertical composition. The square thumbnail crops the image for a small player and can leave the credits outside the frame."
+            "Open the poster gallery to see the whole vertical composition. The square sleeve brings the two figures closer to the title. The vertical poster preserves the full credit panel below them."
           ]
         },
         {
@@ -459,6 +475,14 @@
         {
           "label": "Dreamy Souls on YouTube",
           "url": "https://youtu.be/7IuGjLrPK0o"
+        },
+        {
+          "label": "How to read the artwork",
+          "url": "/articles/from-poster-to-sleeve/"
+        },
+        {
+          "label": "Who to credit when you share an edit",
+          "url": "/articles/crediting-the-edit/"
         }
       ]
     },
@@ -480,7 +504,7 @@
           "heading": "July 24 to August 13 · A voice and a machine",
           "paragraphs": [
             "Beat The Odds moved the emphasis to a voice and a message about getting back up. Beat The Odds 2 gives the same idea another vocal performance. The respective posters show a figure surrounded by lightning and a listener sitting by a window. One pictures the struggle. The other gives the listener a place to think about it.",
-            "Memory Reboot turns inward. The dark bass phonk title imagines memory as something a machine could start up again. Its two posters use near-identical silhouettes, one ringed in amber, the other in violet. Memory Reboot 2 closes that pair on August 13."
+            "Memory Reboot turns inward. The first recording imagines a memory as something a machine could start up again and gives that idea a dark bass phonk setting. Its cover frames a black silhouette in amber. Memory Reboot 2 arrived on August 13 with a violet halo and a change to dark heavy synth and electronic music."
           ]
         },
         {
@@ -525,6 +549,14 @@
         {
           "label": "Neon Pulse 2 on YouTube",
           "url": "https://youtu.be/Ph-p1r2Wn88"
+        },
+        {
+          "label": "Five ways to light a city",
+          "url": "/articles/the-neon-series/"
+        },
+        {
+          "label": "When the words stay the same",
+          "url": "/articles/voices-and-versions/"
         }
       ]
     },
@@ -595,6 +627,14 @@
         {
           "label": "Galactic Dreams on YouTube",
           "url": "https://youtu.be/C3SvevUBLDk"
+        },
+        {
+          "label": "When the words stay the same",
+          "url": "/articles/voices-and-versions/"
+        },
+        {
+          "label": "After dark, in Spanish and Portuguese",
+          "url": "/articles/september-languages/"
         }
       ]
     },
@@ -615,7 +655,7 @@
         {
           "heading": "October 12 · TRONVERSE",
           "paragraphs": [
-            "TRONVERSE follows four days later. Its name expands the frame from a single rising figure to a whole world. The artwork puts a tiny person between high vertical planes of blue light. Scale does much of the storytelling before the video begins.",
+            "TRONVERSE follows four days later. Its name expands the frame from a single rising figure to a whole world. The artwork puts a tiny person beneath concentric blue arcs against the skyline. Scale does much of the storytelling before the video begins.",
             "Both October videos are listed in 4K. The first runs 3:49 and the second 2:57. Watching the shorter piece immediately afterward is a way to see how much visual identity the two share despite the change in running time."
           ]
         },
@@ -664,6 +704,14 @@
         {
           "label": "OASIS on YouTube",
           "url": "https://youtu.be/RX5lXe97dEM"
+        },
+        {
+          "label": "Five ways to light a city",
+          "url": "/articles/the-neon-series/"
+        },
+        {
+          "label": "How to read the artwork",
+          "url": "/articles/from-poster-to-sleeve/"
         }
       ]
     },
@@ -721,6 +769,14 @@
         {
           "label": "September’s genre changes",
           "url": "/articles/september-experiments/"
+        },
+        {
+          "label": "Memory Reboot, in amber and violet",
+          "url": "/articles/memory-reboot-editions/"
+        },
+        {
+          "label": "Who to credit when you share an edit",
+          "url": "/articles/crediting-the-edit/"
         }
       ]
     },
@@ -782,6 +838,434 @@
         {
           "label": "The first two months",
           "url": "/articles/first-summer/"
+        },
+        {
+          "label": "Memory Reboot, in amber and violet",
+          "url": "/articles/memory-reboot-editions/"
+        },
+        {
+          "label": "After dark, in Spanish and Portuguese",
+          "url": "/articles/september-languages/"
+        }
+      ]
+    },
+    {
+      "slug": "the-neon-series",
+      "title": "Five ways to light a city",
+      "category": "Listening guide",
+      "dek": "Dreams, a fading heartbeat, a drive, a pulse and a pair of hearts. Five titles use the same word to describe different kinds of movement.",
+      "art": "neon-pulse",
+      "sections": [
+        {
+          "heading": "Where the city begins",
+          "paragraphs": [
+            "In Neon Dreams, the skyline is an invitation. The artist’s first release description places a listener among glowing streets and distant buildings, then leaves the route through them open. Neon Dreams 2 returns to that idea eight days later. Seen together, the sleeves show a figure looking over the city from above it.",
+            "The earliest date matters here. The visualizer for Neon Dreams on July 10, 2025 is both the first entry in this family of titles and the starting point of SynthBeatsWaves. The name did two jobs long before there were enough recordings to speak of a series."
+          ]
+        },
+        {
+          "heading": "One person, one road, a whole city",
+          "paragraphs": [
+            "Neon HeartBeat Fade gives the same light a different pace. XALPHYN describes the moment when noise subsides and there is finally room to think. Two days later the first Neon Drive put the listener on the road. Its dance music has more in common with the momentum of Infinity Drive than with that quiet interval.",
+            "For a visual comparison, open Neon Drive 2 and then Neon Pulse. In one image the eye follows a single car toward the end of an avenue. In the other, traffic becomes one line among many in a city that seems to keep its own time. Neon Pulse 2 extends the view over a much larger stretch of road."
+          ]
+        },
+        {
+          "heading": "The return in November",
+          "paragraphs": [
+            "Neon Hearts makes the distance between a person and the surrounding city visible. The giant projected face and the figure below occupy the same frame at radically different scales. The Blade Runner themed edit brings movement to a setting that the first uploads had asked listeners to imagine.",
+            "There are eight recordings under these five titles. Three have a numbered companion. The two that stand alone, Neon HeartBeat Fade and Neon Hearts, are easy to confuse in a search. The former is the August lo-fi recording. The latter is the November video."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "The first summer of SBW",
+          "url": "/articles/first-summer/"
+        },
+        {
+          "label": "Four cinematic releases, four imagined worlds",
+          "url": "/articles/four-cinematic-releases/"
+        },
+        {
+          "label": "Neon Dreams on YouTube",
+          "url": "https://youtu.be/laKfBjNjgpc"
+        },
+        {
+          "label": "Neon Dreams 2 on YouTube",
+          "url": "https://youtu.be/85myXyNc4BA"
+        },
+        {
+          "label": "Neon HeartBeat Fade on YouTube",
+          "url": "https://youtu.be/xlC-KRI-tY4"
+        },
+        {
+          "label": "Neon Drive on YouTube",
+          "url": "https://youtu.be/hCkuKu2iNyk"
+        },
+        {
+          "label": "Neon Drive 2 on YouTube",
+          "url": "https://youtu.be/jgjxS2WYPGs"
+        },
+        {
+          "label": "Infinity Drive on YouTube",
+          "url": "https://youtu.be/1rI9zt_GwHM"
+        },
+        {
+          "label": "Neon Pulse on YouTube",
+          "url": "https://youtu.be/58oI5HNg1ds"
+        },
+        {
+          "label": "Neon Pulse 2 on YouTube",
+          "url": "https://youtu.be/Ph-p1r2Wn88"
+        },
+        {
+          "label": "Neon Hearts on YouTube",
+          "url": "https://youtu.be/4qWX9C_GX-E"
+        }
+      ]
+    },
+    {
+      "slug": "memory-reboot-editions",
+      "title": "Memory Reboot, in amber and violet",
+      "category": "Recording notes",
+      "dek": "A shared title can hide a change in genre. The August pair is the clearest example in the first year of SBW.",
+      "art": "memory-reboot",
+      "sections": [
+        {
+          "heading": "What gets restarted",
+          "paragraphs": [
+            "A memory can arrive even when the person remembering it has moved on. For the original Memory Reboot, XALPHYN borrowed the idea of rebooting a machine to describe that return. The electronic metaphor is a way to read the title. It leaves the subject of the memory open.",
+            "The first upload sits between Beat The Odds 2 and its own second version in the summer sequence. The music moves away from the explicit message of encouragement in the July pair. There is a vocal in the first recording, but the archive has no confirmed transcript to attach to it."
+          ]
+        },
+        {
+          "heading": "The August 13 recording",
+          "paragraphs": [
+            "Memory Reboot 2 carries a separate style credit in the artist’s notes. Its weight comes from a heavy synth and electronic setting. The original belongs under dark bass phonk. When you search the player, either style leads back to its own recording.",
+            "Play the beginnings back to back. First listen for the moment the lower frequencies enter, then start again and listen to the sound that continues above them. A listener can compare that relationship without assuming that one recording was produced by altering the other."
+          ]
+        },
+        {
+          "heading": "Reading the two sleeves",
+          "paragraphs": [
+            "An amber disc behind a dark face and a violet ring behind an upturned head do much of the work of distinguishing the two editions at phone size. The change in lettering is another clue. The rough strokes of the original give way to serif capitals and a prominent 2.",
+            "A bass-boosted edit has a different relationship to its source. Skadoucher Bass Boosts works on existing recordings. The two August releases already appear as separate uploads by XALPHYN, each with a dedicated video and its own credit line."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Why 17 titles have 27 recordings",
+          "url": "/articles/originals-and-alternates/"
+        },
+        {
+          "label": "Inside the bass-boost playlist",
+          "url": "/articles/the-bass-boost-playlist/"
+        },
+        {
+          "label": "Beat The Odds on YouTube",
+          "url": "https://youtu.be/Fn8U2Bh07Fg"
+        },
+        {
+          "label": "Beat The Odds 2 on YouTube",
+          "url": "https://youtu.be/wLSu0Mdou-w"
+        },
+        {
+          "label": "Memory Reboot on YouTube",
+          "url": "https://youtu.be/uIcwY8-vcIk"
+        },
+        {
+          "label": "Memory Reboot 2 on YouTube",
+          "url": "https://youtu.be/4mwQzsyHeKE"
+        }
+      ]
+    },
+    {
+      "slug": "voices-and-versions",
+      "title": "When the words stay the same",
+      "category": "Recording notes",
+      "dek": "The English vocal releases give listeners several ways to hear the idea of carrying on. One pair makes it possible to compare the same words in different voices.",
+      "art": "beat-the-odds",
+      "sections": [
+        {
+          "heading": "A controlled comparison",
+          "paragraphs": [
+            "The first Beat The Odds moves between individual determination and the strength of a group. XALPHYN identifies the lyrics of Beat The Odds 2 as the same English text delivered differently. That detail makes this an unusually useful pair for close listening.",
+            "Choose a short section where a verse gives way to the chorus. Listen to how long the voice holds the final sound before the change. Replay that transition in the other upload. With the wording held steady, the shape and emphasis of the delivery are easier to notice."
+          ]
+        },
+        {
+          "heading": "A road and a night sky",
+          "paragraphs": [
+            "Infinity Drive gives ambition a direction. The point of the imagined road is the way it continues past each destination. The first recording has a vocal, although the original transcription is unavailable. The second upload, Infinity Drive 2, has its own entry because its wording cannot be verified against that lost text.",
+            "Midnight Journey brings the listener into the night. The two astronaut sleeves take the movement of the earlier drive and make it look almost still. In the first, the astronaut is standing on the ridge. In Midnight Journey 2 the figure sits facing the planet."
+          ]
+        },
+        {
+          "heading": "A change of scale",
+          "paragraphs": [
+            "In Galactic Dreams the image expands from one traveler to a whole galaxy. The English lyrics describe perseverance as something people can share. That connects the October recording back to the July chorus of Beat The Odds.",
+            "For an edit that follows that thread, start with the two July recordings and end with Galactic Dreams. The original video descriptions are the place to check the words before quoting them. The archive keeps its notes on meaning separate from a transcription."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "The first summer of SBW",
+          "url": "/articles/first-summer/"
+        },
+        {
+          "label": "From Midnight Journey to Galactic Dreams",
+          "url": "/articles/september-experiments/"
+        },
+        {
+          "label": "Beat The Odds on YouTube",
+          "url": "https://youtu.be/Fn8U2Bh07Fg"
+        },
+        {
+          "label": "Beat The Odds 2 on YouTube",
+          "url": "https://youtu.be/wLSu0Mdou-w"
+        },
+        {
+          "label": "Infinity Drive on YouTube",
+          "url": "https://youtu.be/1rI9zt_GwHM"
+        },
+        {
+          "label": "Infinity Drive 2 on YouTube",
+          "url": "https://youtu.be/6TQXUse_UhU"
+        },
+        {
+          "label": "Midnight Journey on YouTube",
+          "url": "https://youtu.be/4oI-hdBXXt4"
+        },
+        {
+          "label": "Midnight Journey 2 on YouTube",
+          "url": "https://youtu.be/-AQKBfySvuY"
+        },
+        {
+          "label": "Galactic Dreams on YouTube",
+          "url": "https://youtu.be/C3SvevUBLDk"
+        }
+      ]
+    },
+    {
+      "slug": "september-languages",
+      "title": "After dark, in Spanish and Portuguese",
+      "category": "Catalog guide",
+      "dek": "Six recordings in fifteen days move from a crowded dance floor to a much darker street scene.",
+      "art": "bajo-la-luna",
+      "sections": [
+        {
+          "heading": "September 16 and 19",
+          "paragraphs": [
+            "Noche Salvaje means “Wild Night”. Its Spanish lyric locates the listener in a room where the DJ and the movement of the dancers keep changing the atmosphere. The first poster takes a step outside that room. What catches the eye is the colored light reflected from the buildings.",
+            "Noche Salvaje 2 returns to the same reggaeton concept. Its closer view of the wet street gives the type a different place to sit. Keep the two video descriptions separate when checking a line of the song, because the confirmed first text belongs to the first upload."
+          ]
+        },
+        {
+          "heading": "September 22 and 25",
+          "paragraphs": [
+            "The title Bajo La Luna looks up at the night sky. The first recording looks across the floor at one dancer. Repeated vocal sounds and short phrases hold the focus there. The moon in the title sets the scene before the listener hears a word.",
+            "In Bajo La Luna 2 the stripes of a crossing fill the foreground. The vertical poster makes the street seem long, while the square sleeve draws the buildings closer to the moon. Open the poster gallery to see how the same subject changes with the frame."
+          ]
+        },
+        {
+          "heading": "September 28 and 30",
+          "paragraphs": [
+            "The final September pair switches to a Portuguese title. Cara Dura! carries a sense of boldness or brazenness. Smoke, a street and persistent motion replace the earlier dance-floor scene. The artist describes this as an experiment influenced by Brazilian phonk.",
+            "Cara Dura! 2 closes the long run of paired uploads. Count from the two versions of Neon Dreams in July and this is the tenth pair. All six subsequent titles in the current collection have one recording apiece."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "From Midnight Journey to Galactic Dreams",
+          "url": "/articles/september-experiments/"
+        },
+        {
+          "label": "Why 17 titles have 27 recordings",
+          "url": "/articles/originals-and-alternates/"
+        },
+        {
+          "label": "Neon Dreams on YouTube",
+          "url": "https://youtu.be/laKfBjNjgpc"
+        },
+        {
+          "label": "Noche Salvaje on YouTube",
+          "url": "https://youtu.be/ze9pOHw0xKQ"
+        },
+        {
+          "label": "Noche Salvaje 2 on YouTube",
+          "url": "https://youtu.be/EyeQfI4DcTY"
+        },
+        {
+          "label": "Bajo La Luna on YouTube",
+          "url": "https://youtu.be/syH_Xk5AfYo"
+        },
+        {
+          "label": "Bajo La Luna 2 on YouTube",
+          "url": "https://youtu.be/eBfThNJn2RM"
+        },
+        {
+          "label": "Cara Dura! on YouTube",
+          "url": "https://youtu.be/-YvvOxNsBKU"
+        },
+        {
+          "label": "Cara Dura! 2 on YouTube",
+          "url": "https://youtu.be/aJ-d_cJ7srg"
+        }
+      ]
+    },
+    {
+      "slug": "from-poster-to-sleeve",
+      "title": "How to read the artwork",
+      "category": "Visual archive",
+      "dek": "A reel poster has room for credits, an image and a title. A square sleeve often has to work at the size of a play button.",
+      "art": "dreamy-souls",
+      "sections": [
+        {
+          "heading": "Look below the title",
+          "paragraphs": [
+            "On the Dreamy Souls poster, follow the line from the city down to the two small portraits. XALPHYN appears under the music credit and MetsuVR under the edit credit. The two larger figures above them appear in the square sleeve, where there is less room for a credit panel.",
+            "The release page keeps those roles visible even when the square image is all a listener sees. The editor’s profile links to the same video, so a listener who starts with the cat avatar can trace the edit back to its music."
+          ]
+        },
+        {
+          "heading": "Recognizing a second version",
+          "paragraphs": [
+            "Look at the changing sky on Neon Drive and Neon Drive 2. The sun sits on the horizon in the first sleeve. A small moon hangs above the street in the second. The large numeral is the fastest way to pick the second recording, but the change in lighting also makes the distinction readable at a glance.",
+            "For a different treatment, compare the astronaut in Midnight Journey and Midnight Journey 2. A change of posture carries most of the difference in that pair. The stars and the curve of a planet hold the two compositions together."
+          ]
+        },
+        {
+          "heading": "Where the images come from",
+          "paragraphs": [
+            "The square collection contains one design for each recording. Twenty-one were adapted from the vertical posters preserved in the gallery. For Neon Dreams, Neon HeartBeat Fade, Neon Pulse, Neon Pulse 2, Rise of Tron and TRONVERSE, the square artwork draws on the release concepts and related SBW imagery.",
+            "Rise of Tron uses the red figure from the channel’s milestone artwork as a reference. The square covers are designs for this archive. The poster gallery links to the matching Instagram posts, including the six whose original poster files are absent."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Dreamy Souls and the VRChat edit",
+          "url": "/articles/dreamy-souls-video/"
+        },
+        {
+          "label": "Four cinematic releases, four imagined worlds",
+          "url": "/articles/four-cinematic-releases/"
+        },
+        {
+          "label": "Neon Dreams on YouTube",
+          "url": "https://youtu.be/laKfBjNjgpc"
+        },
+        {
+          "label": "Neon HeartBeat Fade on YouTube",
+          "url": "https://youtu.be/xlC-KRI-tY4"
+        },
+        {
+          "label": "Neon Drive on YouTube",
+          "url": "https://youtu.be/hCkuKu2iNyk"
+        },
+        {
+          "label": "Neon Drive 2 on YouTube",
+          "url": "https://youtu.be/jgjxS2WYPGs"
+        },
+        {
+          "label": "Neon Pulse on YouTube",
+          "url": "https://youtu.be/58oI5HNg1ds"
+        },
+        {
+          "label": "Neon Pulse 2 on YouTube",
+          "url": "https://youtu.be/Ph-p1r2Wn88"
+        },
+        {
+          "label": "Midnight Journey on YouTube",
+          "url": "https://youtu.be/4oI-hdBXXt4"
+        },
+        {
+          "label": "Midnight Journey 2 on YouTube",
+          "url": "https://youtu.be/-AQKBfySvuY"
+        },
+        {
+          "label": "Rise of Tron on YouTube",
+          "url": "https://youtu.be/fRW37ydG9jg"
+        },
+        {
+          "label": "TRONVERSE on YouTube",
+          "url": "https://youtu.be/bfEvV3FIt4k"
+        },
+        {
+          "label": "Dreamy Souls on YouTube",
+          "url": "https://youtu.be/7IuGjLrPK0o"
+        }
+      ]
+    },
+    {
+      "slug": "crediting-the-edit",
+      "title": "Who to credit when you share an edit",
+      "category": "Creator guide",
+      "dek": "Start with the file, follow the video and keep the names attached to the work each person did.",
+      "art": "studio",
+      "sections": [
+        {
+          "heading": "Start with the recording",
+          "paragraphs": [
+            "Imagine an editor who finds Beat The Odds 2 on Instagram, follows the title into the music catalog and chooses the audio for a montage. The number is part of the credit. Without it a listener following the caption might arrive at the recording with the other vocal delivery.",
+            "The Copy credit control beside the file includes that version’s title, XALPHYN as artist, SynthBeatsWaves as presenter and the corresponding YouTube link. Use the link beside the edition you actually selected. An older caption may use SBW in the artist position."
+          ]
+        },
+        {
+          "heading": "What changes with the picture",
+          "paragraphs": [
+            "For Dreamy Souls the original video has two distinct contributions. XALPHYN made the music and MetsuVR recorded and edited the visuals. A post about the finished video should name both. A new video made from the downloadable audio has its own visual author.",
+            "OASIS poses another question. Its video draws on Ready Player One imagery. The SBW usage policy describes the audio available on the track page. Someone planning to use the movie imagery needs to consider that material separately."
+          ]
+        },
+        {
+          "heading": "What changes with a bass boost",
+          "paragraphs": [
+            "A listener arriving through Skadoucher Bass Boosts has heard an editor’s version of a recording. Keep the playlist or the exact edited upload beside the source link, with the edit credited to Skadoucher. A person following those links can hear what changed.",
+            "SBW makes the downloadable recordings available for creator use. Keep ownership claims and Content ID registrations out of that workflow. If your project uses other people’s edits or footage as well, contact the relevant creator about that part of the project."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Inside the bass-boost playlist",
+          "url": "/articles/the-bass-boost-playlist/"
+        },
+        {
+          "label": "Dreamy Souls and the VRChat edit",
+          "url": "/articles/dreamy-souls-video/"
+        },
+        {
+          "label": "What is SynthBeatsWaves?",
+          "url": "/articles/what-is-synthbeatswaves/"
+        },
+        {
+          "label": "Beat The Odds on YouTube",
+          "url": "https://youtu.be/Fn8U2Bh07Fg"
+        },
+        {
+          "label": "Beat The Odds 2 on YouTube",
+          "url": "https://youtu.be/wLSu0Mdou-w"
+        },
+        {
+          "label": "OASIS on YouTube",
+          "url": "https://youtu.be/RX5lXe97dEM"
+        },
+        {
+          "label": "Dreamy Souls on YouTube",
+          "url": "https://youtu.be/7IuGjLrPK0o"
+        },
+        {
+          "label": "Skadoucher’s XALPHYN playlist",
+          "url": "https://youtube.com/playlist?list=PLUBSZ3VPIH8X0TMOSXZQX1DNQTEYOIVEV"
+        },
+        {
+          "label": "Audio usage policy",
+          "url": "/usage/"
         }
       ]
     }
@@ -869,6 +1353,22 @@
           "url": "https://www.last.fm/user/XALPHYN"
         },
         {
+          "label": "Five ways to light a city",
+          "url": "/articles/the-neon-series/"
+        },
+        {
+          "label": "Memory Reboot, in amber and violet",
+          "url": "/articles/memory-reboot-editions/"
+        },
+        {
+          "label": "When the words stay the same",
+          "url": "/articles/voices-and-versions/"
+        },
+        {
+          "label": "After dark, in Spanish and Portuguese",
+          "url": "/articles/september-languages/"
+        },
+        {
           "label": "XALPHYN on Discogs",
           "url": "https://www.discogs.com/user/XALPHYN"
         }
@@ -952,6 +1452,14 @@
           "url": "https://www.threads.com/share/D3oPVTjIH"
         },
         {
+          "label": "How to read the artwork",
+          "url": "/articles/from-poster-to-sleeve/"
+        },
+        {
+          "label": "Who to credit when you share an edit",
+          "url": "/articles/crediting-the-edit/"
+        },
+        {
           "label": "The video archive",
           "url": "/articles/from-visualizers-to-cinematic-videos/"
         }
@@ -1011,6 +1519,14 @@
         {
           "label": "A listening guide to the playlist",
           "url": "/articles/the-bass-boost-playlist/"
+        },
+        {
+          "label": "Memory Reboot, in amber and violet",
+          "url": "/articles/memory-reboot-editions/"
+        },
+        {
+          "label": "Who to credit when you share an edit",
+          "url": "/articles/crediting-the-edit/"
         },
         {
           "label": "XALPHYN bass-boost playlist",
