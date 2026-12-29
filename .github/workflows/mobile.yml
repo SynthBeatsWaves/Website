@@ -28,7 +28,7 @@ jobs:
           name: SBW-Android
           path: SBW.apk
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
