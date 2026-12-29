@@ -9,11 +9,13 @@ image="system-images;android-35;google_apis;x86_64"
 printf "no\n" | "$sdk/avdmanager" create avd -n sbw -k "$image" --force
 find "$HOME/.android" -name sbw.ini
 emulator -list-avds
-run=()
 if [[ ! -w /dev/kvm && -c /dev/kvm ]]; then
- run=(sudo -u "$USER" -g "$(stat -c '%G' /dev/kvm)" env "ANDROID_HOME=$ANDROID_HOME" "ANDROID_AVD_HOME=$ANDROID_AVD_HOME")
+ echo "KERNEL==\"kvm\", OWNER=\"$(id -un)\", MODE=\"0660\"" | sudo tee /etc/udev/rules.d/99-sbw-ci-kvm.rules
+ sudo udevadm control --reload-rules
+ sudo udevadm trigger --name-match=kvm
+ sudo udevadm settle
 fi
-"${run[@]}" "$ANDROID_HOME/emulator/emulator" -avd sbw -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/emu.log" 2>&1 &
+"$ANDROID_HOME/emulator/emulator" -avd sbw -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader > "$RUNNER_TEMP/emu.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; tail -20 "$RUNNER_TEMP/emu.log"' EXIT
 for i in {1..100}; do

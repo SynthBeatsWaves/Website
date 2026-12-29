@@ -155,3 +155,6 @@ for t in queue:
     assert 'release-'+t['id'] in pages['/wiki/'].ids
 assert len(unique)==27
 print('Verified 27 unique square covers, edition notes, timeline anchors and the Skadoucher playlist.')
+from zipfile import ZipFile
+with ZipFile(site/"SBW-Square-Covers.zip") as covers:
+    assert len(covers.namelist())==27 and {covers.read(n) for n in covers.namelist()}==unique

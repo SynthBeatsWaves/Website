@@ -28,6 +28,7 @@ jobs:
           name: SBW-Android
           path: SBW.apk
   ios:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     timeout-minutes: 15
     steps:

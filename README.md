@@ -1,6 +1,6 @@
 # SynthBeatsWaves
 
-The official site of the independent music label and community founded by XALPHYN. The 2025–26 collection includes 17 titles, 27 recordings, original video links, credits, three profiles, ten articles, a scroll-driven history, a poster gallery and a searchable wiki.
+The official site of the independent music label and community founded by XALPHYN. The 2025–26 collection includes 17 titles, 27 recordings, original video links, credits, three profiles, sixteen articles, a scroll-driven history, a poster gallery and a searchable wiki.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Netlify reads `netlify.toml`, builds from the repository and serves `dist/`. Pro
 ## Editing
 
 - Update `data/catalog.json` to add a track, a recording, or platform links. Each version has independent video links and an original YouTube upload date. The local archive date uses Pakistan time. View counts are snapshots. Video resolution labels come from the uploads.
-- Add square WebP covers to `assets/art/<slug>.webp`. The original vector art is still available under `artwork/track-covers/`. The site uses the supplied logo and profile pictures. It pairs adapted reel covers with new artwork.
+- Add square WebP covers to `assets/squares/<YouTube ID>.webp`. The original vector art is still available under `artwork/track-covers/`. The site uses the supplied logo and profile pictures. It pairs adapted reel covers with new artwork.
 - Import only audio supplied for this catalog. The optional importer `python3 add_audio.py /path/to/new-file.mp3` requires ffprobe and a matching edition in the catalog. The audio folder and `data/audio-info.json` use each edition’s YouTube ID as a key. File extensions reflect the original container. A numbered version is a separate recording.
 - Run `python3 scripts/waveforms.py` after changing audio to update the seek waveforms. This optional offline step requires FFmpeg and NumPy. A missing waveform uses a simple progress bar. No decoding tool runs in the Netlify build.
 - Add vertical art to `assets/posters/<YouTube ID>.webp`. Four named exceptions are mapped in `build.py`. The gallery distinguishes site artwork from supplied reel posters.
@@ -41,3 +41,14 @@ Open [the player](https://synthbeatswaves.netlify.app/app/) over HTTPS or use lo
 The service worker caches the site, including the wiki and profiles, when the player first opens. The build hashes the shell contents to trigger updates. Explicitly saved audio stays in a separate cache across updates. Keep audio URLs stable and assign a new URL if a recording changes. The browser can evict offline data. Favorites and listening history are local to the app or browser on this device.
 
 For a release check, save an MP3 and M4A, close the app, disconnect the device and open it again. Verify playback, seeking, next track, the visualizer and community links. Reconnect and remove one offline copy using its check mark. Confirm that it is still available for streaming.
+
+## Standalone mobile editions
+
+The Android APK and unsigned iPhone build share a bundled interface under `mobile/ui/`. They play through Android MediaPlayer and iOS AVPlayer respectively. All 27 audio files, cover art, edition notes, profiles and articles ship locally. Video links, outbound sources and the explicit streaming option require a connection. The app does not open the website to boot. Each native player passes timing updates to a local spectrum renderer. Run `python3 mobile/spectrum.py` with NumPy and FFmpeg after changing any audio.
+
+Use the mobile build workflow, or run these commands from the repository root after building the site.
+
+- Android 8 and up — JDK 17+, SDK platform 35 and build tools 35.0.0. Set ANDROID_HOME and run `bash mobile/android.sh`. Each run uses an ephemeral preview certificate. Preserve a publisher key privately before distributing updatable builds. A fresh test build with a different certificate cannot update an earlier installation in place.
+- iOS 16 and up — On macOS with Xcode, run `bash mobile/ios.sh`. The resulting arm64 package needs a signing identity and provisioning before installation. For development in Xcode, add Player.swift to an iOS app target without a second entry point or scene manifest, include the output of `python3 mobile/bundle.py library` as a folder reference named library, enable background audio and choose your development team for signing.
+
+The website visualizer reads the playback spectrum directly via Web Audio. In the native builds the spectrum is precomputed at 16 frames per second. Saved file copies are exported through each platform’s document picker. Keep the app build and coverage checks out of the public web root.

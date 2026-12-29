@@ -223,10 +223,11 @@ def profiles():
     for i,p in enumerate(people):
         credit,link,label = highlights[i]
         profile = "/community/"+p["slug"]+"/"
+        more = [("/articles/xalphyn-and-the-first-upload/","How SBW began"),("/articles/dreamy-souls-video/","Behind the edit"),("/articles/the-bass-boost-playlist/","Playlist guide")][i]
         cards += f"""<article class="member">
-        <div class="portrait">{img(p["photo"],p["name"])}<span>{h(credit)}</span></div>
+        <div class="portrait"><a href="{profile}" aria-label="{h(p['name'])} profile">{img(p["photo"],p["name"])}</a><span>{h(credit)}</span></div>
         <h3>{anchor(profile,p["name"])}</h3><strong>{h(p["role"])}</strong>
-        <p>{h(p["dek"])}</p><div class="bylines">{anchor(profile,"Read profile →")}{anchor(link,label)}</div>
+        <p>{h(p["dek"])}</p><div class="member-work">{anchor(more[0],more[1])}{anchor(p["links"][0]["url"],"Website ↗" if i==0 else "YouTube ↗")}</div><div class="bylines">{anchor(profile,"Read profile →")}{anchor(link,label)}</div>
         </article>"""
     return '<div class="profiles">'+cards+'</div>'
 
@@ -264,6 +265,17 @@ def chapters():
         {anchor('/articles/'+article+'/','Read the story →','text-link')}</div></div></div></section>"""
     return '<div class="history" id="story">'+out+'</div>'
 
+def shelf():
+    slides=[]
+    for index,t in enumerate(tracks,1):
+        link=t["page"]+"#v-"+t["id"]
+        slides.append(f"""<article><a href="{link}">{img(t['cover'],'')}<span>{h(t['title'])}</span></a>
+            <button class="round" data-play="{t['id']}" aria-label="Play {h(t['title'])}">{icon('play')}</button></article>""")
+    return f"""<section class="wrap block crate" aria-label="Browse recordings">
+        <div class="section-head"><h2>All 27 recordings</h2><div class="stepper"><button aria-label="Previous cover" data-step="-1">←</button><button aria-label="Next cover" data-step="1">→</button></div></div>
+        <div class="shelf" tabindex="0" aria-label="Swipe to browse recordings">{''.join(slides)}</div>
+        <div class="facts">{anchor('/app/','Open the player →')}{anchor('/artwork/#covers','All square covers →')}</div></section>"""
+
 # Home
 home = f'''<section class="hero"><div class="landscape" aria-hidden="true"></div><div class="signal" aria-hidden="true">{img("/assets/sbw-original.webp","","",False)}</div><canvas id="dust" aria-hidden="true"></canvas>
 <div class="wrap hero-inner"><div class="hero-text">
@@ -277,6 +289,7 @@ home = f'''<section class="hero"><div class="landscape" aria-hidden="true"></div
 <div id="player-space" class="wrap"></div>
 <section class="wrap block first" id="transmissions">{heading("Latest releases","View all music","/music/")}{cards(catalogue[:5],"five")}</section>
 {chapters()}
+{shelf()}
 <div class="wrap invite">{anchor("/about/","The full history →","text-link")}{anchor("/artwork/","Poster gallery","btn ghost")}{anchor("/wiki/","Explore SBW Wiki","btn primary","book")}</div>
 <section class="wrap block">{heading("The community","All profiles","/community/")}{profiles()}</section>
 <section class="wrap block">{heading("Articles","All articles","/articles/")}{stories_grid(4)}</section>'''
@@ -469,7 +482,7 @@ def directory(name, links):
     return '<section><h2>'+h(name)+'</h2>'+''.join(anchor(url,k) for k,url in links.items())+'</section>'
 
 gallery = intro("Visual archive","Covers & posters","A square sleeve for each recording. The reel collection preserves the available vertical artwork. Open Instagram to view any of the 27 releases.")
-gallery += '<div class="wrap actions"><a class="btn primary" href="#covers">27 square covers</a><a class="btn ghost" href="#reels">Reel posters</a></div>'
+gallery += '<div class="wrap actions"><a class="btn primary" href="#covers">27 square covers</a><a class="btn ghost" href="#reels">Reel posters</a><a class="btn ghost" href="/SBW-Square-Covers.zip">Get all covers ↓</a></div>'
 for tall in (False, True):
     collection = "reels" if tall else "covers"
     gallery += f'<section class="wrap block" id="{collection}">'+heading("Reel posters" if tall else "Square covers")+'<div class="exhibits">'
@@ -531,6 +544,13 @@ locs = "".join(f'<url><loc>{escape(prod+p)}</loc></url>\n' for p in sorted(pages
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+prod+"/sitemap.xml\n")
 print(f"Built {len(list(OUT.rglob('index.html')))} pages including 404, {len(cat)} titles, {len(tracks)} audio files.")
 
+
+# Local sleeve pack in chronological order. No recordings or unpublished source files.
+from zipfile import ZipFile, ZipInfo
+with ZipFile(OUT/"SBW-Square-Covers.zip","w") as bundle:
+    for pos,e in enumerate(editions_in_order,1):
+        path=OUT/square(e)[1:]
+        bundle.writestr(ZipInfo(f'{pos:02d} - XALPHYN - {e["title"]}.webp'),path.read_bytes())
 
 # Cache complete pages, local artwork and player assets, never bulk-download music.
 shutil.copyfile(ROOT/"manifest.webmanifest",OUT/"manifest.webmanifest")

@@ -163,3 +163,17 @@ dialog.sheet{width:min(92vw,28rem);max-width:none;max-height:86dvh;overflow:auto
 .facts{display:flex;flex-wrap:wrap;gap:.65rem 1.5rem;margin:1rem 0 1.35rem;font-size:.91rem}
 .essay article .sources a:hover,.facts a:hover,.listen-note a:hover{color:#edb7ff}
 @media(max-width:440px){.edition .mini img{width:64px}.ed-title{gap:.85rem}}
+.member-work,.stepper{display:flex;gap:.9rem;flex-wrap:wrap}
+.member-work{font-size:.9rem;margin:1.2rem 0 1.6rem;color:#b9bcff}
+.member-work a:hover{text-decoration:underline}
+.stepper{flex-wrap:nowrap;gap:.45rem}
+.stepper button{min-width:2.7rem;min-height:2.7rem;border-radius:50%;font-size:1.35rem;border:1px solid #a4a3ff60;color:#80edff}
+.stepper button:disabled{opacity:.35;cursor:default}
+.shelf{display:flex;gap:1rem;overflow-x:auto;padding:1.2rem 0 1.7rem;position:relative;scroll-snap-type:x mandatory;scrollbar-color:#7763c4 #181530;scrollbar-width:thin}
+.shelf article{flex:0 0 clamp(12rem,23vw,22rem);min-width:0;position:relative;scroll-snap-align:center;transform:perspective(850px) translateZ(var(--z)) rotateY(var(--yaw));transform-style:preserve-3d}
+.shelf a{display:block;text-align:center;font-weight:bold}
+.shelf img{width:100%;border-radius:.8rem;aspect-ratio:1;box-shadow:0 6px 24px #02021e80;margin-bottom:1rem}
+.shelf .round{top:1rem;bottom:auto;background:#100d2add;transform:translateZ(12px)}
+.shelf button.on,.shelf button:hover{background:#7544e1}
+#timeline>a:target{background:#4d38905c}
+@media(max-width:620px){.shelf article{flex-basis:66vw}.crate .section-head{align-items:center;flex-wrap:nowrap}.crate .section-head h2{font-size:1.7rem}.shelf{gap:.2rem}}
