@@ -1,6 +1,6 @@
 # SynthBeatsWaves
 
-The official site of the independent music label and community founded by XALPHYN. The 2025–26 collection includes 17 titles, 27 recordings, original video links, credits, three profiles, four articles, a history and a wiki index.
+The official site of the independent music label and community founded by XALPHYN. The 2025–26 collection includes 17 titles, 27 recordings, original video links, credits, three profiles, ten articles, a scroll-driven history, a poster gallery and a searchable wiki.
 
 ## Run locally
 
@@ -24,6 +24,7 @@ Netlify reads `netlify.toml`, builds from the repository and serves `dist/`. Pro
 - Add square WebP covers to `assets/art/<slug>.webp`. The original vector art is still available under `artwork/track-covers/`. The site uses the supplied logo and profile pictures. It pairs adapted reel covers with new artwork.
 - Import only audio supplied for this catalog. The optional importer `python3 add_audio.py /path/to/new-file.mp3` requires ffprobe and a matching edition in the catalog. The audio folder and `data/audio-info.json` use each edition’s YouTube ID as a key. File extensions reflect the original container. A numbered version is a separate recording.
 - Run `python3 scripts/waveforms.py` after changing audio to update the seek waveforms. This optional offline step requires FFmpeg and NumPy. A missing waveform uses a simple progress bar. No decoding tool runs in the Netlify build.
+- Add vertical art to `assets/posters/<YouTube ID>.webp`. Four named exceptions are mapped in `build.py`. The gallery distinguishes site artwork from supplied reel posters.
 - Edit history, articles and member profiles in `data/editorial.json`. Credit XALPHYN as artist and SynthBeatsWaves as the label. The policy in `/usage/` applies to the downloadable audio. Artwork, photographs and third-party video visuals have separate rights.
 - Shared HTML lives in `build.py` with SVG interface glyphs in `symbols.py`. The player stays mounted during local navigation. Every route is also a standalone HTML page. The play controls require JavaScript. Audio starts on request. The visualizer uses Web Audio and a perspective-projected mesh. It honors reduced motion and has a manual pause control.
 - Space Grotesk, DM Sans and DM Mono are self-hosted. See the included OFL licenses in `assets/fonts/`.

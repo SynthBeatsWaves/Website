@@ -11,10 +11,24 @@
         ]
       },
       {
+        "heading": "What SBW makes available",
+        "paragraphs": [
+          "SynthBeatsWaves is a project by XALPHYN. He runs the label and makes its music. The community also includes people who find a track, build something with it and point their audience back to the source. The first credited edits on YouTube established that connection before there was a dedicated website.",
+          "The public collection has three parts. The music catalog holds the files and video links. The poster gallery keeps the artwork with the right recording. The SBW Wiki follows the release dates and connects each period with the people involved. A listener can start at any of those points and arrive at the original upload."
+        ]
+      },
+      {
         "heading": "Finding a sound",
         "paragraphs": [
           "Synthwave and retrowave gave SBW its first point of reference, but the channel didn’t stay in one lane. Beat The Odds and Midnight Journey leaned into electronic pop and EDM. Memory Reboot took a darker bass direction. Noche Salvaje and Bajo La Luna explored Spanish-language reggaeton, and Cara Dura! brought in Brazilian phonk influences.",
           "A second version can share a title, lyrics or mood with the first and still be a different recording. The archive keeps both together so listeners can compare them without mistaking ‘2’ for a slowed edit."
+        ]
+      },
+      {
+        "heading": "The release calendar in numbers",
+        "paragraphs": [
+          "Four recordings appeared in July 2025. August added eight and September added nine. Those first three months account for twenty-one of the twenty-seven recordings. After Cara Dura! 2 closed September, every remaining title in this collection appeared as a single recording.",
+          "October added Galactic Dreams, Rise of Tron and TRONVERSE. November brought Neon Hearts and December brought OASIS. The next entry is Dreamy Souls, published the following July. The dates show how a busy sequence of paired recordings gave way to individual video projects."
         ]
       },
       {
@@ -36,6 +50,13 @@
         "paragraphs": [
           "The 2025–2026 archive covers 17 song titles across 27 versions. YouTube is the reference for first publication. Instagram and Threads carry the corresponding music-video posts; a repost does not change when the work first appeared. X is for news and announcements, not a third mirror of the video archive.",
           "The historical catalog used AI music tools and was published as videos and visualizers rather than formally distributed as music releases. A profile or community link on a service does not establish that this archive was distributed through that service."
+        ]
+      },
+      {
+        "heading": "Using a track in your own work",
+        "paragraphs": [
+          "A creator can open a title, listen to each version and download the one that fits. Use Copy credit beside the chosen version to keep its name and original link together. Read the usage policy for the scope of SBW’s offer and the limits on claiming the recordings.",
+          "When the source is an edit, the chain can have another link. Skadoucher Bass Boosts publishes his versions on his own channel. MetsuVR’s edit appears on the SBW release itself. Their community profiles collect the relevant channels, credits and projects."
         ]
       },
       {
@@ -65,6 +86,34 @@
       {
         "label": "SynthBeatsWaves on YouTube",
         "url": "https://youtube.com/@SynthBeatsWaves"
+      },
+      {
+        "label": "First summer",
+        "url": "/articles/first-summer/"
+      },
+      {
+        "label": "September recordings",
+        "url": "/articles/september-experiments/"
+      },
+      {
+        "label": "The cinematic releases",
+        "url": "/articles/four-cinematic-releases/"
+      },
+      {
+        "label": "Dreamy Souls",
+        "url": "/articles/dreamy-souls-video/"
+      },
+      {
+        "label": "Bass-boost playlist guide",
+        "url": "/articles/the-bass-boost-playlist/"
+      },
+      {
+        "label": "Release timeline",
+        "url": "/wiki/#timeline"
+      },
+      {
+        "label": "2027 plans",
+        "url": "/articles/2027-a-quieter-chapter/"
       }
     ]
   },
@@ -104,6 +153,18 @@
           "paragraphs": [
             "The archive distinguishes any SBW audio made available for creator reuse from the complete music video. Don’t claim an SBW track as your own or register it for automated ownership claims. Third-party scenes, art and gameplay appearing in a video are not covered by permission to use a separately offered audio file. Read the applicable notice on the track page before downloading or reusing anything."
           ]
+        },
+        {
+          "heading": "How a credit travels",
+          "paragraphs": [
+            "Imagine finding a short VRChat edit on YouTube. A music credit leads back to XALPHYN. The recording page then leads to the matching video and both social reposts. In the case of Dreamy Souls, following the video credit brings the listener right back to MetsuVR, the editor. The community can be traced through that circle of links."
+          ]
+        },
+        {
+          "heading": "Where to begin",
+          "paragraphs": [
+            "The SBW Wiki groups entries by people, titles and subject. Search a genre to find the corresponding recordings or choose a month in the release timeline. The poster gallery offers a visual route, especially if you remember a particular color or character more clearly than the title."
+          ]
         }
       ],
       "links": [
@@ -118,6 +179,18 @@
         {
           "label": "SBW announcements on X",
           "url": "https://x.com/SynthBeatsWaves"
+        },
+        {
+          "label": "Read the full history",
+          "url": "/about/"
+        },
+        {
+          "label": "How the archive counts recordings",
+          "url": "/articles/originals-and-alternates/"
+        },
+        {
+          "label": "Music for creators",
+          "url": "/usage/"
         }
       ]
     },
@@ -150,6 +223,19 @@
           "paragraphs": [
             "The project did not evolve only through XALPHYN’s own uploads. MetsuVR and Skadoucher Bass Boosts found different ways into the work through video editing and bass-boosted versions, respectively. Their credits are part of the archive’s history, not an afterthought."
           ]
+        },
+        {
+          "heading": "A second skyline",
+          "paragraphs": [
+            "On July 18, Neon Dreams 2 returned to the same imagined city. That eight-day gap marks the beginning of the paired releases. The first recording now opens the homepage player. The alternate has its own poster and appears separately in the queue.",
+            "Beat The Odds followed on July 24 and Beat The Odds 2 on July 30. Together these four uploads established a pattern that lasted through September. A listener could hear one approach to a title, then return a few days later for a second performance."
+          ]
+        },
+        {
+          "heading": "From the upload to the archive",
+          "paragraphs": [
+            "The same artist later took on video editing, posting across several platforms and maintaining a music catalog. The earliest videos still carry traces of how the channel used to describe itself. The modern credit line lets a creator cite even the first upload consistently. Its link still leads back to July 2025."
+          ]
         }
       ],
       "links": [
@@ -164,6 +250,18 @@
         {
           "label": "Official XALPHYN website",
           "url": "https://xalphyn.netlify.app/"
+        },
+        {
+          "label": "The first seven titles",
+          "url": "/articles/first-summer/"
+        },
+        {
+          "label": "XALPHYN’s profile",
+          "url": "/community/xalphyn/"
+        },
+        {
+          "label": "The second recording",
+          "url": "https://youtu.be/85myXyNc4BA"
         }
       ]
     },
@@ -197,6 +295,13 @@
           "paragraphs": [
             "The early visualizers show the project’s starting point. Keeping them in the catalog alongside the cinematic videos lets the difference speak for itself. Reposting them with clearer credits and links can repair the record without masking how the production evolved."
           ]
+        },
+        {
+          "heading": "A sequence to watch",
+          "paragraphs": [
+            "Start with Neon Dreams and pay attention to what stays fixed. Then open TRONVERSE and follow the lines that carry the eye across a cut. In Neon Hearts a figure against a city becomes the reference point. The OASIS poster places a new world inside a headset. Dreamy Souls brings that idea into footage captured by a community member.",
+            "The poster gallery is another way to see the change. The earlier designs often let a single word or figure carry most of the image. The later vertical posters have room for film references, multiple scenes and an explicit breakdown of the credits."
+          ]
         }
       ],
       "links": [
@@ -219,6 +324,18 @@
         {
           "label": "The complete XALPHYN & SBW history",
           "url": "https://xalphyn.netlify.app/articles/the-complete-story-of-xalphyn-and-synthbeatswaves/"
+        },
+        {
+          "label": "The four cinematic videos",
+          "url": "/articles/four-cinematic-releases/"
+        },
+        {
+          "label": "MetsuVR’s edit",
+          "url": "/articles/dreamy-souls-video/"
+        },
+        {
+          "label": "Poster gallery",
+          "url": "/artwork/"
         }
       ]
     },
@@ -251,6 +368,13 @@
           "paragraphs": [
             "Thanks to MetsuVR for the edits and the Dreamy Souls collaboration, to Skadoucher Bass Boosts for making his own bass-focused versions, and to the listeners who watched and shared the work even between uploads."
           ]
+        },
+        {
+          "heading": "What stays available",
+          "paragraphs": [
+            "The SBW Wiki puts every recording in release order even when the channel is quiet. Each date leads back to the corresponding download, and the poster gallery keeps the vertical designs visible independently of a social feed. A creator seeking the source of a particular edit can begin at the community profiles.",
+            "For a correction, the most useful details are the title, version and the address of the post in question. That makes it possible to update one platform link while keeping the rest of a release together."
+          ]
         }
       ],
       "links": [
@@ -265,6 +389,399 @@
         {
           "label": "The complete XALPHYN & SBW history",
           "url": "https://xalphyn.netlify.app/articles/the-complete-story-of-xalphyn-and-synthbeatswaves/"
+        },
+        {
+          "label": "Contact SBW",
+          "url": "/contact/"
+        },
+        {
+          "label": "How to identify a version",
+          "url": "/articles/originals-and-alternates/"
+        }
+      ]
+    },
+    {
+      "slug": "dreamy-souls-video",
+      "title": "Dreamy Souls and the VRChat edit",
+      "category": "Collaboration",
+      "dek": "How an early YouTube credit grew into a 4K music video by MetsuVR, with music by XALPHYN.",
+      "art": "dreamy-souls",
+      "sections": [
+        {
+          "heading": "A year and a week after the first upload",
+          "paragraphs": [
+            "The dates at the two ends of this chapter are unusually close on the calendar. Neon Dreams appeared on July 10, 2025. The YouTube upload of Dreamy Souls followed on July 17, 2026, one week after SBW’s first anniversary. The announcement named July 18 as the release date. Both dates belong to the same video.",
+            "In between, the visual work had changed. XALPHYN had gone from animating a still to sorting through sequences for Rise of Tron, TRONVERSE, Neon Hearts and OASIS. A new track now raised a second question. Who had time to make its video?"
+          ]
+        },
+        {
+          "heading": "A familiar face in different worlds",
+          "paragraphs": [
+            "MetsuVR had an answer to that question and a visual vocabulary of his own. His short edits followed a cat avatar through VRChat. Synthwave was already part of his work, and he had credited XALPHYN’s music on his channel. That early practice made the collaboration a natural extension of a friendship.",
+            "For Dreamy Souls, he collected footage across multiple virtual environments. Watch the changes in the setting and then watch the character. A recognizable figure gives the eye somewhere to return to when the editor cuts from one world to the next. The beat can determine when a location changes while the avatar preserves a sense of continuity."
+          ]
+        },
+        {
+          "heading": "Reading the poster",
+          "paragraphs": [
+            "The poster condenses the collaboration into one view. Two figures sit above a neon street. A violet moon hangs over them and the headphones emblem appears both at the top and on the jacket. At the bottom, the credit panel names XALPHYN for music and Metsu for the AMV edit. The handle beside that shorter name is @MetsuVR.",
+            "Open the poster gallery to see the whole vertical composition. The square thumbnail crops the image for a small player and can leave the credits outside the frame."
+          ]
+        },
+        {
+          "heading": "Following the recording",
+          "paragraphs": [
+            "The 4K label belongs to the video. The downloadable track has its own format, duration and credit. The music stays credited to XALPHYN on all three social posts, and the video edit stays credited to MetsuVR. To share the collaboration, use the video links below. To make an edit with the audio, start on the track page and read the usage policy."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Dreamy Souls on Instagram",
+          "url": "https://www.instagram.com/reel/DbTH0DmONDi"
+        },
+        {
+          "label": "Dreamy Souls on Threads",
+          "url": "https://www.threads.com/share/D3oPVTjIH"
+        },
+        {
+          "label": "MetsuVR’s channel",
+          "url": "https://youtube.com/@MetsuVR"
+        },
+        {
+          "label": "See the full poster",
+          "url": "/artwork/#poster-7IuGjLrPK0o"
+        },
+        {
+          "label": "Earlier cinematic videos",
+          "url": "/articles/four-cinematic-releases/"
+        },
+        {
+          "label": "Dreamy Souls on YouTube",
+          "url": "https://youtu.be/7IuGjLrPK0o"
+        }
+      ]
+    },
+    {
+      "slug": "first-summer",
+      "title": "The first summer of SBW",
+      "category": "July and August 2025",
+      "dek": "From the two Neon Dreams recordings to the first retrowave pair, seven titles mapped out very different uses for a night skyline.",
+      "art": "neon-pulse",
+      "sections": [
+        {
+          "heading": "July 10 and 18 · Two views of the skyline",
+          "paragraphs": [
+            "The first Neon Dreams video lasts 2 minutes and 58 seconds. Its alternate, Neon Dreams 2, runs for 3 minutes and 28 seconds. Eight days and thirty seconds separate them in different ways. The dates tell you when each appeared. The running times tell you that an editor cutting to the first recording needs a different timeline for the second.",
+            "The second poster puts a hooded listener above a city with a low magenta sun. The numeral occupies almost as much space as the skyline. It is an unusually clear introduction to how SBW filed alternate versions."
+          ]
+        },
+        {
+          "heading": "July 24 to August 13 · A voice and a machine",
+          "paragraphs": [
+            "Beat The Odds moved the emphasis to a voice and a message about getting back up. Beat The Odds 2 gives the same idea another vocal performance. The respective posters show a figure surrounded by lightning and a listener sitting by a window. One pictures the struggle. The other gives the listener a place to think about it.",
+            "Memory Reboot turns inward. The dark bass phonk title imagines memory as something a machine could start up again. Its two posters use near-identical silhouettes, one ringed in amber, the other in violet. Memory Reboot 2 closes that pair on August 13."
+          ]
+        },
+        {
+          "heading": "August 16 to 26 · A pause and two drives",
+          "paragraphs": [
+            "Neon HeartBeat Fade arrived on August 16. The lo-fi entry gives the image of a dwindling signal a whole track to itself. In this stretch of the archive it is the exception, a single recording between groups of pairs.",
+            "Two days later Neon Drive put motion back into the foreground. The August 20 alternate runs 35 seconds longer than the first video. Infinity Drive and Infinity Drive 2 follow on August 23 and 26. The car on the second Neon Drive poster faces a city. By the second Infinity Drive poster, the skyline is sharing the frame with a planet."
+          ]
+        },
+        {
+          "heading": "August 30 to September 4 · Returning to retrowave",
+          "paragraphs": [
+            "Neon Pulse takes a single heartbeat and imagines it at the scale of the whole city. Its second recording crosses the month boundary on September 4. A calendar sorted only by parent title would lose that detail. The SBW Wiki shows each posting in order so that both sides of the pair remain visible."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "September’s electronic and reggaeton tracks",
+          "url": "/articles/september-experiments/"
+        },
+        {
+          "label": "How numbered versions work",
+          "url": "/articles/originals-and-alternates/"
+        },
+        {
+          "label": "First upload and founder",
+          "url": "/articles/xalphyn-and-the-first-upload/"
+        },
+        {
+          "label": "Neon Dreams 2 on YouTube",
+          "url": "https://youtu.be/85myXyNc4BA"
+        },
+        {
+          "label": "Neon HeartBeat Fade on YouTube",
+          "url": "https://youtu.be/xlC-KRI-tY4"
+        },
+        {
+          "label": "Neon Pulse on YouTube",
+          "url": "https://youtu.be/58oI5HNg1ds"
+        },
+        {
+          "label": "Neon Pulse 2 on YouTube",
+          "url": "https://youtu.be/Ph-p1r2Wn88"
+        }
+      ]
+    },
+    {
+      "slug": "september-experiments",
+      "title": "From Midnight Journey to Galactic Dreams",
+      "category": "September and October 2025",
+      "dek": "A month of paired releases moved through English electronic music, Spanish-language reggaeton and Brazilian phonk before the cinematic period.",
+      "art": "bajo-la-luna",
+      "sections": [
+        {
+          "heading": "The last stretch of paired recordings",
+          "paragraphs": [
+            "September opens with Neon Pulse 2, the second half of a retrowave pair that started in August. Then comes a run of four titles with two recordings apiece. From Midnight Journey on September 8 through Cara Dura! 2 on September 30, a new video arrived every few days.",
+            "The run is worth hearing in order. It catches XALPHYN trying different styles in quick succession and gives each change a second attempt before the next title appears."
+          ]
+        },
+        {
+          "heading": "September 8 and 13 · Out past the city",
+          "paragraphs": [
+            "Midnight Journey uses an English vocal and the idea of travelling through darkness to describe persistence. Its posters expand the distance between the listener and home. On one, a lone figure faces a horizon in space. On the other, an astronaut looks back at a planet. Midnight Journey 2 extends the video from 2:37 to 2:56."
+          ]
+        },
+        {
+          "heading": "September 16 to 25 · Two titles in Spanish",
+          "paragraphs": [
+            "Noche Salvaje and Bajo La Luna take the archive into reggaeton. The titles evoke a wild night and a scene under the moon. Their artwork keeps the wet streets and illuminated palms familiar from the electronic releases, while the switch in language and rhythm gives that setting a different purpose.",
+            "The two Noche Salvaje videos run 2:09 and 2:01. The Bajo La Luna pair goes shorter still, at 1:46 and 1:41. Compare the street reflected in red and pink in the first poster with the cooler crossing in the second. They are useful visual cues when choosing the right recording for an edit."
+          ]
+        },
+        {
+          "heading": "September 28 to October 4 · A sharp turn",
+          "paragraphs": [
+            "Cara Dura! moves into Brazilian phonk. The posters trade the street for a close silhouette and lightning. The red alternate is the darker of the pair. It is also the last numbered recording in this collection.",
+            "Four days later Galactic Dreams opens out to a galaxy. Its 4:14 video is longer than either pair of Spanish-language videos played back to back. It stands alone, the first in a run of single recordings that takes the archive through OASIS and into Dreamy Souls."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "The first summer",
+          "url": "/articles/first-summer/"
+        },
+        {
+          "label": "The cinematic period",
+          "url": "/articles/four-cinematic-releases/"
+        },
+        {
+          "label": "Hearing the bass edits",
+          "url": "/articles/the-bass-boost-playlist/"
+        },
+        {
+          "label": "Midnight Journey on YouTube",
+          "url": "https://youtu.be/4oI-hdBXXt4"
+        },
+        {
+          "label": "Noche Salvaje on YouTube",
+          "url": "https://youtu.be/ze9pOHw0xKQ"
+        },
+        {
+          "label": "Bajo La Luna on YouTube",
+          "url": "https://youtu.be/syH_Xk5AfYo"
+        },
+        {
+          "label": "Cara Dura! on YouTube",
+          "url": "https://youtu.be/-YvvOxNsBKU"
+        },
+        {
+          "label": "Galactic Dreams on YouTube",
+          "url": "https://youtu.be/C3SvevUBLDk"
+        }
+      ]
+    },
+    {
+      "slug": "four-cinematic-releases",
+      "title": "Four cinematic releases, four imagined worlds",
+      "category": "Film and synthwave",
+      "dek": "The October–December 2025 videos moved from blue geometry to a rain-soaked city and the worlds behind a headset.",
+      "art": "tronverse",
+      "sections": [
+        {
+          "heading": "October 8 · Rise of Tron",
+          "paragraphs": [
+            "With Rise of Tron, the release calendar and the video format changed together. There is one recording for this title, and the archive lists its video in 4K. The visual question is how to give the impression of motion through a digital environment. A bright line can work as a route, an edge or a boundary depending on where the next shot places it.",
+            "For a comparison, play the early Neon Dreams visualizer beside this video. In the visualizer the picture holds its position and the effect supplies the movement. In the cinematic edit, choosing when to leave one view for another becomes part of the rhythm."
+          ]
+        },
+        {
+          "heading": "October 12 · TRONVERSE",
+          "paragraphs": [
+            "TRONVERSE follows four days later. Its name expands the frame from a single rising figure to a whole world. The artwork puts a tiny person between high vertical planes of blue light. Scale does much of the storytelling before the video begins.",
+            "Both October videos are listed in 4K. The first runs 3:49 and the second 2:57. Watching the shorter piece immediately afterward is a way to see how much visual identity the two share despite the change in running time."
+          ]
+        },
+        {
+          "heading": "November 6 · Neon Hearts",
+          "paragraphs": [
+            "Neon Hearts brings the camera down to street level. Its poster names Blade Runner 2049 as an inspiration. A person in a dark coat stands below an immense illuminated face. The hand in the upper half points into the world occupied by the smaller figure. A parked car and the reflections at street level give the eye a human measure of the scene.",
+            "The title carries two ideas at once. Neon describes the light that fills the frame. Hearts draws attention back to the people living beneath it. The video takes the sense of isolation hinted at in Neon HeartBeat Fade and gives it an urban setting."
+          ]
+        },
+        {
+          "heading": "December 26 · OASIS",
+          "paragraphs": [
+            "The OASIS poster names Ready Player One and places the title directly across a headset. Farther down the image, a figure raises a fist toward a glowing entrance. The same question appears twice, once from outside a headset and once from inside an imagined space. The video arrived on December 26 in Pakistan time.",
+            "The next entry replaces the idea of a virtual destination with footage recorded in actual VRChat worlds. That change also brings in a new visual editor, MetsuVR. Dreamy Souls makes a useful fifth stop after these four videos."
+          ]
+        },
+        {
+          "heading": "Screen references and credits",
+          "paragraphs": [
+            "These are independent edits presented by SynthBeatsWaves. The film references describe the visuals. XALPHYN receives the music credit, and the label makes its own downloadable recordings available under the usage policy. The poster gallery and the linked videos let you compare the different visual treatments."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "How the editing process changed",
+          "url": "/articles/from-visualizers-to-cinematic-videos/"
+        },
+        {
+          "label": "The VRChat collaboration",
+          "url": "/articles/dreamy-souls-video/"
+        },
+        {
+          "label": "Rise of Tron on YouTube",
+          "url": "https://youtu.be/fRW37ydG9jg"
+        },
+        {
+          "label": "TRONVERSE on YouTube",
+          "url": "https://youtu.be/bfEvV3FIt4k"
+        },
+        {
+          "label": "Neon Hearts on YouTube",
+          "url": "https://youtu.be/4qWX9C_GX-E"
+        },
+        {
+          "label": "OASIS on YouTube",
+          "url": "https://youtu.be/RX5lXe97dEM"
+        }
+      ]
+    },
+    {
+      "slug": "the-bass-boost-playlist",
+      "title": "Inside the bass-boost playlist",
+      "category": "Community listening guide",
+      "dek": "Skadoucher Bass Boosts brings recordings from different corners of XALPHYN’s catalog together on one YouTube playlist.",
+      "art": "memory-reboot",
+      "sections": [
+        {
+          "heading": "A second way into the catalog",
+          "paragraphs": [
+            "Someone who starts on the SBW channel hears the releases in the order XALPHYN posted them. Someone who starts on Skadoucher Bass Boosts’ channel can move straight from synthwave to a Spanish-language track. The playlist follows the editor’s selections. It offers an alternative way to hear connections across the catalog.",
+            "The channel also covers music beyond this project. The dedicated XALPHYN playlist, linked below, is the useful starting point for the work the two have in common. It keeps the editor’s own titles and publication order visible."
+          ]
+        },
+        {
+          "heading": "What to listen for",
+          "paragraphs": [
+            "Choose a video from the playlist and find its source by title in the music catalog. If there are two recordings, check the version before comparing them. Listen to the opening phrase of each at a comfortable, similar volume. Then pick a section where percussion and a sustained bass sound overlap.",
+            "First follow the attack of the kick, the brief sound that marks the beat. Then follow the longer pitch underneath it. Increasing the low frequencies can make either part stand out and can change how much space the voice seems to occupy. Different headphones and phone speakers will reproduce that balance differently. The exact processing settings are the editor’s own."
+          ]
+        },
+        {
+          "heading": "Three kinds of contribution",
+          "paragraphs": [
+            "Beat The Odds 2 illustrates a separate performance. A bass-boosted edit starts with a performance that already exists and changes the weight given to its frequencies. A video like Dreamy Souls takes a third path, giving an existing recording a visual interpretation. These distinctions explain why the website has separate entries for versions, a playlist for audio edits and a video credit for MetsuVR."
+          ]
+        },
+        {
+          "heading": "Give both creators a route back",
+          "paragraphs": [
+            "When sharing a specific bass-boosted edit, point to Skadoucher’s upload. Add the title and the source page for XALPHYN’s recording. This keeps the two creative decisions visible and lets another listener follow the comparison. The community profiles collect the creators’ official links."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "XALPHYN bass-boost playlist",
+          "url": "https://youtube.com/playlist?list=PLUBSZ3VPIH8X0TMOSXZQX1DNQTEYOIVEV"
+        },
+        {
+          "label": "Skadoucher on YouTube",
+          "url": "https://youtube.com/@SKADOUCHERBASSBOOSTS"
+        },
+        {
+          "label": "Skadoucher on TikTok",
+          "url": "https://www.tiktok.com/@SKADOUCHER"
+        },
+        {
+          "label": "How versions are grouped",
+          "url": "/articles/originals-and-alternates/"
+        },
+        {
+          "label": "September’s genre changes",
+          "url": "/articles/september-experiments/"
+        }
+      ]
+    },
+    {
+      "slug": "originals-and-alternates",
+      "title": "Why 17 titles have 27 recordings",
+      "category": "Catalog guide",
+      "dek": "A guide to alternate recordings, video dates, downloadable audio, credits and the different versions of one title.",
+      "art": "infinity-drive",
+      "sections": [
+        {
+          "heading": "Count the titles first",
+          "paragraphs": [
+            "The catalog holds ten pairs and seven single recordings. Each pair gets one page because its two recordings share a title. Each recording gets its own player entry, audio file, video links and posting date. That makes seventeen track pages and twenty-seven choices in the queue.",
+            "The pairs are Neon Dreams, Beat The Odds, Memory Reboot, Neon Drive, Infinity Drive, Neon Pulse, Midnight Journey, Noche Salvaje, Bajo La Luna and Cara Dura!. The single entries are Neon HeartBeat Fade, Galactic Dreams, Rise of Tron, TRONVERSE, Neon Hearts, OASIS and Dreamy Souls."
+          ]
+        },
+        {
+          "heading": "The number 2",
+          "paragraphs": [
+            "A second recording can change vocal delivery, duration or arrangement. A larger number does not tell you whether the music will be slower or longer. Neon Drive 2 runs longer than its first version. Neon Pulse 2 runs shorter. For a vocal comparison, try both performances of Beat The Odds.",
+            "In the poster gallery the numeral is often part of the design. In the SBW Wiki each version has its own row. Both routes take you to a specific recording on a shared track page. Copy that address if you want someone to land beside the correct download."
+          ]
+        },
+        {
+          "heading": "Three posts, one recording",
+          "paragraphs": [
+            "The first YouTube publication supplies the date in the timeline, expressed in Pakistan time. The Instagram reel and Threads post give two further ways to watch the video. A later repost can bring an older track to a new audience without moving that track forward in the timeline.",
+            "Dreamy Souls carries an additional date because its announcement and upload were a day apart. The July 17 upload and July 18 announcement are documented on the same page. View figures in the recording details are historical snapshots."
+          ]
+        },
+        {
+          "heading": "Choosing the file for an edit",
+          "paragraphs": [
+            "The audio duration beside Play is measured from the downloadable file. The duration on the YouTube line describes the video and may differ slightly. A 4K label describes the video picture. The audio label tells you the container and bitrate of the copy available here.",
+            "The original MP3 and M4A files are kept in their supplied formats. Use the format filter if your editor accepts only one type. For an existing edit, compare the opening and final beats with your timeline before swapping versions."
+          ]
+        },
+        {
+          "heading": "Keeping the credits with the recording",
+          "paragraphs": [
+            "The Copy credit button beside each version gives that recording’s title, XALPHYN’s artist credit, the presenting label and the original video link. The usage policy explains how the downloadable music can be used. If you are pointing to a finished collaboration, include its editor as well. The community profiles identify those contributions."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "All 27 recordings",
+          "url": "/wiki/#timeline"
+        },
+        {
+          "label": "Audio use and credits",
+          "url": "/usage/"
+        },
+        {
+          "label": "How the bass edits differ",
+          "url": "/articles/the-bass-boost-playlist/"
+        },
+        {
+          "label": "The first two months",
+          "url": "/articles/first-summer/"
         }
       ]
     }
@@ -291,6 +808,27 @@
           ]
         },
         {
+          "heading": "Running the label",
+          "paragraphs": [
+            "XALPHYN runs SBW independently. On a release page the artist line tells you who made the music, the label line tells you who presented it, and an additional editing credit identifies a contributor to that particular video. All three lines matter on Dreamy Souls.",
+            "The work behind the channel includes choosing which recordings go together, preparing visuals, publishing videos and keeping the credits consistent when a track reaches another platform. On most of the early uploads XALPHYN could handle the visuals with a moving still. Cutting the later videos around individual shots made time a much bigger part of the decision to release a track."
+          ]
+        },
+        {
+          "heading": "The recording credit",
+          "paragraphs": [
+            "XALPHYN used AI music tools for the 2025–26 recordings. Across the ten paired titles there are twenty separate audio files. On Beat The Odds, a change in vocal delivery is a reason to hear both versions. For Neon Drive the two arrangements also occupy quite different spans of time. The music catalog preserves the choices side by side.",
+            "The clearest way to trace XALPHYN’s synthwave work is to start with Neon Dreams, move to the slower atmosphere of Neon HeartBeat Fade and then watch Rise of Tron. The jump from August to October takes the listener from a fading signal to a fully imagined digital world."
+          ]
+        },
+        {
+          "heading": "Working with other creators",
+          "paragraphs": [
+            "MetsuVR was already editing to the music before the pair worked together on Dreamy Souls. XALPHYN credits him as the first YouTube creator he saw name the track in an edit. Skadoucher Bass Boosts approached the same collection through sound, building a playlist of low-end edits. XALPHYN describes both creators as friends.",
+            "For a creator working with one of these tracks, the relevant commitment is the label’s usage policy. SBW makes the downloadable music available for edits and streams while asking creators to leave the artist credit and ownership intact."
+          ]
+        },
+        {
           "heading": "More about XALPHYN",
           "paragraphs": [
             "Visit the artist’s official site for its articles, artist profile and linked public socials. The personal identity of the person behind the project is separate from the artist persona."
@@ -309,6 +847,30 @@
         {
           "label": "The complete XALPHYN & SBW history",
           "url": "https://xalphyn.netlify.app/articles/the-complete-story-of-xalphyn-and-synthbeatswaves/"
+        },
+        {
+          "label": "How the first upload came together",
+          "url": "/articles/xalphyn-and-the-first-upload/"
+        },
+        {
+          "label": "The four cinematic releases",
+          "url": "/articles/four-cinematic-releases/"
+        },
+        {
+          "label": "Artist entry on MusicBrainz",
+          "url": "https://musicbrainz.org/artist/c60cfd9b-b037-4301-8e59-88dca687f906"
+        },
+        {
+          "label": "XALPHYN on Genius",
+          "url": "https://genius.com/XALPHYN"
+        },
+        {
+          "label": "XALPHYN on Last.fm",
+          "url": "https://www.last.fm/user/XALPHYN"
+        },
+        {
+          "label": "XALPHYN on Discogs",
+          "url": "https://www.discogs.com/user/XALPHYN"
         }
       ],
       "photoSource": "Supplied for this site by XALPHYN"
@@ -331,6 +893,20 @@
           "heading": "Connection to SynthBeatsWaves",
           "paragraphs": [
             "MetsuVR supported XALPHYN by making edits using his tracks. When XALPHYN didn’t have time to produce a video for Dreamy Souls, MetsuVR stepped in as a visual collaborator. The video first appeared on YouTube on July 17, 2026, with July 18 announced as the release date."
+          ]
+        },
+        {
+          "heading": "An early credit on YouTube",
+          "paragraphs": [
+            "XALPHYN remembers MetsuVR as the first YouTube creator he saw use one of his synthwave tracks in an edit and mention the source. The credit gave someone watching the avatar a way to find the whole song. It also let the artist see how the track worked against somebody else’s footage.",
+            "That connection grew into a friendship. The distinction between their early exchanges and the July 2026 release is visible in the credits. On the earlier edits MetsuVR chose a track for his own work. On Dreamy Souls, the edit itself became the video that SynthBeatsWaves published."
+          ]
+        },
+        {
+          "heading": "The 4K edit",
+          "paragraphs": [
+            "MetsuVR recorded footage in several VRChat worlds and assembled it around the music. The recurring character gives the viewer a point of reference when the surroundings change. The release poster puts the cat beside XALPHYN’s illustrated figure and prints the two credits under the city.",
+            "The poster uses the shorter name Metsu for the AMV editor and gives the handle @MetsuVR. The full profile name and the abbreviated poster credit refer to the same creator. XALPHYN made the recording. MetsuVR’s contribution is the visual edit."
           ]
         },
         {
@@ -362,6 +938,22 @@
         {
           "label": "Watch Dreamy Souls",
           "url": "https://youtu.be/7IuGjLrPK0o"
+        },
+        {
+          "label": "Inside the Dreamy Souls edit",
+          "url": "/articles/dreamy-souls-video/"
+        },
+        {
+          "label": "Dreamy Souls on Instagram",
+          "url": "https://www.instagram.com/reel/DbTH0DmONDi"
+        },
+        {
+          "label": "Dreamy Souls on Threads",
+          "url": "https://www.threads.com/share/D3oPVTjIH"
+        },
+        {
+          "label": "The video archive",
+          "url": "/articles/from-visualizers-to-cinematic-videos/"
         }
       ],
       "photoSource": "Supplied for this site by XALPHYN"
@@ -387,6 +979,20 @@
           ]
         },
         {
+          "heading": "Following the playlist",
+          "paragraphs": [
+            "The XALPHYN playlist on Skadoucher’s YouTube channel brings together edits drawn from different parts of the catalog. The selections cross from synthwave into the Spanish-language side of the project. Those styles sit apart on the original release calendar. The playlist connects them through one editor’s interest in the low end.",
+            "XALPHYN counts Skadoucher as a friend and credits the time he spent revisiting the recordings. For a listener arriving through the playlist, the music catalog gives the original title, posting date and source video. The editor’s channel is the place to hear the corresponding boost."
+          ]
+        },
+        {
+          "heading": "Where the edit credit belongs",
+          "paragraphs": [
+            "A bass boost changes the balance of an existing recording. The source has its own vocal, timing and arrangement before the editor starts. For that reason Skadoucher’s work sits alongside SBW’s numbered versions. A track ending in 2 was already a separate recording in XALPHYN’s catalog.",
+            "If you are documenting a particular edit, link the upload on Skadoucher’s channel as well as the source recording by XALPHYN. The two links preserve who created each part and give listeners a direct comparison."
+          ]
+        },
+        {
           "heading": "Thank you, Skadoucher",
           "paragraphs": [
             "Thank you for spending time with the catalog and giving listeners another way to hear these tracks. The playlist is a record of that support and a welcome companion to the original videos."
@@ -401,6 +1007,10 @@
         {
           "label": "TikTok · @SKADOUCHER",
           "url": "https://www.tiktok.com/@SKADOUCHER"
+        },
+        {
+          "label": "A listening guide to the playlist",
+          "url": "/articles/the-bass-boost-playlist/"
         },
         {
           "label": "XALPHYN bass-boost playlist",

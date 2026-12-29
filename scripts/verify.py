@@ -95,3 +95,16 @@ assert {item["file"] for item in queue} == expected
 assert len(queue) == len(expected)
 assert not (site / "layout-check.html").exists()
 print(f"Passed {len(pages)} page checks, {len(sitemap)} sitemap URLs, {len(expected)} unchanged downloads and {sum(len(p.links) for p in pages.values())} references.")
+
+telegram = "https://t.me/synthbeatswaves"
+threads = "https://www.threads.com/share/D3oPVTjIH"
+assert all(telegram in p.links for p in pages.values())
+assert all(pages[path].links.count(telegram)>=2 for path in ("/wiki/", "/contact/", "/community/"))
+assert threads in pages["/music/dreamy-souls/"].links and threads in pages["/articles/dreamy-souls-video/"].links
+assert len(set(link for link in pages["/artwork/"].links if link.startswith("/assets/posters/")))==21
+for t in catalog:
+    for e in t["editions"]:
+        key=e["youtube"].rsplit("/",1)[1]
+        for route in ("/wiki/","/artwork/"):
+            assert "/music/"+t["slug"]+"/#v-"+key in pages[route].links
+print("Verified Telegram links, Dreamy Souls on Threads, 21 posters and 27 edition links in the gallery and timeline.")
