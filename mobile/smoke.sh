@@ -23,16 +23,26 @@ for i in {1..100}; do
   if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]];then break;fi
   sleep 3
 done
-adb shell wm size 1080x2160
-adb shell wm density 420
+adb shell wm size 720x1440
+adb shell wm density 280
 adb shell input keyevent 82
 adb install SBW.apk
 adb shell am start -W app.synthbeatswaves.player/.Player
 sleep 7
 snap(){
  adb exec-out screencap -p > "$1.png"
- adb shell uiautomator dump /sdcard/tree.xml
- adb exec-out cat /sdcard/tree.xml > "$1.xml"
+ for attempt in 1 2 3 4; do
+  adb shell rm -f /sdcard/tree.xml
+  adb shell uiautomator dump /sdcard/tree.xml || continue
+  adb exec-out cat /sdcard/tree.xml > "$1.xml"
+  if grep -q 'android.widget.Button' "$1.xml"; then
+    adb exec-out screencap -p > "$1.png"
+    return
+  fi
+  sleep 2
+ done
+ echo "WebView accessibility tree unavailable on $1" >&2
+ return 1
 }
 snap library
 adb logcat -d | grep -E 'CONSOLE|AndroidRuntime|synthbeatswaves.player' | tail -25 || true
@@ -53,6 +63,8 @@ tap library Play
 snap playing
 grep -q 'Pause' playing.xml
 tap playing 'Visualizer ↗'
+sleep 12
+adb logcat -d | grep -E 'CONSOLE|AndroidRuntime|Choreographer|chromium|ANR in' | tail -15 || true
 snap spectrum
 grep -qE 'Pause motion|Animate' spectrum.xml
 adb shell input keyevent 4
