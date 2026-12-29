@@ -148,3 +148,13 @@ dialog.sheet{width:min(92vw,28rem);max-width:none;max-height:86dvh;overflow:auto
  .head-tools .back-to-app{font-size:.8rem;padding-inline:.55rem}
  .back-to-app .ico{display:none}
 }
+.print.square,.edition .mini img{aspect-ratio:1}
+.mini img{width:clamp(68px,9vw,104px);height:auto}
+.exhibits .social-row{flex-wrap:wrap}
+.exhibits .social{padding-inline:.7rem}
+.stories img[src*="squares/"]{object-fit:contain;aspect-ratio:1;height:auto;align-self:center}
+.banner:has(img[src*="squares/"]){background:radial-gradient(ellipse at center,#3d1a72,#10112b 80%);height:clamp(270px,37vw,505px)}
+.banner img[src*="squares/"]{object-fit:contain;height:100%;width:100%}
+.visual-title h2{font-size:clamp(1.85rem,min(6vw,7vh),4.7rem)}
+@media(max-height:530px){.visual-title .tag{display:none}.visual-title h2{font-size:1.26rem}.visual-title{bottom:calc(var(--slot) + .5rem)}}
+@media(max-width:540px){.stories img[src*="squares/"]{width:100%;max-height:52vw;object-position:center;background:#111228}}

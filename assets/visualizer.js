@@ -28,19 +28,55 @@ window.sbwDrive = function(canvas, analyser, isPlaying) {
       bg.fillRect(x*w,y*y0,size,size);
     }
   }
-  function sun() {
-    const radius=unit*(.17+bass*.012), cy=y0-unit*.127;
-    ctx.save();
-    ctx.beginPath();ctx.arc(x0,cy,radius,0,Math.PI*2);ctx.clip();
-    const g=ctx.createLinearGradient(0,cy-radius,0,cy+radius);
-    g.addColorStop(0,'#fff1b8');g.addColorStop(.35,'#ff8d80');g.addColorStop(.74,'#ff37b2');g.addColorStop(1,'#bd2df0');
-    ctx.fillStyle=g;ctx.fillRect(x0-radius,cy-radius,2*radius,radius*.85);
-    for(let i=0;i<9;i++){
-      const top=cy+(-.14 + i*.106)*radius;
-      ctx.fillRect(x0-radius,top,2*radius,radius*(.098-i*.009));
+  const mark=new Image();
+  mark.onload=()=>{if(still&&w&&h)paint()};
+  mark.src=location.protocol==='file:'?'sbw-original.webp':'/assets/sbw-original.webp';
+  const smoothed=new Float32Array(128);
+  function orbit(){
+    const r=Math.min(w*.222,h*.151)*(1+bass*.06);
+    const cy=h*.365;
+    ctx.save();ctx.translate(x0,cy);
+    const edge=ctx.createLinearGradient(-r,-r,r,r);
+    edge.addColorStop(0,'#fc76ff');edge.addColorStop(.5,'#837dff');edge.addColorStop(1,'#12faff');
+    ctx.shadowBlur=20+r*.09*bass;ctx.shadowColor='#7047ff';
+    ctx.fillStyle='#05091b';ctx.strokeStyle=edge;ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);ctx.fill();ctx.stroke();
+    ctx.shadowBlur=0;
+    ctx.save();ctx.clip();
+    if(mark.naturalWidth)ctx.drawImage(mark,-r,-r,r*2,r*2);
+    ctx.restore();
+    ctx.lineCap='round';
+    const sample=analyser();
+    if(sample?.getByteTimeDomainData && !still && isPlaying())sample.getByteTimeDomainData(wave);
+    else wave.fill(128);
+    ctx.lineWidth=Math.max(1.6,r*.024);
+    ctx.beginPath();
+    for(let i=0;i<128;i++){
+      const angle=i*Math.PI/64-Math.PI/2;
+      const band=1+Math.floor(156*(Math.min(i,128-i)/64)**2);
+      const power=(bins[band]+bins[band+1]) / 510;
+      smoothed[i]=still?0:.57*smoothed[i]+.43*power;
+      const start=r*1.065;
+      const end=start+r*(.024+.39*smoothed[i]**2+.14*Math.abs(wave[i]-128)/128);
+      const x=Math.cos(angle),y=Math.sin(angle);
+      ctx.moveTo(x*start,y*start);ctx.lineTo(x*end,y*end);
+    }
+    ctx.stroke();
+    // Perspective projection of an inclined orbit. Occult its rear arc behind the badge.
+    ctx.rotate(-.22);
+    const tilt=.32+.09*Math.sin(clock*.47);
+    for(let i=0;i<72;i++){
+      const a=i*Math.PI/36+clock*.29;
+      const depth=Math.sin(a);
+      const scale=1/(1-.17*depth);
+      const x=Math.cos(a)*1.78*r*scale,y=depth*r*tilt*scale;
+      if(depth<0 && x*x+y*y<r*r*1.07)continue;
+      ctx.globalAlpha=(.36+.17*depth)*(i%9===0?1.8:1);
+      ctx.fillStyle=edge;ctx.beginPath();ctx.arc(x,y,scale*r*(i%9===0?.021:.008),0,2*Math.PI);ctx.fill();
     }
     ctx.restore();
   }
+  const wave=new Uint8Array(512);
   const rows=56, side=36;
   const mesh=Array.from({length:rows},()=>new Float32Array((side*2+1)*2));
   function paint() {
@@ -49,7 +85,7 @@ window.sbwDrive = function(canvas, analyser, isPlaying) {
     const a=analyser();
     if(a && isPlaying() && !still) a.getByteFrequencyData(bins);else bins.fill(0);
     bass=bass*.8+((bins[1]+bins[2]+bins[3]+bins[4])/1020)*.2;
-    sun();
+
     const drift=.18*Math.sin(clock*.42), cam=1.67+bass*.13;
     for(let i=0;i<rows;i++){
       const z=(i+2-shift%1)*.83 + Math.pow(Math.max(0,i-43),2)*.64;
@@ -96,6 +132,7 @@ window.sbwDrive = function(canvas, analyser, isPlaying) {
     const shade=ctx.createLinearGradient(0,h*.57,0,h);
     shade.addColorStop(0,'#03011500');shade.addColorStop(1,'#020211ec');
     ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+    orbit();
   }
   function loop(now){
     if(still||canvas.parentElement.hidden)return;

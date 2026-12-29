@@ -66,6 +66,12 @@ for slug in ("dreamy-souls","neon-hearts","oasis"):
     next(t for t in cat if t["slug"]==slug)["editions"][0]["poster"]=slug
 next(t for t in cat if t["slug"]=="neon-dreams")["editions"][1]["poster"]="neon-dreams-2"
 
+def square(e):
+    return "/assets/squares/"+vid(e)+".webp"
+
+def genre(t,e):
+    return "Dark Heavy Synth / Electronic" if vid(e)=="4mwQzsyHeKE" else t["genre"]
+
 def duration(n):
     m, sec = divmod(round(n),60)
     return f"{m}:{sec:02}"
@@ -86,11 +92,12 @@ tracks = []
 for t in catalogue:
     for e in t["editions"]:
         key = vid(e)
+        e["genre"]=genre(t,e)
         a = info[key]
         src = "/audio/" + key + "." + a["ext"]
         assert (OUT/src[1:]).is_file() and (OUT/pic(t["slug"])[1:]).is_file(), e["title"]
-        tracks.append(dict(id=key, title=e["title"], page=tlink(t), cover=poster(e) or pic(t["slug"]), file=src,
-                           size=(OUT/src[1:]).stat().st_size, length=round(a["duration"],3), peaks=waves.get(key,[]), genre=t["genre"]))
+        tracks.append(dict(id=key, title=e["title"], page=tlink(t), cover=square(e), file=src,
+                           size=(OUT/src[1:]).stat().st_size, length=round(a["duration"],3), peaks=waves.get(key,[]), genre=genre(t,e)))
 assert len(tracks)==len({t["id"] for t in tracks})
 (OUT/"assets"/"queue.js").write_text("window.SBW_TRACKS="+json.dumps(tracks,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")+";\n")
 version = hashlib.sha256(b"".join((OUT/"assets"/name).read_bytes() for name in
@@ -199,7 +206,7 @@ def card(t, detailed=False):
             data-views="{sum(int(x['views'] or 0) for x in editions)}" data-bitrate="{max(int(info[vid(x)]['quality'].split()[-2]) for x in editions)}"'''
     extra = f'<div class="fine">{stamp(e)} · {len(editions)} {"versions" if len(editions)>1 else "version"}</div>' if detailed else ""
     return f'''<article class="release" {data}><div class="sleeve">
-    <a tabindex="-1" aria-label="{h(name)} details" href="{tlink(t)}">{img(poster(e) or pic(t['slug']))}</a>
+    <a tabindex="-1" aria-label="{h(name)} details" href="{tlink(t)}">{img(square(e))}</a>
     {play(e)}</div><h3>{anchor(tlink(t),name)}</h3><p>{h(t["genre"])}</p>{extra}</article>'''
 
 def cards(lst,extra=""):
@@ -225,6 +232,13 @@ stories[3]["title"] = "A quieter 2027"
 story_art = [pic("studio"), pic("neon-dreams"), "/assets/hero.webp", pic("neon-heartbeat-fade")]
 
 story_art.extend(pic(a["art"]) for a in stories[4:])
+def primary_cover(slug):
+    return square(by_slug[slug]["editions"][0])
+story_art[1]=primary_cover("neon-dreams")
+story_art[3]=primary_cover("neon-heartbeat-fade")
+for ix,story in enumerate(stories[4:],4):
+    if story["art"] in by_slug:
+        story_art[ix]=primary_cover(story["art"])
 def stories_grid(limit=None):
     return '<div class="stories">'+''.join(
         f'''<a href="/articles/{s["slug"]}/">{img(image)}<div><span class="minor">{h(s["category"])}</span>
@@ -300,9 +314,9 @@ def edition(e):
     video = " · "+e["quality"] if e["quality"] else ""
     links = "".join(anchor(e[k.lower()],k,"social",k.lower()) for k in ["YouTube","Instagram","Threads"])
     credit = f'“{e["title"]}” by XALPHYN · Presented by SynthBeatsWaves. {e["youtube"]}'
-    art = f'<a class="mini" href="/artwork/#poster-{key}">{img(poster(e),e["title"]+" poster")}</a>' if poster(e) else ""
+    art = f'<a class="mini" href="/artwork/#poster-{key}">{img(square(e),e["title"]+" cover")}</a>'
     return f'''<article class="edition" id="v-{key}"><div class="ed-title">
-    {art}<div class="ed-info"><h3>{h(e["title"])}</h3><p>{duration(audio["duration"])} · {h(audio["quality"])}</p></div>
+    {art}<div class="ed-info"><h3>{h(e["title"])}</h3><p>{h(e.get("genre", ""))} · {duration(audio["duration"])} · {h(audio["quality"])}</p></div>
     <div class="actions">{play(e,"btn primary ed-play","Play")}
     <a class="btn ghost" href="{url}" download="{h("XALPHYN - "+e["title"]+"."+ext)}">{icon("download")}Download {ext.upper()}</a></div></div>
     <p class="fine">YouTube · {stamp(e)} · {duration(e["duration"])}{video} · {e["views"]:,} views (snapshot)</p>
@@ -316,11 +330,11 @@ def related(t):
 
 for i,t in enumerate(catalogue):
     slug, editions = t["slug"], t["editions"]
-    img_url = poster(editions[0]) or pic(slug)
+    img_url = square(editions[0])
     others = sorted((x for x in catalogue if x!=t),key=lambda x: (x["genre"]!=t["genre"],abs(catalogue.index(x)-i)))[:4]
     extra = '<p>Video by <a href="/community/metsuvr/">MetsuVR</a>. First uploaded July 17, 2026 and announced for July 18.</p>' if slug=="dreamy-souls" else ""
     content = f'''<div class="wrap detail-top"><div class="crumb"><a href="/music/">Music</a> / {h(t["title"])}</div>
-    <div class="feature"><div class="cover {"tall" if poster(editions[0]) else ""}">{img(img_url,"Cover art for "+t["title"],"",False)}</div><div>
+    <div class="feature"><div class="cover">{img(img_url,"Cover art for "+t["title"],"",False)}</div><div>
     {kicker(t["genre"])}<h1>{h(t["title"])}</h1><div class="credits">{anchor("/community/xalphyn/","XALPHYN")} <span>·</span> Presented by {anchor("/about/","SynthBeatsWaves")}</div>
     <p>{h(t["description"])}</p>{extra}<div class="actions">{play(editions[0],"btn primary ed-play","Play track")}{anchor("#listen","Versions & downloads","btn ghost","download")}</div>
     </div></div></div>
@@ -364,7 +378,7 @@ def sample(name):
         return ""
     t,e=next((t,e) for t in cat for e in t["editions"] if e["title"]==name)
     target=tlink(t)+"#v-"+vid(e)
-    return f"""<div class="sample"><a href="{target}">{img(poster(e) or pic(t["slug"]))}
+    return f"""<div class="sample"><a href="{target}">{img(square(e))}
         <span><b>{h(name)}</b><small>XALPHYN · {stamp(e)}</small></span></a>
         {play(e,"round")}{anchor(e["youtube"],"Video","text-link","youtube")}</div>"""
 
@@ -394,8 +408,8 @@ def banner(image):
 page("/community/","Community","Meet XALPHYN, MetsuVR and Skadoucher Bass Boosts.",intro("Behind the music","Community",
     "Meet the artist who started SBW and the creators who took the tracks into VRChat and bass-boosted edits.")+
     f'''<section class="wrap">{profiles()}</section><section class="wrap block">{heading("Community projects")}
-    <div class="stories"><a href="/music/dreamy-souls/">{img(pic("dreamy-souls"))}<div><span class="minor">MetsuVR</span><h3>Dreamy Souls</h3><p>Watch the VRChat music video or play the original recording.</p></div></a>
-    <a href="{h(people[2]["links"][-1]["url"])}" target="_blank" rel="noopener noreferrer">{img(pic("neon-pulse"))}<div><span class="minor">Skadoucher Bass Boosts</span><h3>Bass-boosted edits</h3><p>Hear the selection of XALPHYN tracks that Skadoucher edited for his YouTube playlist.</p></div></a></div>
+    <div class="stories"><a href="/music/dreamy-souls/">{img(primary_cover("dreamy-souls"))}<div><span class="minor">MetsuVR</span><h3>Dreamy Souls</h3><p>Watch the VRChat music video or play the original recording.</p></div></a>
+    <a href="{h(people[2]["links"][-1]["url"])}" target="_blank" rel="noopener noreferrer">{img(primary_cover("neon-pulse"))}<div><span class="minor">Skadoucher Bass Boosts</span><h3>Bass-boosted edits</h3><p>Hear the selection of XALPHYN tracks that Skadoucher edited for his YouTube playlist.</p></div></a></div>
     </section><section class="wrap invite"><h2>Join the community</h2><div class="actions">{anchor(socials["Telegram"],"Telegram","btn ghost")}{join()}</div></section>''')
 for i,p in enumerate(people):
     path = "/community/"+p["slug"]+"/"
@@ -424,16 +438,26 @@ page("/about/",about["title"],about["dek"],intro("Our history",about["title"],ab
 def directory(name, links):
     return '<section><h2>'+h(name)+'</h2>'+''.join(anchor(url,k) for k,url in links.items())+'</section>'
 
-# Original aspect ratios are preserved. Fallback art is labeled separately.
-gallery = intro("Visual archive","Poster gallery","Open the full artwork or jump to its recording. “Site cover” marks a design made for this archive. Each Instagram link opens the corresponding reel.")
-gallery += '<div class="wrap exhibits">'
-for t in cat:
-    for e in t["editions"]:
-        src = poster(e) or pic(t["slug"])
-        gallery += f"""<article id="poster-{vid(e)}"><a class="print {"" if poster(e) else "design"}" data-title="{h(e["title"])}" href="{src}" target="_blank" rel="noopener">{img(src,"Open full artwork for "+e["title"])}</a>
-        <span class="minor">{stamp(e)} · {"Poster" if poster(e) else "Site cover"}</span>
-        <h3>{anchor(tlink(t)+"#v-"+vid(e),e["title"])}</h3><div class="social-row">{play(e,"social","Play")}{anchor(e["instagram"],"Reel","social","instagram")}</div></article>"""
-page("/artwork/","Poster gallery","Browse SBW posters, cover artwork and the matching recordings and reels.",gallery+"</div>")
+gallery = intro("Visual archive","Covers & posters","A square sleeve for each recording. The reel collection preserves the available vertical artwork. Open Instagram to view any of the 27 releases.")
+gallery += '<div class="wrap actions"><a class="btn primary" href="#covers">27 square covers</a><a class="btn ghost" href="#reels">Reel posters</a></div>'
+for tall in (False, True):
+    collection = "reels" if tall else "covers"
+    gallery += f'<section class="wrap block" id="{collection}">'+heading("Reel posters" if tall else "Square covers")+'<div class="exhibits">'
+    for t in cat:
+        for e in t["editions"]:
+            key=vid(e)
+            src=poster(e) if tall else square(e)
+            if not src:
+                continue
+            jump="reel-" if tall else "poster-"
+            ref=("#poster-"+key) if tall else ("#reel-"+key if poster(e) else "")
+            pairing=anchor(ref,"Square cover" if tall else "Reel poster","social") if ref else ""
+            gallery += f"""<article id="{jump}{key}"><a class="print {'vertical' if tall else 'square'}" href="{src}" target="_blank" rel="noopener">{img(src,"Open full artwork for "+e["title"])}</a>
+            <span class="minor">{stamp(e)} · {"Reel poster" if tall else "Cover art"}</span>
+            <h3>{anchor(tlink(t)+"#v-"+key,e["title"])}</h3><div class="social-row">{play(e,"social","Play")}{anchor(e["instagram"],"Reel","social","instagram")}{pairing}</div></article>"""
+    gallery+="</div></section>"
+gallery+='<section class="wrap block"><h2>More reels on Instagram</h2><div class="social-row">'+''.join(anchor(e["instagram"],e["title"],"social","instagram") for t in cat for e in t["editions"] if not poster(e))+'</div></section>'
+page("/artwork/","Covers & posters","Browse the square sleeves, original vertical posters and matching reels for XALPHYN’s recordings.",gallery)
 
 wiki = intro("Reference","SBW Wiki","Explore the people, artwork and stories behind 17 titles and 27 recordings.")+'''<div class="wrap wiki-tools"><label class="search">'''+icon("search")+'''<input id="lookup" type="search" aria-label="Search the wiki" placeholder="Search titles, genres, dates, people and stories"></label><span id="found" role="status"></span></div><div class="wrap directory">'''
 wiki += directory("Tracks",{t["title"]:tlink(t) for t in sorted(cat,key=lambda x:x["title"].lower())})
@@ -443,7 +467,7 @@ wiki += directory("Label",{"SBW Player":"/app/","History":"/about/","Telegram":s
 wiki += '<section class="wrap block chronology" id="timeline">'+heading("Release timeline","Music catalog","/music/")+'<p>First YouTube uploads in Pakistan time. Each row opens the corresponding recording.</p>'
 for t in cat:
     for e in t["editions"]:
-        wiki += f"""<a href="{tlink(t)}#v-{vid(e)}">{img(poster(e) or pic(t["slug"]))}<time datetime="{e['archiveDate']}">{stamp(e)}</time><b>{h(e["title"])}</b><span>{h(t["genre"])}</span><small>{duration(info[vid(e)]["duration"])}</small></a>"""
+        wiki += f"""<a href="{tlink(t)}#v-{vid(e)}">{img(square(e))}<time datetime="{e['archiveDate']}">{stamp(e)}</time><b>{h(e["title"])}</b><span>{h(genre(t,e))}</span><small>{duration(info[vid(e)]["duration"])}</small></a>"""
 wiki += "</section>"
 for item in stories+people:
     href=("/articles/" if "category" in item else "/community/")+item["slug"]+"/"
