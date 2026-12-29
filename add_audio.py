@@ -34,6 +34,6 @@ for arg in sys.argv[1:]:
   print(f'Could not import {p.name}: {err}');failed+=1
 index.write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
 wanted=[e['title'] for t in catalog for e in t['editions'] if urlsplit(e['youtube']).path.rsplit('/',1)[-1] not in info]
-print(f'{len(info)}/27 audio editions available.')
+print(f'{len(info)}/{len(by_title)} audio editions available.')
 if wanted:print('Still missing: '+'; '.join(wanted))
 sys.exit(bool(failed))

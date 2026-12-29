@@ -1,38 +1,32 @@
-# SynthBeatsWaves • Website and archive
+# SynthBeatsWaves
 
-A static, multi-page site for the SBW music community and label. It is separate from the XALPHYN personal site. The original homepage key art and each of the 17 square vector covers are visual assets; the animated projected waveform does not play sound. Reduced-motion visitors get the still artwork. Players are opt-in, with no autoplay.
+The official site of the independent music label and community founded by XALPHYN. The 2025–26 collection includes 17 titles, 27 recordings, original video links, credits, three profiles, four articles, a history and a wiki index.
 
-## Review locally
+## Run locally
 
-Requires Python 3.11+ and optionally Git. From the repository root:
+Use Python 3.11 or newer. Building and verifying use only the standard library.
 
 ```sh
 python3 build.py
+python3 scripts/verify.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000. Don't open index.html directly from the ZIP; internal links expect an HTTP server. After building, you can serve `dist/` on any static HTTP server.
+Open http://localhost:8000/ over HTTP. Links and media use root-relative paths. Node is optional for checking syntax with `node --check assets/site.js` and `node --check assets/visualizer.js`.
 
-## Publish from GitHub to Netlify
+## Publishing
 
-1. Unzip the project. In the intended SynthBeatsWaves GitHub repository, add the contents of the project folder at the root (the same level as `build.py` and `netlify.toml`). Don't replace an existing branch or repo if it contains other work.
-2. In Netlify, import that repository and select the intended branch. `netlify.toml` sets the build command (`python3 build.py`) and publish directory (`dist`).
-3. Open the production deploy on mobile and desktop. Netlify’s production URL is used for canonical URLs and the sitemap; set `SITE_URL` only if an explicit canonical custom domain is needed.
-4. Before publishing the audio downloads, check the archive usage wording and your rights to offer the uploaded files. Replace the headline usage wording if there are track-specific exceptions. Add the remaining audio per the instructions below. Video links and collaborator profiles can be updated independently.
+Netlify reads `netlify.toml`, builds from the repository and serves `dist/`. Production links use `SITE_URL`, Netlify’s `URL` or https://synthbeatswaves.netlify.app in that order. Keep the homepage verification tag in `build.py` when changing templates. The build writes the sitemap, robots file and structured metadata. Branch and deploy previews carry a noindex directive. Revert the release commit to return to the previous version.
 
-This package does not push any commits or publish to Netlify by itself.
+## Editing
 
-## Update the archive
+- Update `data/catalog.json` to add a track, a recording, or platform links. Each version has independent video links and an original YouTube upload date. The local archive date uses Pakistan time. View counts are snapshots. Video resolution labels come from the uploads.
+- Add square WebP covers to `assets/art/<slug>.webp`. The original vector art is still available under `artwork/track-covers/`. The site uses the supplied logo and profile pictures. It pairs adapted reel covers with new artwork.
+- Import only audio supplied for this catalog. The optional importer `python3 add_audio.py /path/to/new-file.mp3` requires ffprobe and a matching edition in the catalog. The audio folder and `data/audio-info.json` use each edition’s YouTube ID as a key. File extensions reflect the original container. A numbered version is a separate recording.
+- Run `python3 scripts/waveforms.py` after changing audio to update the seek waveforms. This optional offline step requires FFmpeg and NumPy. A missing waveform uses a simple progress bar. No decoding tool runs in the Netlify build.
+- Edit history, articles and member profiles in `data/editorial.json`. Credit XALPHYN as artist and SynthBeatsWaves as the label. The policy in `/usage/` applies to the downloadable audio. Artwork, photographs and third-party video visuals have separate rights.
+- Shared HTML lives in `build.py` with SVG interface glyphs in `symbols.py`. The player stays mounted during local navigation. Every route is also a standalone HTML page. The play controls require JavaScript. Audio starts on request. The visualizer uses Web Audio and a perspective-projected mesh. It honors reduced motion and has a manual pause control.
+- Space Grotesk, DM Sans and DM Mono are self-hosted. See the included OFL licenses in `assets/fonts/`.
 
-- `data/catalog.json`: 17 tracks and 27 video editions. Alternate versions use the same track page and are not marked slowed. The YouTube, Instagram and Threads links are the supplied edition-specific URLs. Dates, video duration and view counts are publication metadata; view counts are a snapshot, not live rankings. Near-midnight archive dates are shown in Pakistan local time where noted (OASIS December 26, 2025; Dreamy Souls first posted July 17, 2026; announced for July 18). 4K means labeled by the publisher, not an independent measurement.
-- `data/editorial.json`: About documentary, articles and the three individual profiles. The profile photos and the official SBW logo are the exact assets supplied by XALPHYN. Third-party creator photos and linked video visuals are not covered by the site's audio reuse policy.
-- `audio/`: user-provided audio files, preserved byte-for-byte. The files uploaded under .mp3 filenames were verified as AAC in an M4A container and packaged with the correct extension without transcoding. To add the remaining audio, save the source file as `audio/<YouTube video ID>.mp3` or `audio/<YouTube video ID>.m4a`, according to its real format, and add a matching entry in `data/audio-info.json` for the exact runtime/bitrate. Run the build again. No video ripping or music reconstruction is used as a fallback.
-- `add_audio.py`: optional batch importer for exact catalog titles. On a machine with Python and ffprobe, run `python3 add_audio.py /path/to/audio-files/*.mp3`; the importer checks the real format and avoids overwriting an existing edition.
-- `assets/` and `build.py`: visual styles, animation and templates. Track covers are generated as SVG during the build. Edit the source, not the generated `dist/`.
-- `/contact/` points to official community channels. It intentionally doesn't collect or store inquiries.
+After edits, rebuild and run the checks before pushing. The checks verify links within the site, downloadable audio against the original files, cross-platform URLs against the supplied catalog, and page metadata. They do not contact external platforms.
 
-The personal XALPHYN website isn't changed by this project. Cross-links go to existing public pages.
-
-## Audio status at handoff
-
-All 27 editions include their supplied audio. Source files are bundled once, not duplicated in the ZIP. The build produces the static website in `dist/`.
