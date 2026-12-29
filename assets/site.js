@@ -11,6 +11,7 @@
   const cmd = key => $('[data-cmd="' + key + '"]');
   let current = trackById($('#main').dataset.first) || tracks[0], started = false;
   let noticeTimer = 0, context, analyser, source, fx, pausedFx = reduced.matches;
+  let library;
   let activeNav, lastFocus, dustFrame, lastPaint = 0;
   const playing = () => !audio.paused && !audio.ended;
   function time(seconds) {
@@ -33,7 +34,7 @@
     const on = playing();
     all('[data-cmd="toggle"]').forEach(button => {
       glyph(button, on ? 'pause' : 'play', (on ? 'Pause ' : 'Play ') + current.title);
-      if ($('span', button)) $('span', button).textContent = on ? 'Pause' : (audio.currentTime > 0 && !audio.ended ? 'Resume' : 'Listen now');
+      if ($('span', button)) $('span', button).textContent = on ? 'Pause' : (audio.currentTime > 0 && !audio.ended ? 'Resume' : button.closest('.spot')?'Play':'Listen now');
     });
     all('[data-play]').forEach(button => {
       const track = trackById(button.dataset.play);
@@ -46,11 +47,12 @@
       b.classList.toggle('on', b.dataset.song === current.id);
       b.setAttribute('aria-current',String(b.dataset.song === current.id));
     });
+    library?.refresh();
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
   }
   function syncTrack() {
     $('#now-title').textContent = current.title;
-    $('#current').href = current.page;
+    $('#current').href = current.page+'#v-'+current.id;
     $('.now-cover').src = current.cover;
     $('.visual-title h2').textContent = current.title;
     seek.max = current.length;
@@ -134,8 +136,10 @@
     syncTrack();
   }
   async function start(track=current) {
+    if(!track || !library.playable(track))return;
     if (!visual.hidden || context || ($('#dust') && !frozen && !reduced.matches)) connectAnalysis();
     if (current !== track || !audio.getAttribute('src') || audio.error) loadTrack(track);
+    else if(audio.ended)audio.currentTime=0;
     try {
       await audio.play();
       if (track === current) $('#notice').hidden = true;
@@ -147,13 +151,14 @@
     if (track === current && playing()) audio.pause();
     else start(track);
   }
-  function skip(delta) { start(tracks[(tracks.indexOf(current)+delta+tracks.length)%tracks.length]); }
+  function skip(delta) { library.move(delta,false); }
   audio.volume = .8;
   audio.addEventListener('timeupdate',displayProgress);
   audio.addEventListener('loadedmetadata',displayProgress);
   audio.addEventListener('play',refreshButtons);
   audio.addEventListener('pause',refreshButtons);
-  audio.addEventListener('ended',()=>skip(1));
+  audio.addEventListener('playing',()=>library.played(current));
+  audio.addEventListener('ended',()=>library.move(1,true));
   audio.addEventListener('error',()=>{refreshButtons(); notify('Audio unavailable. Try again or open the track page.');});
   seek.addEventListener('input',()=>{
     const at = Number(seek.value);
@@ -175,13 +180,17 @@
     };
     Object.entries(actions).forEach(([key,fn])=>{try{ navigator.mediaSession.setActionHandler(key,fn); }catch(_){}});
   }
-  for (const track of tracks) {
-    const row = document.createElement('button');
+  function buildQueue(){
+    $('.songs',modal).replaceChildren();
+    for (const track of library.queue()) {
+      const row = document.createElement('button');
     row.className='song'; row.dataset.song=track.id;
-    const cover = new Image(52,52); cover.alt='';cover.loading='lazy';cover.src=track.cover;
-    const title = document.createElement('span'), length=document.createElement('small');
-    title.textContent=track.title;length.textContent=time(Math.round(track.length));
-    row.append(cover,title,length);$('.songs',modal).append(row);
+      const cover = new Image(52,52); cover.alt='';cover.loading='lazy';cover.src=track.cover;
+      const title = document.createElement('span'), length=document.createElement('small');
+      title.textContent=track.title;length.textContent=time(Math.round(track.length));
+      row.append(cover,title,length);$('.songs',modal).append(row);
+    }
+    refreshButtons();
   }
   modal.addEventListener('click',e=>{
     if (e.target!==modal) return;
@@ -211,7 +220,7 @@
   const handlers = {
     toggle:()=>toggle(), prev:()=>skip(-1), next:()=>skip(1),
     mute:()=>{if(!audio.volume){audio.volume=.8;audio.muted=false;}else audio.muted=!audio.muted;},
-    queue:()=>{modal.showModal();$('.song.on',modal)?.scrollIntoView({block:'center'});},
+    queue:()=>{buildQueue();modal.showModal();$('.song.on',modal)?.scrollIntoView({block:'center'});},
     close:()=>modal.close(), visual:()=>visual.hidden?openVisual():exitVisual(),exit:exitVisual,
     motion:()=>{
       pausedFx=!pausedFx;fx.start(pausedFx);
@@ -241,7 +250,12 @@
     if(btn && btn.id==='hamburger'){setNav(!$('#menu').classList.contains('open'));return;}
     if($('#menu').classList.contains('open')) setNav(false);
     if(btn?.dataset.cmd){handlers[btn.dataset.cmd]();return;}
-    if(btn?.dataset.play){toggle(trackById(btn.dataset.play));return;}
+    if(btn?.dataset.play){
+      const item=trackById(btn.dataset.play);
+      if(!library.playable(item))return;
+      library.select(item,!!btn.closest('#track-list'));
+      toggle(item);return;
+    }
     if(btn?.dataset.song){modal.close();start(trackById(btn.dataset.song));return;}
     if(btn?.dataset.credit){copyCredit(btn);return;}
     const a=e.target.closest('a[href]');
@@ -420,9 +434,20 @@
     dustFrame=requestAnimationFrame(frame);
   }
   reduced.addEventListener('change',sky);
+  library=window.createSBWLibrary({tracks,current:()=>current,start,playing,notify,glyph,scene:openVisual,
+    choose:t=>{if(!started){current=t;syncTrack();}}
+  });
   function init(){
     initSearch();setupWiki();
-    if(!started) current=trackById($('#main').dataset.first)||tracks[0];
+    const pick=library.init();
+    if(!started) current=pick||trackById($('#main').dataset.first)||tracks[0];
+    else if(pick && !playing() && pick!==current && new URLSearchParams(location.search).has('track')){
+      audio.removeAttribute('src');
+      audio.load();
+      started=false;
+      current=pick;
+      library.select(pick,false);
+    }
     positionDeck();syncTrack();sky();
   }
   // Every route has its own HTML document. Keep only the player mounted on local navigation.

@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape
 from symbols import icon, sprite
+from player import library
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
@@ -39,7 +40,7 @@ socials = {
     "Audiomack": "https://audiomack.com/SynthBeatsWaves",
     "Spotify profile": "https://open.spotify.com/user/312uulkap3k73kxtijlc6lft7jq4",
 }
-nav = {"Home": "/", "Music": "/music/", "Community": "/community/", "Articles": "/articles/", "About": "/about/", "Wiki": "/wiki/", "Contact": "/contact/"}
+nav = {"Home": "/", "Music": "/music/", "Player": "/app/", "Community": "/community/", "Articles": "/articles/", "About": "/about/", "Wiki": "/wiki/", "Contact": "/contact/"}
 artist = {"@type":"Person", "@id":prod+"/community/xalphyn/#artist", "name":"XALPHYN", "url":"https://xalphyn.netlify.app/"}
 org = {"@type":"Organization","@id":prod+"/#label","name":brand,"url":prod+"/","alternateName":"SBW",
        "foundingDate":"2025-07-10","founder":artist,"logo":prod+"/assets/sbw-original.webp","sameAs":list(socials.values())}
@@ -89,11 +90,11 @@ for t in catalogue:
         src = "/audio/" + key + "." + a["ext"]
         assert (OUT/src[1:]).is_file() and (OUT/pic(t["slug"])[1:]).is_file(), e["title"]
         tracks.append(dict(id=key, title=e["title"], page=tlink(t), cover=poster(e) or pic(t["slug"]), file=src,
-                           length=round(a["duration"],3), peaks=waves.get(key,[]), genre=t["genre"]))
+                           size=(OUT/src[1:]).stat().st_size, length=round(a["duration"],3), peaks=waves.get(key,[]), genre=t["genre"]))
 assert len(tracks)==len({t["id"] for t in tracks})
 (OUT/"assets"/"queue.js").write_text("window.SBW_TRACKS="+json.dumps(tracks,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")+";\n")
 version = hashlib.sha256(b"".join((OUT/"assets"/name).read_bytes() for name in
-    ("site.css","queue.js","site.js","visualizer.js","wordmark.svg"))).hexdigest()[:10]
+    ("site.css","player.css","player.js","queue.js","site.js","visualizer.js","wordmark.svg"))).hexdigest()[:10]
 
 def brandlink():
     return '<a href="/" class="brand" aria-label="SynthBeatsWaves home"><span class="logo" aria-hidden="true"></span>SynthBeatsWaves</a>'
@@ -106,13 +107,15 @@ def header(path):
     for title, url in nav.items():
         active = ' aria-current="page"' if url==path or (url!="/" and path.startswith(url)) else ""
         links += f'<a href="{url}"{active}>{title}</a>'
-    return f'''<header><div class="wrap topline">{brandlink()}<nav id="menu" aria-label="Main">{links}</nav>
-    <div class="head-tools">{join()}<button id="hamburger" aria-label="Open navigation" aria-controls="menu" aria-expanded="false">{icon("menu")}</button></div></div></header>'''
+    action = ('<button class="btn install" data-install>'+icon("download")+'Install</button>') if path=="/app/" else join()+anchor("/app/","Player","btn install back-to-app","disc")
+    mark = brandlink().replace("</span>SynthBeatsWaves", "</span>SBW Player") if path=="/app/" else brandlink()
+    return f'''<header><div class="wrap topline">{mark}<nav id="menu" aria-label="Main">{links}</nav>
+    <div class="head-tools">{action}<button id="hamburger" aria-label="Open navigation" aria-controls="menu" aria-expanded="false">{icon("menu")}</button></div></div></header>'''
 
 def footer():
     social_links = "".join(anchor(u,k) for k,u in socials.items())
     return f'''<footer><div class="wrap"><div class="foot-main"><div>{brandlink()}<p>Independent music community and label<br>founded by <a href="/community/xalphyn/">XALPHYN</a> in 2025.</p></div>
-    <div class="foot-links"><h2>Explore</h2><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
+    <div class="foot-links"><h2>Explore</h2><a href="/app/">SBW Player</a><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
     <div class="foot-links platforms"><h2>Find us online</h2>{social_links}</div></div>
     <div class="foot-note"><span>© 2026 SynthBeatsWaves</span><button id="intro-replay" type="button">Replay intro</button>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
 
@@ -158,10 +161,13 @@ def page(path, name, description, body, schema=None, image="/assets/city.webp", 
 <meta property="og:description" content="{h(description)}"><meta property="og:type" content="{"article" if metadata["@type"]=="Article" else "website"}">
 <meta property="og:image" content="{h(prod+image)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@SynthBeatsWaves">
 {verify if home else ""}<script type="application/ld+json">{ld}</script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/player-180.png">
+<meta name="apple-mobile-web-app-title" content="SBW Player"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="/assets/sbw-original.webp" type="image/webp">{preload}<link rel="preload" as="font" type="font/woff" crossorigin href="/assets/fonts/SpaceGrotesk_700Bold.woff">
-<link rel="stylesheet" href="/assets/site.css?v={version}"><script defer src="/assets/queue.js?v={version}"></script>
-<script defer src="/assets/visualizer.js?v={version}"></script><script defer src="/assets/site.js?v={version}"></script></head>
-<body class="{"home" if home else "inside"}"><a href="#main" class="skip">Skip to content</a>{intro_markup}{sprite}
+<link rel="stylesheet" href="/assets/site.css?v={version}"><link rel="stylesheet" href="/assets/player.css?v={version}">
+<script defer src="/assets/queue.js?v={version}"></script>
+<script defer src="/assets/visualizer.js?v={version}"></script><script defer src="/assets/player.js?v={version}"></script><script defer src="/assets/site.js?v={version}"></script></head>
+<body class="{"home" if home else "inside player-page" if path=="/app/" else "inside"}"><a href="#main" class="skip">Skip to content</a>{intro_markup}{sprite}
 <div id="surface">{header(path)}<main id="main" tabindex="-1" data-first="{h(first or initial["id"])}">{body}</main>{footer()}</div>{player()}</body></html>'''
     dest = OUT / path.strip("/") / "index.html"
     dest.parent.mkdir(exist_ok=True,parents=True)
@@ -249,7 +255,7 @@ home = f'''<section class="hero"><div class="landscape" aria-hidden="true"></div
 <h1><span class="sr">SynthBeatsWaves</span>{img("/assets/wordmark.svg?v="+version,"","wordmark",False)}</h1>
 <p>A project by <a href="/community/xalphyn/">XALPHYN</a><br> Synthwave, phonk and electronic music for creators.</p>
 <div class="actions"><button data-cmd="toggle" class="btn primary listen">{icon("play")}<span>Listen now</span></button>
-{anchor("/music/","Explore music","btn ghost","library")}</div>
+{anchor("/app/","Open player","btn ghost","disc")}</div>
 </div></div>
 <div class="wrap scene-tools"><a href="#story">↓　Our story</a><button id="motion" hidden>Pause motion</button></div></section>
 <div id="player-space" class="wrap"></div>
@@ -259,6 +265,9 @@ home = f'''<section class="hero"><div class="landscape" aria-hidden="true"></div
 <section class="wrap block">{heading("The community","All profiles","/community/")}{profiles()}</section>
 <section class="wrap block">{heading("Articles","All articles","/articles/")}{stories_grid(4)}</section>'''
 page("/",brand,"SynthBeatsWaves is an independent music community and label, a project by XALPHYN. Listen to synthwave, phonk and electronic music for creators.",home,org)
+
+page("/app/","SBW Player","Stream all XALPHYN recordings, save music for offline listening and explore the SBW community.",library(tracks),
+    {"@type":"WebApplication","name":"SBW Player","url":prod+"/app/","applicationCategory":"MultimediaApplication","publisher":org},first=tracks[0]["id"])
 
 # Catalogue
 def select(name, label, items):
@@ -273,6 +282,7 @@ filters = f'''<form id="filters" role="search"><label class="search">{icon("sear
 {select("order","Sort tracks",[("new","Newest first"),("old","Oldest first"),("popular","Most viewed"),("quality","Highest bitrate"),("name","Title A–Z")])}
 </form>'''
 music = intro("XALPHYN","Music catalog",f'{len(cat)} tracks and {len(tracks)} recordings. Listen here, download the audio or watch the original videos.')
+music += anchor("/app/","Open SBW Player · Listen offline","wrap text-link app-link","disc")
 music += f'''<section class="wrap">{filters}<div class="results"><span role="status" id="count">{len(cat)} tracks</span>
 {anchor("/usage/","Using the music","more")}</div>
 <div id="catalog" class="records five">{"".join(card(t,True) for t in catalogue)}</div>
@@ -296,7 +306,7 @@ def edition(e):
     <div class="actions">{play(e,"btn primary ed-play","Play")}
     <a class="btn ghost" href="{url}" download="{h("XALPHYN - "+e["title"]+"."+ext)}">{icon("download")}Download {ext.upper()}</a></div></div>
     <p class="fine">YouTube · {stamp(e)} · {duration(e["duration"])}{video} · {e["views"]:,} views (snapshot)</p>
-    <div class="social-row">{links}<button class="social" data-credit="{h(credit)}">{icon("copy")}<span>Copy credit</span></button></div>
+    <div class="social-row">{links}{anchor("/app/?track="+key,"Open in player","social","disc")}<button class="social" data-credit="{h(credit)}">{icon("copy")}<span>Copy credit</span></button></div>
     </article>'''
 
 def related(t):
@@ -429,7 +439,7 @@ wiki = intro("Reference","SBW Wiki","Explore the people, artwork and stories beh
 wiki += directory("Tracks",{t["title"]:tlink(t) for t in sorted(cat,key=lambda x:x["title"].lower())})
 wiki += '<div>'+directory("People",{p["name"]:"/community/"+p["slug"]+"/" for p in people})
 wiki += directory("Articles",{a["title"]:"/articles/"+a["slug"]+"/" for a in stories})+'</div>'
-wiki += directory("Label",{"History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"]})+'</div>'
+wiki += directory("Label",{"SBW Player":"/app/","History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"]})+'</div>'
 wiki += '<section class="wrap block chronology" id="timeline">'+heading("Release timeline","Music catalog","/music/")+'<p>First YouTube uploads in Pakistan time. Each row opens the corresponding recording.</p>'
 for t in cat:
     for e in t["editions"]:
@@ -466,3 +476,18 @@ locs = "".join(f'<url><loc>{escape(prod+p)}</loc></url>\n' for p in sorted(pages
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+prod+"/sitemap.xml\n")
 print(f"Built {len(list(OUT.rglob('index.html')))} pages including 404, {len(cat)} titles, {len(tracks)} audio files.")
 
+
+# Cache complete pages, local artwork and player assets, never bulk-download music.
+shutil.copyfile(ROOT/"manifest.webmanifest",OUT/"manifest.webmanifest")
+shell=sorted(pages+["/manifest.webmanifest"]+[
+    "/"+file.relative_to(OUT).as_posix() for file in (OUT/"assets").rglob("*")
+    if file.is_file() and file.suffix in {".css",".js",".woff",".webp",".jpg",".png",".svg"}
+    and file.name!="sbw-logo.png" and file.parent.name!="covers"])
+digest=hashlib.sha256((ROOT/"sw.js").read_bytes())
+for url in shell:
+    file=OUT/url[1:]
+    if file.is_dir():
+        file=file/"index.html"
+    digest.update(url.encode())
+    digest.update(file.read_bytes())
+(OUT/"sw.js").write_text("const SHELL='sbw-shell-"+digest.hexdigest()[:16]+"';\nconst FILES="+json.dumps(shell)+";\n"+(ROOT/"sw.js").read_text())

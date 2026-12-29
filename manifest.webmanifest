@@ -1,0 +1,21 @@
+{
+  "id": "/app/",
+  "name": "SynthBeatsWaves Player",
+  "short_name": "SBW Player",
+  "description": "Stream XALPHYN, save tracks for offline listening and explore the SynthBeatsWaves community.",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070812",
+  "theme_color": "#070812",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {"src":"/assets/player-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/assets/player-512.png","sizes":"512x512","type":"image/png"}
+  ],
+  "shortcuts": [
+    {"name":"Offline music","url":"/app/?view=offline"},
+    {"name":"Favorites","url":"/app/?view=favorites"},
+    {"name":"Community","url":"/community/"}
+  ]
+}

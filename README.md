@@ -33,3 +33,11 @@ After edits, rebuild and run the checks before pushing. The checks verify links 
 
 
 The startup animation uses the supplied logo in `assets/sbw-original.webp`. The generator puts `intro.html` and `intro.js` before the page content. The animation plays once per tab, skips anchored links and reduced-motion visits, and can be replayed from the footer. The deadline releases the page even if the artwork stalls.
+
+## SBW Player
+
+Open [the player](https://synthbeatswaves.netlify.app/app/) over HTTPS or use localhost for development. Install from Chrome on Android or use Share → Add to Home Screen in Safari on iPhone. Open the installed app online once and use the download arrows inside it. A check mark indicates a complete saved recording. The options menu also offers a separate file download.
+
+The service worker caches the site, including the wiki and profiles, when the player first opens. The build hashes the shell contents to trigger updates. Explicitly saved audio stays in a separate cache across updates. Keep audio URLs stable and assign a new URL if a recording changes. The browser can evict offline data. Favorites and listening history are local to the app or browser on this device.
+
+For a release check, save an MP3 and M4A, close the app, disconnect the device and open it again. Verify playback, seeking, next track, the visualizer and community links. Reconnect and remove one offline copy using its check mark. Confirm that it is still available for streaming.

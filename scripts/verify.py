@@ -116,3 +116,25 @@ for url,p in pages.items():
     assert logo in p.links,url
 assert json.loads(pages["/"].schema)["logo"].endswith(logo)
 print("Checked original logo, preloader and replay control on every page.")
+
+# Verify app entry points, icon sizes and the offline manifest against this exact build.
+import struct
+manifest = json.loads((site/"manifest.webmanifest").read_text())
+assert manifest["start_url"] == "/app/" and manifest["display"] == "standalone"
+assert manifest["scope"] == "/" and all("/app/" in p.links for p in pages.values())
+for icon in manifest["icons"] + [{"src":"/assets/player-180.png", "sizes":"180x180"}]:
+    dimensions = struct.unpack(">II", (site/icon["src"][1:]).read_bytes()[16:24])
+    assert dimensions == tuple(map(int, icon["sizes"].split("x")))
+worker = (site/"sw.js").read_text()
+assert worker.endswith((root/"sw.js").read_text())
+paths = json.loads(worker.splitlines()[1][len("const FILES="):-1])
+assert len(set(paths)) == len(paths)
+assert set(pages)-{"/404/"} <= set(paths)
+assert not any(path.startswith("/audio/") for path in paths)
+assert {"/assets/player.css", "/assets/site.js", "/assets/player.js", "/assets/queue.js",
+        "/assets/visualizer.js", "/manifest.webmanifest"} <= set(paths)
+for item in queue:
+    assert "/app/?track="+item["id"] in pages[item["page"]].links
+    assert item["size"] == (site/item["file"][1:]).stat().st_size
+    assert item["cover"] in paths
+print(f"Checked player links, installation icons and {len(paths)} offline resources. Music requires an explicit save.")

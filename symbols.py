@@ -1,6 +1,12 @@
 """Small interface glyphs shared by the static pages."""
 
 paths = {
+    "heart": '<path d="M12 21 3.6 12.5C-1 6 6 0 12 6c6-6 13 .1 8.4 6.5Z"/>',
+    "dots": '<g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g>',
+    "repeat": '<path d="M3 11V9a4 4 0 0 1 4-4h13m-3-3 3 3-3 3M21 13v2a4 4 0 0 1-4 4H4m3-3-3 3 3 3"/>',
+    "shuffle": '<path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c1.5-2 2-3 4-3h3m-3-3 3 3-3 3"/>',
+    "share": '<path d="M12 15V2m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>',
+    "users": '<circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 1 4 7"/>',
     "play": '<path fill="currentColor" stroke="none" d="M6 4.6a1.6 1.6 0 0 1 2.4-1.4l12 7.4a1.6 1.6 0 0 1 0 2.8l-12 7.4A1.6 1.6 0 0 1 6 19.4Z"/>',
     "pause": '<rect fill="currentColor" stroke="none" x="5" y="4" width="5" height="16" rx="1"/><rect fill="currentColor" stroke="none" x="14" y="4" width="5" height="16" rx="1"/>',
     "prev": '<path fill="currentColor" d="M18.5 5 8 12l10.5 7Z"/><path stroke-width="2.6" d="M5.5 5v14"/>',
