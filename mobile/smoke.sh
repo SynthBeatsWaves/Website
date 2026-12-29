@@ -54,8 +54,16 @@ snap playing
 grep -q 'Pause' playing.xml
 tap playing 'Visualizer ↗'
 snap spectrum
+grep -qE 'Pause motion|Animate' spectrum.xml
 adb shell input keyevent 4
 sleep 1
 tap playing People
 snap community
 grep -q MetsuVR community.xml
+tap community Wiki
+snap articles
+tap articles Music
+snap music
+tap music 'Options for Dreamy Souls'
+snap options
+grep -q 'Save a copy to Files' options.xml

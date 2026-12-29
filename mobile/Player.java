@@ -102,9 +102,12 @@ public final class Player extends Activity {
         focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setOnAudioFocusChangeListener(
             change->{if(change<0 && prepared && player.isPlaying())player.pause();}).build();
         ui=new WebView(this);ui.setBackgroundColor(0xff080817);
-        if(Build.VERSION.SDK_INT>=35)ui.setOnApplyWindowInsetsListener((v,i)->{
+        android.widget.FrameLayout viewport=new android.widget.FrameLayout(this);
+        viewport.setBackgroundColor(0xff080817);
+        viewport.addView(ui,new android.widget.FrameLayout.LayoutParams(-1,-1));
+        if(Build.VERSION.SDK_INT>=35)viewport.setOnApplyWindowInsetsListener((v,i)->{
             Insets bars=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
-            v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return i;
+            v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return WindowInsets.CONSUMED;
         });
         ui.getSettings().setJavaScriptEnabled(true);
         ui.getSettings().setDomStorageEnabled(true);
@@ -115,7 +118,7 @@ public final class Player extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest request){return true;}
         });
         ui.addJavascriptInterface(new Bridge(),"SBW");
-        setContentView(ui);
+        setContentView(viewport);
         ui.loadUrl("file:///android_asset/index.html");
         handler.post(clock);
     }
