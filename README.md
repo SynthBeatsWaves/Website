@@ -31,3 +31,5 @@ Netlify reads `netlify.toml`, builds from the repository and serves `dist/`. Pro
 
 After edits, rebuild and run the checks before pushing. The checks verify links within the site, downloadable audio against the original files, cross-platform URLs against the supplied catalog, and page metadata. They do not contact external platforms.
 
+
+The startup animation uses the supplied logo in `assets/sbw-original.webp`. The generator puts `intro.html` and `intro.js` before the page content. The animation plays once per tab, skips anchored links and reduced-motion visits, and can be replayed from the footer. The deadline releases the page even if the artwork stalls.

@@ -614,3 +614,45 @@ nav{gap:clamp(1rem,2vw,2.1rem)}
 .exhibits .minor{display:block;line-height:1.45;min-height:2.9em;margin-bottom:.3rem}
 .exhibits .social-row{gap:.48rem}
 @media(max-width:380px){.exhibits .social{padding:.6rem .2rem}}
+
+/* The supplied mark remains a single, unaltered asset in every placement. */
+.logo{background:center/117% auto no-repeat url('/assets/sbw-original.webp');clip-path:none}
+#intro-replay{display:none;color:var(--cool);min-height:44px}
+.intro-enabled #intro-replay{display:inline-flex}
+#intro-replay:hover{color:white}
+html.intro-active{overflow:hidden}
+.intro-docking .signal img{opacity:0}
+#sbw-intro{--size:min(54vh,69vw,460px);width:100%;height:100%;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;overflow:hidden;background:transparent;color:white;isolation:isolate}
+#sbw-intro[open]{display:grid;place-items:center}
+#sbw-intro::backdrop{background:transparent}
+#sbw-intro .atmosphere,#sbw-intro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.atmosphere{background:radial-gradient(ellipse 48% 66% at 62% 51%,#32116766,transparent),radial-gradient(ellipse 42% 61% at 38% 49%,#052c696e,transparent),#020410}
+.ignition{width:var(--size);aspect-ratio:1;position:relative;mix-blend-mode:screen;pointer-events:none}
+.ignition img,.ignition svg{width:100%;height:100%;position:absolute;inset:0}
+.ignition img{opacity:0;mask-image:radial-gradient(circle closest-side,#000 86%,transparent 100%)}
+.lit .ignition img{animation:power-on 1.65s both}
+.ignition svg{stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;stroke:#eaffff;stroke-width:9;filter:drop-shadow(0 0 9px #5efcff)}
+.lit .crown{animation:charge .69s .04s ease-in-out both;stroke:#ffdcff;stroke-width:6}
+.lit .spark{animation:charge .86s .59s ease-in-out both}
+#sbw-intro .signature{position:absolute;top:calc(50% + var(--size)*.68);font:clamp(.64rem,1.35vw,.88rem)/1.5 Mono,monospace;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:#abbada;opacity:0}
+.signature b{color:#b6f6ff;font-weight:400}
+.lit .signature{animation:credit-on .5s .94s ease-out forwards}
+#sbw-intro button{position:absolute;top:calc(env(safe-area-inset-top) + clamp(1rem,3vw,2.8rem));right:clamp(1rem,4vw,3.5rem);gap:.6rem;border-radius:2rem;min-height:44px;padding:0 1.15rem;color:#d8e3ff;border:1px solid #adceff42;font-size:.9rem;background:#05092170}
+#sbw-intro button:hover{color:var(--cool);border-color:var(--cool)}
+#sbw-intro button:focus-visible{outline-offset:3px}
+#sbw-intro.leaving .atmosphere{animation:clear-scene .57s ease-in-out both}
+#sbw-intro.leaving canvas,#sbw-intro.leaving button,#sbw-intro.leaving .signature{animation:clear-scene .29s both}
+@keyframes power-on{
+ 0%{opacity:.09;filter:brightness(.3)}
+ 21%{opacity:.45;filter:brightness(.8)}
+ 42%{opacity:.78;filter:brightness(.9)}
+ 64%{opacity:1;filter:brightness(1.52)}
+ 100%{opacity:1;filter:brightness(1)}
+}
+@keyframes charge{0%{stroke-dashoffset:1;opacity:0}16%{opacity:1}74%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes credit-on{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes clear-scene{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #sbw-intro.lit .ignition img,#sbw-intro.lit .signature{opacity:1;animation:none}
+ #sbw-intro svg:not(button svg){display:none}
+}

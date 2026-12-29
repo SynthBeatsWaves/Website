@@ -42,7 +42,7 @@ socials = {
 nav = {"Home": "/", "Music": "/music/", "Community": "/community/", "Articles": "/articles/", "About": "/about/", "Wiki": "/wiki/", "Contact": "/contact/"}
 artist = {"@type":"Person", "@id":prod+"/community/xalphyn/#artist", "name":"XALPHYN", "url":"https://xalphyn.netlify.app/"}
 org = {"@type":"Organization","@id":prod+"/#label","name":brand,"url":prod+"/","alternateName":"SBW",
-       "foundingDate":"2025-07-10","founder":artist,"logo":prod+"/assets/sbw-logo.png","sameAs":list(socials.values())}
+       "foundingDate":"2025-07-10","founder":artist,"logo":prod+"/assets/sbw-original.webp","sameAs":list(socials.values())}
 
 def h(x):
     return html.escape(str(x), quote=True)
@@ -114,7 +114,7 @@ def footer():
     return f'''<footer><div class="wrap"><div class="foot-main"><div>{brandlink()}<p>Independent music community and label<br>founded by <a href="/community/xalphyn/">XALPHYN</a> in 2025.</p></div>
     <div class="foot-links"><h2>Explore</h2><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
     <div class="foot-links platforms"><h2>Find us online</h2>{social_links}</div></div>
-    <div class="foot-note"><span>© 2026 SynthBeatsWaves</span>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
+    <div class="foot-note"><span>© 2026 SynthBeatsWaves</span><button id="intro-replay" type="button">Replay intro</button>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
 
 initial = next(x for x in tracks if x["title"]=="Neon Dreams")
 
@@ -138,6 +138,7 @@ def player():
       <div class="visual-title"><span class="tag">XALPHYN</span><h2></h2></div></div>
     <div role="status" id="notice" hidden></div>'''
 
+intro_markup = (ROOT/"intro.html").read_text() + "<script>" + (ROOT/"intro.js").read_text() + "</script>"
 pages = []
 def page(path, name, description, body, schema=None, image="/assets/city.webp", first=""):
     home = path=="/"
@@ -157,10 +158,10 @@ def page(path, name, description, body, schema=None, image="/assets/city.webp", 
 <meta property="og:description" content="{h(description)}"><meta property="og:type" content="{"article" if metadata["@type"]=="Article" else "website"}">
 <meta property="og:image" content="{h(prod+image)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@SynthBeatsWaves">
 {verify if home else ""}<script type="application/ld+json">{ld}</script>
-<link rel="icon" href="/assets/badge.webp" type="image/webp">{preload}<link rel="preload" as="font" type="font/woff" crossorigin href="/assets/fonts/SpaceGrotesk_700Bold.woff">
+<link rel="icon" href="/assets/sbw-original.webp" type="image/webp">{preload}<link rel="preload" as="font" type="font/woff" crossorigin href="/assets/fonts/SpaceGrotesk_700Bold.woff">
 <link rel="stylesheet" href="/assets/site.css?v={version}"><script defer src="/assets/queue.js?v={version}"></script>
 <script defer src="/assets/visualizer.js?v={version}"></script><script defer src="/assets/site.js?v={version}"></script></head>
-<body class="{"home" if home else "inside"}"><a href="#main" class="skip">Skip to content</a>{sprite}
+<body class="{"home" if home else "inside"}"><a href="#main" class="skip">Skip to content</a>{intro_markup}{sprite}
 <div id="surface">{header(path)}<main id="main" tabindex="-1" data-first="{h(first or initial["id"])}">{body}</main>{footer()}</div>{player()}</body></html>'''
     dest = OUT / path.strip("/") / "index.html"
     dest.parent.mkdir(exist_ok=True,parents=True)
@@ -242,7 +243,7 @@ def chapters():
     return '<div class="history" id="story">'+out+'</div>'
 
 # Home
-home = f'''<section class="hero"><div class="landscape" aria-hidden="true"></div><div class="signal" aria-hidden="true">{img("/assets/emblem.webp","","",False)}</div><canvas id="dust" aria-hidden="true"></canvas>
+home = f'''<section class="hero"><div class="landscape" aria-hidden="true"></div><div class="signal" aria-hidden="true">{img("/assets/sbw-original.webp","","",False)}</div><canvas id="dust" aria-hidden="true"></canvas>
 <div class="wrap hero-inner"><div class="hero-text">
 {kicker("Independent Music Community & Label")}
 <h1><span class="sr">SynthBeatsWaves</span>{img("/assets/wordmark.svg?v="+version,"","wordmark",False)}</h1>

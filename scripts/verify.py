@@ -108,3 +108,11 @@ for t in catalog:
         for route in ("/wiki/","/artwork/"):
             assert "/music/"+t["slug"]+"/#v-"+key in pages[route].links
 print("Verified Telegram links, Dreamy Souls on Threads, 21 posters and 27 edition links in the gallery and timeline.")
+
+logo = "/assets/sbw-original.webp"
+assert (site / logo[1:]).read_bytes() == (root / logo[1:]).read_bytes()
+for url,p in pages.items():
+    assert {"sbw-intro","intro-replay"} <= set(p.ids),url
+    assert logo in p.links,url
+assert json.loads(pages["/"].schema)["logo"].endswith(logo)
+print("Checked original logo, preloader and replay control on every page.")

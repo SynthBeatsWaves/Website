@@ -374,7 +374,7 @@
     let last=0;
     function frame(now){
       dustFrame=requestAnimationFrame(frame);
-      if(now-lastPaint<32 || scrollY>hero.offsetHeight || !visual.hidden)return;
+      if(document.documentElement.classList.contains('intro-active') || now-lastPaint<32 || scrollY>hero.offsetHeight || !visual.hidden)return;
       const dt=Math.min((now-last)/1000,.09);last=lastPaint=now;
       const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(1.5,devicePixelRatio||1);
       if(Math.round(w*d)!==canvas.width||Math.round(h*d)!==canvas.height){
