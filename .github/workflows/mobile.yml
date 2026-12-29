@@ -1,0 +1,44 @@
+name: SBW mobile builds
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mobile/**'
+      - 'data/**'
+      - 'assets/squares/**'
+      - 'audio/**'
+      - '.github/workflows/mobile.yml'
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build.py && python3 scripts/verify.py
+      - run: ls "$ANDROID_HOME"/build-tools && ls "$ANDROID_HOME"/platforms
+      - if: hashFiles('mobile/android.sh') != ''
+        run: bash mobile/android.sh
+      - if: hashFiles('SBW.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: SBW-Android
+          path: SBW.apk
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version
+      - if: hashFiles('mobile/ios.sh') != ''
+        run: bash mobile/ios.sh
+      - if: hashFiles('SBW-unsigned.ipa') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: SBW-iOS-unsigned
+          path: SBW-unsigned.ipa
