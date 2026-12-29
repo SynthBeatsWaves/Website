@@ -9,7 +9,7 @@ cp assets/player-192.png "$work/res/drawable-nodpi/icon.png"
 python3 mobile/bundle.py "$work/assets"
 "$tools/aapt2" compile --dir "$work/res" -o "$work/resources.zip"
 "$tools/aapt2" link -o "$work/base.apk" --manifest mobile/AndroidManifest.xml -I "$jar" -A "$work/assets" -0 mp3 -0 m4a "$work/resources.zip"
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$jar" -d "$work/classes" mobile/Player.java
+javac -encoding UTF-8 --release 8 -classpath "$jar" -d "$work/classes" mobile/Player.java
 "$tools/d8" --lib "$jar" --min-api 26 --output "$work" "$work"/classes/app/synthbeatswaves/player/*.class
 (cd "$work" && zip -q base.apk classes.dex)
 "$tools/zipalign" -f 4 "$work/base.apk" "$work/app.apk"

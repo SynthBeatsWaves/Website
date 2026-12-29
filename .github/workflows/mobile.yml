@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: python3 build.py && python3 scripts/verify.py
@@ -23,7 +23,7 @@ jobs:
       - if: success()
         run: bash mobile/android.sh
       - if: hashFiles('SBW.apk') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SBW-Android
           path: SBW.apk
@@ -31,14 +31,14 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version
       - if: success()
         run: bash mobile/ios.sh
       - if: hashFiles('SBW-unsigned.ipa') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SBW-iOS-unsigned
           path: SBW-unsigned.ipa
