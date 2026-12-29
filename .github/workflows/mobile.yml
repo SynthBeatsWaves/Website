@@ -28,7 +28,7 @@ jobs:
           name: SBW-Android
           path: SBW.apk
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
@@ -42,3 +42,23 @@ jobs:
         with:
           name: SBW-iOS-unsigned
           path: SBW-unsigned.ipa
+  android-test:
+    if: github.ref == 'refs/heads/sbw-mobile-preview'
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v6
+        with:
+          name: SBW-Android
+      - run: bash mobile/smoke.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Device-checks
+          path: |
+            *.xml
+            *.png

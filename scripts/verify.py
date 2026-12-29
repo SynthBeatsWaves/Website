@@ -138,3 +138,20 @@ for item in queue:
     assert item["size"] == (site/item["file"][1:]).stat().st_size
     assert item["cover"] in paths
 print(f"Checked player links, installation icons and {len(paths)} offline resources. Music requires an explicit save.")
+
+playlist="https://youtube.com/playlist?list=PLUBSZ3VPIH8X0TMOSXZQX1DNQTEYOIVEV"
+assert {ref for page in pages.values() for ref in page.links if 'playlist?list=' in ref}=={playlist}
+assert all(playlist in pages[page].links for page in ('/community/skadoucher-bass-boosts/', '/community/', '/articles/the-bass-boost-playlist/', '/wiki/', '/music/'))
+notes=json.loads((root/'data/notes.json').read_text())
+assert set(notes)=={t['id'] for t in queue}
+assert len({t["cover"] for t in queue})==27
+unique=set()
+for t in queue:
+    assert t['cover'] == '/assets/squares/'+t['id']+'.webp'
+    data=(site/t['cover'][1:]).read_bytes()
+    unique.add(data)
+    assert data[12:16]==b'VP8 ' and data[26:28]==data[28:30] and int.from_bytes(data[26:28],"little")>=600
+    assert t["cover"] in pages["/artwork/"].links
+    assert 'release-'+t['id'] in pages['/wiki/'].ids
+assert len(unique)==27
+print('Verified 27 unique square covers, edition notes, timeline anchors and the Skadoucher playlist.')

@@ -11,7 +11,9 @@ shutil.copytree('audio',out/'audio',dirs_exist_ok=True)
 q=json.loads(Path("dist/assets/queue.js").read_text().strip()[len('window.SBW_TRACKS='):-1])
 cat=json.loads(Path('data/catalog.json').read_text())
 docs=json.loads(Path("data/editorial.json").read_text())
+notes=json.loads(Path('data/notes.json').read_text())
 for t in q:
+    t["note"]=notes[t["id"]]
     e=next(e for a in cat for e in a["editions"] if e['youtube'].endswith(t['id']))
     for name in ['youtube','threads','instagram','archiveDate']: t[name]=e[name]
     t['file']=t['file'].lstrip('/')

@@ -25,6 +25,8 @@ def read(name):
 
 cat, ed, info, waves = map(read, ("catalog", "editorial", "audio-info", "waveforms"))
 people, stories = ed["people"], ed["articles"]
+notes=read("notes")
+boost=people[2]["links"][-1]["url"]
 brand = "SynthBeatsWaves"
 prod = (os.getenv("SITE_URL") or os.getenv("URL") or "https://synthbeatswaves.netlify.app").rstrip("/")
 assert urlparse(prod).scheme in ("http", "https")
@@ -122,7 +124,7 @@ def header(path):
 def footer():
     social_links = "".join(anchor(u,k) for k,u in socials.items())
     return f'''<footer><div class="wrap"><div class="foot-main"><div>{brandlink()}<p>Independent music community and label<br>founded by <a href="/community/xalphyn/">XALPHYN</a> in 2025.</p></div>
-    <div class="foot-links"><h2>Explore</h2><a href="/app/">SBW Player</a><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
+    <div class="foot-links"><h2>Explore</h2><a href="/app/">SBW Player</a><a href="{boost}" target="_blank" rel="noopener">Bass-boost playlist</a><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
     <div class="foot-links platforms"><h2>Find us online</h2>{social_links}</div></div>
     <div class="foot-note"><span>© 2026 SynthBeatsWaves</span><button id="intro-replay" type="button">Replay intro</button>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
 
@@ -202,7 +204,7 @@ def card(t, detailed=False):
         formats = " ".join(sorted({info[vid(e)]["ext"] for e in editions}))
         if any(x["quality"]=="4K" for x in editions):
             formats += " 4k"
-        data = f'''data-name="{h(name)}" data-genre="{h(t['genre'])}" data-date="{e['archiveDate']}" data-formats="{formats}"
+        data = f'''data-name="{h(name)}" data-genre="{h(" ".join(genre(t,x) for x in editions))}" data-date="{e['archiveDate']}" data-formats="{formats}"
             data-views="{sum(int(x['views'] or 0) for x in editions)}" data-bitrate="{max(int(info[vid(x)]['quality'].split()[-2]) for x in editions)}"'''
     extra = f'<div class="fine">{stamp(e)} · {len(editions)} {"versions" if len(editions)>1 else "version"}</div>' if detailed else ""
     return f'''<article class="release" {data}><div class="sleeve">
@@ -296,7 +298,7 @@ filters = f'''<form id="filters" role="search"><label class="search">{icon("sear
 {select("order","Sort tracks",[("new","Newest first"),("old","Oldest first"),("popular","Most viewed"),("quality","Highest bitrate"),("name","Title A–Z")])}
 </form>'''
 music = intro("XALPHYN","Music catalog",f'{len(cat)} tracks and {len(tracks)} recordings. Listen here, download the audio or watch the original videos.')
-music += anchor("/app/","Open SBW Player · Listen offline","wrap text-link app-link","disc")
+music += '<div class="wrap facts">'+anchor("/app/","Open SBW Player · Listen offline")+anchor(boost,"Skadoucher’s bass-boosted tracks ↗")+anchor("/artwork/","All covers & posters")+'</div>'
 music += f'''<section class="wrap">{filters}<div class="results"><span role="status" id="count">{len(cat)} tracks</span>
 {anchor("/usage/","Using the music","more")}</div>
 <div id="catalog" class="records five">{"".join(card(t,True) for t in catalogue)}</div>
@@ -305,6 +307,19 @@ music += f'''<section class="wrap">{filters}<div class="results"><span role="sta
 page("/music/","Music catalog","Search every XALPHYN track on SBW by genre, audio quality or release date. Listen, download or watch on YouTube, Instagram and Threads.",music,
     {"@type":"ItemList","name":"SynthBeatsWaves music catalog","itemListElement":[{"@type":"ListItem","position":i+1,"url":prod+tlink(t),"name":t["title"]} for i,t in enumerate(catalogue)]},
     first=tracks[0]["id"])
+
+editions_in_order = [e for t in cat for e in t["editions"]]
+targets={e["title"]:tlink(t)+"#v-"+vid(e) for t in cat for e in t["editions"]}
+targets.update({p["name"]:"/community/"+p["slug"]+"/" for p in people})
+pattern=re.compile(r"(?<!\w)("+"|".join(re.escape(k) for k in sorted(targets,key=len,reverse=True))+r")(?!\w)")
+def note(e):
+    seen={e["title"]}
+    def connect(m):
+        if m[0] in seen:
+            return m[0]
+        seen.add(m[0])
+        return anchor(targets[m[0]],m[0])
+    return pattern.sub(connect,h(notes[vid(e)]))
 
 def edition(e):
     key = vid(e)
@@ -319,6 +334,8 @@ def edition(e):
     {art}<div class="ed-info"><h3>{h(e["title"])}</h3><p>{h(e.get("genre", ""))} · {duration(audio["duration"])} · {h(audio["quality"])}</p></div>
     <div class="actions">{play(e,"btn primary ed-play","Play")}
     <a class="btn ghost" href="{url}" download="{h("XALPHYN - "+e["title"]+"."+ext)}">{icon("download")}Download {ext.upper()}</a></div></div>
+    <p class="listen-note">{note(e)}</p>
+    <div class="facts">{anchor(square(e),"View square cover")}{anchor("/artwork/#reel-"+key,"Original poster") if poster(e) else ""}{anchor("/wiki/#release-"+key,"Find on timeline")}</div>
     <p class="fine">YouTube · {stamp(e)} · {duration(e["duration"])}{video} · {e["views"]:,} views (snapshot)</p>
     <div class="social-row">{links}{anchor("/app/?track="+key,"Open in player","social","disc")}<button class="social" data-credit="{h(credit)}">{icon("copy")}<span>Copy credit</span></button></div>
     </article>'''
@@ -343,11 +360,11 @@ for i,t in enumerate(catalogue):
     <div class="notice"><h3>For creators</h3><p>Use the downloadable audio royalty-free in your content. Keep the artist credit with XALPHYN and leave the music out of Content ID. The permission covers audio only. {anchor("/usage/","Read the usage policy")}</p>
     <p class="fine">These recordings were created with AI and published as videos on SBW’s social channels. Dates use Pakistan time.</p></div>{related(t)}</section>
     <section class="wrap block">{heading("More to explore","All music","/music/")}{cards(others)}</section>'''
-    schema = {"@type":"MusicRecording","name":t["title"],"genre":t["genre"],"url":prod+tlink(t),"description":t["description"],
+    schema = {"@type":"MusicRecording","name":t["title"],"genre":list(dict.fromkeys(genre(t,e) for e in editions)),"url":prod+tlink(t),"description":t["description"],
               "byArtist":artist,"publisher":org,"image":prod+img_url,"datePublished":editions[0]["archiveDate"],
               "duration":"PT"+str(round(info[vid(editions[0])]["duration"]))+"S",
               "sameAs":[editions[0][k] for k in ("youtube","instagram","threads")],
-              "audio":[{"@type":"AudioObject","name":e["title"],"contentUrl":prod+"/audio/"+vid(e)+"."+info[vid(e)]["ext"],
+              "audio":[{"@type":"AudioObject","name":e["title"],"image":prod+square(e),"contentUrl":prod+"/audio/"+vid(e)+"."+info[vid(e)]["ext"],
                          "duration":"PT"+str(round(info[vid(e)]["duration"]))+"S","uploadDate":e["archiveDate"]} for e in editions]}
     page(tlink(t),t["title"]+" by XALPHYN",t["description"],content,schema,img_url,vid(editions[0]))
 
@@ -355,11 +372,17 @@ for i,t in enumerate(catalogue):
 # Editorial cross-links are resolved at build time so every article works without JavaScript.
 references = {t["title"]:tlink(t) for t in cat}
 references.update({e["title"]:tlink(t)+"#v-"+vid(e) for t in cat for e in t["editions"][1:]})
-references.update({"SBW Wiki":"/wiki/","poster gallery":"/artwork/","usage policy":"/usage/","music catalog":"/music/","community profiles":"/community/","XALPHYN":"/community/xalphyn/","Skadoucher Bass Boosts":"/community/skadoucher-bass-boosts/","MetsuVR":"/community/metsuvr/","SynthBeatsWaves":"/about/"})
+references.update({"bass-boost playlist":boost,"SBW Wiki":"/wiki/","poster gallery":"/artwork/","usage policy":"/usage/","music catalog":"/music/","community profiles":"/community/","XALPHYN":"/community/xalphyn/","Skadoucher Bass Boosts":"/community/skadoucher-bass-boosts/","MetsuVR":"/community/metsuvr/","SynthBeatsWaves":"/about/"})
 matcher = re.compile(r'(?<!\w)('+"|".join(re.escape(k) for k in sorted(references,key=len,reverse=True))+r')(?!\w)')
 
 # Editorial listening notes point at the precise edition discussed in a section.
 listening = {
+    "the-neon-series":{0:"Neon Dreams",1:"Neon Pulse 2",2:"Neon Hearts"},
+    "memory-reboot-editions":{0:"Memory Reboot",1:"Memory Reboot 2"},
+    "voices-and-versions":{0:"Beat The Odds 2",1:"Infinity Drive",2:"Galactic Dreams"},
+    "september-languages":{0:"Noche Salvaje",1:"Bajo La Luna 2",2:"Cara Dura!"},
+    "from-poster-to-sleeve":{0:"Dreamy Souls",1:"Midnight Journey 2",2:"Rise of Tron"},
+    "crediting-the-edit":{0:"Beat The Odds 2",1:"OASIS"},
     "xalphyn":{1:"Neon Dreams",3:"Neon HeartBeat Fade"},
     "metsuvr":{2:"Dreamy Souls"},
     "what-is-synthbeatswaves":{0:"Neon Dreams"},
@@ -398,6 +421,13 @@ def essay(obj, path):
         ps = "".join("<p>"+matcher.sub(cite,h(p))+"</p>" for p in s["paragraphs"])
         clip = sample(listening.get(obj.get("slug","about"),{}).get(n))
         sections += f'<section id="part-{n+1}"><h2>{title}</h2>{ps}{clip}</section>'
+    if obj in people:
+        related_stories=[story for story in stories if obj["name"] in " ".join(" ".join(part["paragraphs"]) for part in story["sections"])]
+        listed={ref["url"] for ref in obj["links"]}
+        for story in related_stories:
+            url="/articles/"+story["slug"]+"/"
+            if url not in listed:
+                links+=anchor(url,story["title"])
     links += anchor("/wiki/","Browse the SBW Wiki →")
     return f'''<div class="wrap essay"><aside><span class="minor">On this page</span>{toc}</aside>
     <article><div class="reading"></div>{sections}<div class="sources"><h2>Related links</h2>{links}</div></article></div>'''
@@ -463,11 +493,11 @@ wiki = intro("Reference","SBW Wiki","Explore the people, artwork and stories beh
 wiki += directory("Tracks",{t["title"]:tlink(t) for t in sorted(cat,key=lambda x:x["title"].lower())})
 wiki += '<div>'+directory("People",{p["name"]:"/community/"+p["slug"]+"/" for p in people})
 wiki += directory("Articles",{a["title"]:"/articles/"+a["slug"]+"/" for a in stories})+'</div>'
-wiki += directory("Label",{"SBW Player":"/app/","History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"]})+'</div>'
+wiki += directory("Label",{"SBW Player":"/app/","Skadoucher’s bass-boost playlist":boost,"History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"]})+'</div>'
 wiki += '<section class="wrap block chronology" id="timeline">'+heading("Release timeline","Music catalog","/music/")+'<p>First YouTube uploads in Pakistan time. Each row opens the corresponding recording.</p>'
 for t in cat:
     for e in t["editions"]:
-        wiki += f"""<a href="{tlink(t)}#v-{vid(e)}">{img(square(e))}<time datetime="{e['archiveDate']}">{stamp(e)}</time><b>{h(e["title"])}</b><span>{h(genre(t,e))}</span><small>{duration(info[vid(e)]["duration"])}</small></a>"""
+        wiki += f"""<a id="release-{vid(e)}" data-search="{h(notes[vid(e)])} {e['archiveDate']}" href="{tlink(t)}#v-{vid(e)}">{img(square(e))}<time datetime="{e['archiveDate']}">{stamp(e)}</time><b>{h(e["title"])}</b><span>{h(genre(t,e))}</span><small>{duration(info[vid(e)]["duration"])}</small></a>"""
 wiki += "</section>"
 for item in stories+people:
     href=("/articles/" if "category" in item else "/community/")+item["slug"]+"/"
@@ -485,6 +515,7 @@ page("/contact/","Contact","Contact SynthBeatsWaves about music, credits or coll
 usage = intro("For creators","Music usage & credits","The audio downloads on SynthBeatsWaves are free to use in your own content under the label’s royalty-free usage policy.")
 usage += f'''<div class="wrap terms">
     <h2>Using the audio</h2><p>Choose a version on a <a href="/music/">track page</a> and download the recording. You can use it in a video, stream or edit. Do not present the music as your own, claim ownership or register it with Content ID or a similar rights-claiming service.</p>
+    <h2>Crediting collaborators</h2><p>{anchor("/articles/crediting-the-edit/","Follow a release from recording to edit")} or visit {anchor(boost,"Skadoucher’s bass-boost playlist")} to compare with the source videos.</p>
     <h2>Suggested credit</h2><p>Use the Copy credit button beside a recording to get the correct title, artist and video link. For the first track, that looks like this.</p>
     <blockquote>“Neon Dreams” by XALPHYN · Presented by SynthBeatsWaves. {anchor(cat[0]["editions"][0]["youtube"],"Original video")}</blockquote>
     <h2>What the permission covers</h2><p>This permission applies to the downloadable audio. Artwork, video footage and other creators’ visuals have separate rights. Platform rules and automated claims may still apply.</p>

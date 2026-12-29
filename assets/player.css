@@ -158,3 +158,8 @@ dialog.sheet{width:min(92vw,28rem);max-width:none;max-height:86dvh;overflow:auto
 .visual-title h2{font-size:clamp(1.85rem,min(6vw,7vh),4.7rem)}
 @media(max-height:530px){.visual-title .tag{display:none}.visual-title h2{font-size:1.26rem}.visual-title{bottom:calc(var(--slot) + .5rem)}}
 @media(max-width:540px){.stories img[src*="squares/"]{width:100%;max-height:52vw;object-position:center;background:#111228}}
+.listen-note{max-width:72ch;font-size:1.05rem;line-height:1.68;margin:1.2rem 0;color:#d2d2e9}
+.listen-note a,.facts a{color:#73e8ff;text-decoration:underline;text-underline-offset:3px}
+.facts{display:flex;flex-wrap:wrap;gap:.65rem 1.5rem;margin:1rem 0 1.35rem;font-size:.91rem}
+.essay article .sources a:hover,.facts a:hover,.listen-note a:hover{color:#edb7ff}
+@media(max-width:440px){.edition .mini img{width:64px}.ed-title{gap:.85rem}}

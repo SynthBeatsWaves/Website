@@ -78,12 +78,12 @@ function render(){
 function link(path,name){return '<button data-url="'+esc(path.startsWith('/')?url+path:path)+'">'+esc(name)+' ↗</button>'}
 function read(i){
  const o=docsForTab()[i];positions=document.querySelector('main').scrollTop;
- $('reader').innerHTML='<button data-do="close">‹ Back to '+tab+'</button>'+(o.photo?'<img alt="" src="'+o.photo.replace('/assets/','')+'">':'')+'<h1>'+esc(o.name||o.title)+'</h1><p>'+esc(o.dek)+'</p>'+o.sections.map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')).join('')+o.links.map(l=>link(l.url,l.label)).join('');
+ $('reader').innerHTML='<button data-do="close">‹ Back to '+tab+'</button>'+(o.photo?'<img alt="" src="'+o.photo.replace('/assets/','')+'">':'')+'<h1>'+esc(o.name||o.title)+'</h1><p>'+esc(o.dek)+'</p>'+o.sections.map(s=>'<h2>'+esc(s.heading)+'</h2>'+s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')).join('')+tracks.map((t,n)=>o.sections.some(s=>s.paragraphs.some(p=>p.includes(t.title)))?'<button data-listen="'+n+'">▶ '+esc(t.title)+'</button>':'').join('')+o.links.map(l=>link(l.url,l.label)).join('');
  $('home').hidden=true;$('reader').hidden=false;document.querySelector('main').scrollTop=0;
 }
 function options(i){
  selected=i;const t=tracks[i];
- $('options').innerHTML='<img src="'+t.cover+'" alt=""><h2>'+esc(t.title)+'</h2><p>XALPHYN · '+t.archiveDate+' · '+(t.size/1000000).toFixed(1)+' MB</p><button data-do="local">Play offline</button><button data-do="stream">Stream from SBW</button><button data-do="export">Save a copy to Files</button>'+link(t.page+'#v-'+t.id,'Credits & recording')+['YouTube','Instagram','Threads'].map(k=>link(t[k.toLowerCase()],k)).join('');
+ $('options').innerHTML='<img src="'+t.cover+'" alt=""><h2>'+esc(t.title)+'</h2><p>XALPHYN · '+t.archiveDate+' · '+(t.size/1000000).toFixed(1)+' MB</p><button data-do="local">Play offline</button><button data-do="stream">Stream from SBW</button><button data-do="export">Save a copy to Files</button>'+'<p>'+esc(t.note)+'</p>'+link(t.page+'#v-'+t.id,'Credits & recording')+['YouTube','Instagram','Threads'].map(k=>link(t[k.toLowerCase()],k)).join('');
  $('sheet').showModal();
 }
 function back(){
@@ -100,14 +100,22 @@ $('seek').onchange=()=>{seek=false;if(started)command('seek',index,$('seek').val
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
- if(d.url)return command('link',index,d.url);
+ if(d.url){
+  if(d.url.startsWith(url+'/articles/')||d.url.startsWith(url+'/community/')){
+   const shelf=d.url.startsWith(url+'/articles/')?'Wiki':'People';
+   const n=(shelf==='Wiki'?[docs.about,...docs.articles]:docs.people).findIndex(o=>d.url.endsWith('/'+o.slug+'/'));
+   if(n>=0){tab=shelf;$('search').value='';render();read(n);return}
+  }
+  return command('link',index,d.url)
+ }
  if(d.tab){tab=d.tab;$('search').value='';render()}
  if(d.heart){const id=tracks[+d.heart].id;if(hearts.has(id))hearts.delete(id);else hearts.add(id);try{localStorage.favs=JSON.stringify([...hearts])}catch(_){}render()}
  if(d.song){queue=Array.from(document.querySelectorAll('[data-song]'),x=>+x.dataset.song);begin(+d.song)}
  if(d.read)read(+d.read);
+ if(d.listen){queue=tracks.map((_,i)=>i);begin(+d.listen)}
  if(d.info)options(+d.info);
  switch(d.do){
- case 'info':$('options').innerHTML='<img src="player-192.png" alt=""><h2>SynthBeatsWaves</h2><p>An independent music community and label by XALPHYN. All 27 recordings are included on this device. Open a track’s ••• menu to stream instead, save a file or see the original videos.</p>'+link('/','Website')+link('/usage/','Music usage')+link('/artwork/','Poster gallery')+link('https://t.me/synthbeatswaves','Telegram');$('sheet').showModal();break;
+ case 'info':$('options').innerHTML='<img src="player-192.png" alt=""><h2>SynthBeatsWaves</h2><p>An independent music community and label by XALPHYN. All 27 recordings are included on this device. Open a track’s ••• menu to stream instead, save a file or see the original videos.</p>'+link('/','Website')+link('/usage/','Music usage')+link(docs.people[2].links.find(l=>l.url.includes('playlist?list=')).url,'Skadoucher’s bass-boost playlist')+link('/artwork/','Poster gallery')+link('https://t.me/synthbeatswaves','Telegram');$('sheet').showModal();break;
  case 'dismiss':case 'close':back();break;
  case 'details':options(index);break;
  case 'local':case 'stream':$('sheet').close();queue=tracks.map((_,i)=>i);begin(selected,d.do);break;
