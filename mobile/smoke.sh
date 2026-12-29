@@ -31,8 +31,14 @@ adb shell am start -W app.synthbeatswaves.player/.Player
 sleep 7
 snap(){
  adb exec-out screencap -p > "$1.png"
- adb shell uiautomator dump /sdcard/tree.xml
- adb exec-out cat /sdcard/tree.xml > "$1.xml"
+ for attempt in 1 2 3 4; do
+  adb shell uiautomator dump /sdcard/tree.xml || continue
+  adb exec-out cat /sdcard/tree.xml > "$1.xml"
+  if grep -q 'android.widget.Button' "$1.xml"; then return; fi
+  sleep 2
+ done
+ echo "WebView accessibility tree unavailable on $1" >&2
+ return 1
 }
 snap library
 adb logcat -d | grep -E 'CONSOLE|AndroidRuntime|synthbeatswaves.player' | tail -25 || true
