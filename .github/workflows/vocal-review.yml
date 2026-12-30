@@ -1,0 +1,44 @@
+name: Review vocals in supplied recordings
+on:
+  push:
+    branches: [sbw-isolated-vocals]
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [uIcwY8-vcIk, 4mwQzsyHeKE, hCkuKu2iNyk, jgjxS2WYPGs, 1rI9zt_GwHM, 6TQXUse_UhU]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q faster-whisper imageio-ffmpeg demucs soundfile "numpy<2"
+      - run: |
+          python -u - "${{ matrix.group }}" <<'PY'
+          from faster_whisper import WhisperModel
+          import json,sys,glob,subprocess,imageio_ffmpeg,numpy as np
+          m=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=4)
+          import torch
+          from demucs.pretrained import get_model
+          from demucs.apply import apply_model
+          torch.set_num_threads(4)
+          key=sys.argv[1]
+          wav=np.frombuffer(subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(),"-loglevel","error","-i",glob.glob("audio/"+key+".*")[0],"-ac","2","-ar","44100","-f","f32le","-"]),dtype=np.float32)
+          net=get_model('htdemucs')
+          mix=torch.from_numpy(wav.copy().reshape(-1,2).T)
+          with torch.no_grad():
+            sources=apply_model(net,mix[None],shifts=0,overlap=0.12,progress=False)
+          import torchaudio
+          voice=torchaudio.functional.resample(sources[0,net.sources.index('vocals')].mean(dim=0),44100,16000).numpy()
+          print("TRACK",key)
+          for s in m.transcribe(voice,language='en',beam_size=4,condition_on_previous_text=False,vad_filter=False)[0]:
+            print("LINE",round(s.start),round(s.avg_logprob,2),s.text)
+          PY
