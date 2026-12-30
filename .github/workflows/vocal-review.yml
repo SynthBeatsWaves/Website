@@ -1,0 +1,34 @@
+name: Review vocals in supplied recordings
+on:
+  push:
+    branches: [sbw-verse-check]
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [2,4,5,8,9,10]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: pip install -q faster-whisper imageio-ffmpeg
+      - run: |
+          python -u - "${{ matrix.group }}" <<'PY'
+          from faster_whisper import WhisperModel
+          import json,sys,glob,subprocess,imageio_ffmpeg,numpy as np
+          m=WhisperModel("medium",device="cpu",compute_type="int8",cpu_threads=4)
+          for i,t in enumerate(json.load(open("data/catalog.json"))):
+            if i!=int(sys.argv[1]):continue
+            for e in t["editions"]:
+              if i>=8 and e==t["editions"][0]: continue
+              key=e["youtube"].split("/")[-1]
+              lang={8:"es",9:"es",10:"pt"}.get(i,"en")
+              print("TRACK",e["title"])
+              for s in m.transcribe(np.frombuffer(subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(),"-loglevel","error","-i",glob.glob("audio/"+key+".*")[0],"-ac","1","-ar","16000","-f","f32le","-"]),dtype=np.float32),language=lang,beam_size=4,temperature=0.0,condition_on_previous_text=False,vad_filter=False)[0]:
+                print("LINE",round(s.start),round(s.avg_logprob,2),s.text)
+          PY
