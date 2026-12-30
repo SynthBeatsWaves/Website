@@ -128,7 +128,7 @@ def header(path):
 def footer():
     social_links = "".join(anchor(u,k) for k,u in socials.items())
     return f'''<footer><div class="wrap"><div class="foot-main"><div>{brandlink()}<p>Independent music community and label<br>founded by <a href="/community/xalphyn/">XALPHYN</a> in 2025.</p></div>
-    <div class="foot-links"><h2>Explore</h2><a href="/app/">SBW Player</a><a href="{boost}" target="_blank" rel="noopener">Bass-boost playlist</a><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
+    <div class="foot-links"><h2>Explore</h2><a href="/app/">SBW Player</a><a href="{h(boost)}" target="_blank" rel="noopener">Bass-boost playlist</a><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
     <div class="foot-links platforms"><h2>Find us online</h2>{social_links}</div></div>
     <div class="foot-note"><span>© 2026 SynthBeatsWaves</span><button id="intro-replay" type="button">Replay intro</button>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
 
@@ -309,17 +309,28 @@ def select(name, label, items):
 
 genres = ["Synthwave","Retrowave","EDM","Phonk","Reggaeton","Electronic","Electronic Pop"]
 filters = f'''<form id="filters" role="search"><label class="search">{icon("search")}
-<input type="search" id="term" placeholder="Search tracks" aria-label="Search tracks" autocomplete="off"></label>
+<input type="search" id="term" placeholder="Search tracks or lyrics" aria-label="Search tracks or lyrics" autocomplete="off"></label>
 {select("genre","Genre",[("","All genres")]+[(g,g) for g in genres])}
 {select("format","Quality and format",[("","All formats"),("4k","4K video"),("mp3","MP3 audio"),("m4a","M4A audio"),("high","192 kbps or higher")])}
 {select("order","Sort tracks",[("new","Newest first"),("old","Oldest first"),("popular","Most viewed"),("quality","Highest bitrate"),("name","Title A–Z")])}
 </form>'''
 music = intro("XALPHYN","Music catalog",f'{len(cat)} tracks and {len(tracks)} recordings. Listen here, download the audio or watch the original videos.')
-music += '<div class="wrap facts">'+anchor("/app/","Open SBW Player · Listen offline")+anchor("/app/?view=lyrics","Browse lyrics")+anchor(boost,"Skadoucher’s bass-boosted tracks ↗")+anchor("/artwork/","All covers & posters")+'</div>'
+shortcuts = [
+    ("/app/", "disc", "SBW Player", "Listen offline"),
+    ("/app/?view=lyrics", "book", "Lyrics", "Browse by version"),
+    (boost, "wave", "Bass boosts ↗", "By Skadoucher"),
+    ("/artwork/", "library", "Artwork", "Covers & posters"),
+]
+music += '<div class="wrap catalog-links" role="group" aria-label="Explore music">'
+for url, glyph, title, caption in shortcuts:
+    external = ' target="_blank" rel="noopener noreferrer"' if url == boost else ""
+    music += f'<a class="btn ghost" href="{h(url)}"{external}>{icon(glyph)}<span>{h(title)}<small>{h(caption)}</small></span></a>'
+music += '</div>'
 music += f'''<section class="wrap">{filters}<div class="results"><span role="status" id="count">{len(cat)} tracks</span>
+<button class="more" id="reset-music" type="reset" form="filters" hidden>Reset filters</button>
 {anchor("/usage/","Using the music","more")}</div>
 <div id="catalog" class="records five">{"".join(card(t,True) for t in catalogue)}</div>
-<div id="empty" hidden><h2>No tracks found</h2><p>Try a different title, genre or format.</p><button class="btn ghost" type="reset" form="filters">Clear filters</button></div>
+<div id="empty" hidden><h2>No tracks found</h2><p>Try a different title, lyric, genre or format.</p></div>
 <p class="fine method">Dates follow the first YouTube upload in Pakistan time. Popularity uses the archived YouTube view count across versions. Quality uses the highest audio bitrate for each title. The 4K label comes from the original upload.</p></section>'''
 page("/music/","Music catalog","Search every XALPHYN track on SBW by genre, audio quality or release date. Listen, download or watch on YouTube, Instagram and Threads.",music,
     {"@type":"ItemList","name":"SynthBeatsWaves music catalog","itemListElement":[{"@type":"ListItem","position":i+1,"url":prod+tlink(t),"name":t["title"]} for i,t in enumerate(catalogue)]},

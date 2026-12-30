@@ -139,7 +139,7 @@ for item in queue:
     assert item["cover"] in paths
 print(f"Checked player links, installation icons and {len(paths)} offline resources. Music requires an explicit save.")
 
-playlist="https://youtube.com/playlist?list=PLUBSZ3VPIH8X0TMOSXZQX1DNQTEYOIVEV"
+playlist="https://youtube.com/playlist?list=PLUBSz3vPIh8X0Tmosxzqx1dnqTEYOIvEv&si=QjfHrHmsOKWYn87u"
 assert {ref for page in pages.values() for ref in page.links if 'playlist?list=' in ref}=={playlist}
 assert all(playlist in pages[page].links for page in ('/community/skadoucher-bass-boosts/', '/community/', '/articles/the-bass-boost-playlist/', '/wiki/', '/music/'))
 notes=json.loads((root/'data/notes.json').read_text())

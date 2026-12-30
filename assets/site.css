@@ -656,3 +656,26 @@ html.intro-active{overflow:hidden}
  #sbw-intro.lit .ignition img,#sbw-intro.lit .signature{opacity:1;animation:none}
  #sbw-intro svg:not(button svg){display:none}
 }
+
+/* Music catalog shortcuts */
+.catalog-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin-bottom:1.75rem}
+.catalog-links .btn{justify-content:flex-start;padding:1rem clamp(.8rem,1.65vw,1.7rem);gap:1rem;white-space:normal;background:linear-gradient(115deg,#1b1936,#101121);border-color:#9287ef47}
+.catalog-links .btn:is(:hover,:focus-visible){border-color:var(--cool);box-shadow:0 4px 24px #6143f02b}
+.catalog-links .ico{flex:none;width:1.55rem;height:1.55rem;color:var(--cool)}
+.catalog-links a:nth-child(even) .ico{color:var(--lilac)}
+.catalog-links small{display:block;color:#c0bfd9;font-weight:400;font-size:.84rem;margin-top:.22rem}
+.results{flex-wrap:wrap;gap:.4rem .9rem}
+#reset-music{margin-right:auto;color:var(--cool);min-height:44px}
+@media(max-width:940px){
+ .catalog-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:.68rem;margin-bottom:1.25rem}
+}
+@media(max-width:520px){
+ .catalog-links .btn{font-size:.91rem;gap:.55rem;padding:.8rem .6rem}
+ .catalog-links .ico{width:1.17rem;height:1.17rem}
+ .catalog-links small{font-size:.74rem}
+ .results{font-size:.88rem;column-gap:.55rem}
+ .results .more{font-size:.82rem}
+}
+@media(max-width:365px){
+ .catalog-links .btn{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.75rem}
+}

@@ -285,21 +285,27 @@
       const value=params.get(el.id);
       if(el.tagName==='INPUT'||[...el.options].some(o=>o.value===value)) el.value=value;
     }
+    const simplify=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const searchIndex=new Map(releases.map(item=>{
+      const url=$('a',item).getAttribute('href');
+      const editions=tracks.filter(t=>t.page===url);
+      return [item,[item.dataset.name,item.dataset.genre,...editions.flatMap(t=>[t.title,t.lyrics?.text||''])].map(simplify)];
+    }));
     const sorts = {
       new:(a,b)=>b.date.localeCompare(a.date),old:(a,b)=>a.date.localeCompare(b.date),
       name:(a,b)=>a.name.localeCompare(b.name),popular:(a,b)=>b.views-a.views,quality:(a,b)=>b.bitrate-a.bitrate
     };
     function update(){
       const genre=$('#genre').value, format=$('#format').value;
-      const q=$('#term').value.trim().toLowerCase();
+      const q=simplify($('#term').value);
+      $('#reset-music').hidden=!inputs.some(el=>el.tagName==='INPUT'?el.value:el.selectedIndex>0);
       const sort=sorts[$('#order').value];
       let count=0;
       releases.sort((a,b)=>sort(a.dataset,b.dataset));
       for(const item of releases){
         const d=item.dataset;
         const hasFormat=format==='high'?Number(d.bitrate)>=192:d.formats.includes(format);
-        const matched=d.name.toLowerCase().includes(q)||d.genre.toLowerCase().includes(q)||
-          tracks.some(t=>t.title.toLowerCase().includes(q) && t.page===$('a',item).getAttribute('href'));
+        const matched=searchIndex.get(item).some(value=>value.includes(q));
         item.hidden=!(matched && d.genre.includes(genre) && hasFormat);
         list.append(item);
         if(!item.hidden)count++;
