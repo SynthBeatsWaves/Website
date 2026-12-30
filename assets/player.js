@@ -102,6 +102,7 @@
       const title=$('#spot-title');
       title.href=t.page+'#v-'+t.id;
       title.textContent=t.title;
+      $('#spot-words').hidden=!t.lyrics;
       $('#source-label').textContent=playing()?(saved.has(t.id)?'Playing offline copy':'Now playing'):(saved.has(t.id)?'Saved offline':'Ready to play');
       $('.showpiece').classList.toggle('spinning',playing());
       for(const [id,row] of nodes){
@@ -124,9 +125,10 @@
     }
     function render(){
       if(!active())return;
-      const term=$('#find-song').value.trim().toLowerCase();
-      const list=view==='favorites'?[...favorites].reverse().map(find):view==='recent'?recent.map(find):view==='offline'?savedTracks():tracks;
-      shown=list.filter(t=>(t.title+' '+t.genre+' XALPHYN').toLowerCase().includes(term));
+      const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+      const term=normalize($('#find-song').value);
+      const list=view==='lyrics'?tracks.filter(t=>t.lyrics):view==='favorites'?[...favorites].reverse().map(find):view==='recent'?recent.map(find):view==='offline'?savedTracks():tracks;
+      shown=list.filter(t=>normalize(t.title+' '+t.genre+' XALPHYN '+(t.lyrics?.text||'')).includes(term));
       const set=new Set(shown.map(t=>t.id));
       for(const t of tracks){
         const row=nodes.get(t.id);
@@ -137,7 +139,7 @@
       }
       const empty=$('#no-songs');
       empty.hidden=!!shown.length;
-      empty.textContent=term?'No matches. Try a different title or genre.':view==='favorites'?'Tap the heart beside a recording to keep it here.':view==='offline'?'Tap a download arrow in All tracks to save music on this device.':'Play a recording to start your listening history.';
+      empty.textContent=term?'No matches. Try a different title, genre or lyric.':view==='favorites'?'Tap the heart beside a recording to keep it here.':view==='offline'?'Tap a download arrow in All tracks to save music on this device.':'Play a recording to start your listening history.';
       $('#total-tracks').textContent=shown.length+(shown.length===1?' recording':' recordings')+' · '+Math.round(shown.reduce((n,t)=>n+t.length,0)/60)+' min';
       $('#play-list').disabled=!shown.length;
       document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
@@ -162,6 +164,7 @@
     }
     function options(t){
       selected=t;
+      $('#sheet-words').hidden=!t.lyrics;
       $('#sheet-title').textContent=t.title;
       $('#sheet-meta').textContent='XALPHYN · '+t.file.split('.').pop().toUpperCase()+' · '+mb(t.size);
       $('#track-page').href=t.page+'#v-'+t.id;
@@ -248,6 +251,31 @@
         render();
       }
       if(info)options(find(info));
+      if(b.id==='sheet-words'||b.id==='spot-words'){
+        const t=b.id==='sheet-words'?selected:current();
+        if(!t?.lyrics)return;
+        $('#record-info').close();
+        const dialog=$('#read-words'),body=$('#words-body');
+        $('#words-title').textContent=t.title;
+        $('#words-meta').textContent=t.lyrics.label;
+        const play=$('#words-play'),on=playing()&&current()===t;
+        play.dataset.play=t.id;
+        glyph(play,on?'pause':'play',(on?'Pause ':'Play ')+t.title);
+        play.querySelector('span').textContent=on?'Pause':'Play';
+        body.lang=t.lyrics.lang;
+        body.replaceChildren();
+        for(const block of t.lyrics.text.split('\n\n')){
+          const lines=block.split('\n'),part=document.createElement('div');
+          if(/^\[.+\]$/.test(lines[0])){
+            const heading=document.createElement('strong');
+            heading.textContent=lines.shift().slice(1,-1);
+            part.append(heading);
+          }
+          part.append(lines.join('\n'));
+          body.append(part);
+        }
+        dialog.showModal();dialog.scrollTop=0;
+      }
       if(save)saveTrack(find(save));
       if(b.id==='sheet-save'){
         $('#record-info').close();
@@ -293,7 +321,7 @@
         }
         document.querySelectorAll('#track-list li').forEach(n=>nodes.set(n.dataset.id,n));
         const params=new URLSearchParams(location.search);
-        if(firstOpen || params.has('view') || params.has('track'))view=['favorites','offline','recent'].includes(params.get('view'))?params.get('view'):'all';
+        if(firstOpen || params.has('view') || params.has('track'))view=['favorites','offline','recent','lyrics'].includes(params.get('view'))?params.get('view'):'all';
         firstOpen=false;
         $('#find-song').addEventListener('input',render);
         const linked=find(params.get('track'));

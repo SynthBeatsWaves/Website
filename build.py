@@ -90,6 +90,10 @@ def img(url,alt="",cls="",lazy=True):
 
 by_slug = {t["slug"]:t for t in cat}
 catalogue = sorted(cat,key=lambda t:t["editions"][0]["archiveDate"],reverse=True)
+lyrics = read("lyrics")
+for sheet in lyrics.values():
+    sheet["label"] = {"release":"Release lyrics", "draft":"Audio transcription · unverified", "excerpt":"Partial transcription · unverified"}[sheet["source"]]
+    sheet["label"] += " · " + {"en":"English","es":"Español","pt":"Português"}[sheet["lang"]]
 tracks = []
 for t in catalogue:
     for e in t["editions"]:
@@ -98,7 +102,7 @@ for t in catalogue:
         a = info[key]
         src = "/audio/" + key + "." + a["ext"]
         assert (OUT/src[1:]).is_file() and (OUT/pic(t["slug"])[1:]).is_file(), e["title"]
-        tracks.append(dict(id=key, title=e["title"], page=tlink(t), cover=square(e), file=src,
+        tracks.append(dict(id=key, title=e["title"], page=tlink(t), cover=square(e), file=src, lyrics=lyrics.get(key),
                            size=(OUT/src[1:]).stat().st_size, length=round(a["duration"],3), peaks=waves.get(key,[]), genre=genre(t,e)))
 assert len(tracks)==len({t["id"] for t in tracks})
 (OUT/"assets"/"queue.js").write_text("window.SBW_TRACKS="+json.dumps(tracks,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")+";\n")
@@ -311,7 +315,7 @@ filters = f'''<form id="filters" role="search"><label class="search">{icon("sear
 {select("order","Sort tracks",[("new","Newest first"),("old","Oldest first"),("popular","Most viewed"),("quality","Highest bitrate"),("name","Title A–Z")])}
 </form>'''
 music = intro("XALPHYN","Music catalog",f'{len(cat)} tracks and {len(tracks)} recordings. Listen here, download the audio or watch the original videos.')
-music += '<div class="wrap facts">'+anchor("/app/","Open SBW Player · Listen offline")+anchor(boost,"Skadoucher’s bass-boosted tracks ↗")+anchor("/artwork/","All covers & posters")+'</div>'
+music += '<div class="wrap facts">'+anchor("/app/","Open SBW Player · Listen offline")+anchor("/app/?view=lyrics","Browse lyrics")+anchor(boost,"Skadoucher’s bass-boosted tracks ↗")+anchor("/artwork/","All covers & posters")+'</div>'
 music += f'''<section class="wrap">{filters}<div class="results"><span role="status" id="count">{len(cat)} tracks</span>
 {anchor("/usage/","Using the music","more")}</div>
 <div id="catalog" class="records five">{"".join(card(t,True) for t in catalogue)}</div>
@@ -334,6 +338,21 @@ def note(e):
         return anchor(targets[m[0]],m[0])
     return pattern.sub(connect,h(notes[vid(e)]))
 
+def words(key):
+    if key not in lyrics:
+        return ""
+    sheet=lyrics[key]
+    sections=[]
+    for block in sheet["text"].split("\n\n"):
+        lines=block.splitlines()
+        head=""
+        if lines and lines[0].startswith("[") and lines[0].endswith("]"):
+            head='<strong>'+h(lines.pop(0)[1:-1])+'</strong>'
+        sections.append('<div>'+head+h("\n".join(lines))+'</div>')
+    return f"""<details class="lyric-sheet" id="lyrics-{key}">
+    <summary>Lyrics <small>{h(sheet['label'])}</small></summary>
+    <div class="verse" lang="{sheet['lang']}">{''.join(sections)}</div></details>"""
+
 def edition(e):
     key = vid(e)
     audio = info[key]
@@ -347,7 +366,7 @@ def edition(e):
     {art}<div class="ed-info"><h3>{h(e["title"])}</h3><p>{h(e.get("genre", ""))} · {duration(audio["duration"])} · {h(audio["quality"])}</p></div>
     <div class="actions">{play(e,"btn primary ed-play","Play")}
     <a class="btn ghost" href="{url}" download="{h("XALPHYN - "+e["title"]+"."+ext)}">{icon("download")}Download {ext.upper()}</a></div></div>
-    <p class="listen-note">{note(e)}</p>
+    <p class="listen-note">{note(e)}</p>{words(key)}
     <div class="facts">{anchor(square(e),"View square cover")}{anchor("/artwork/#reel-"+key,"Original poster") if poster(e) else ""}{anchor("/wiki/#release-"+key,"Find on timeline")}</div>
     <p class="fine">YouTube · {stamp(e)} · {duration(e["duration"])}{video} · {e["views"]:,} views (snapshot)</p>
     <div class="social-row">{links}{anchor("/app/?track="+key,"Open in player","social","disc")}<button class="social" data-credit="{h(credit)}">{icon("copy")}<span>Copy credit</span></button></div>
@@ -366,7 +385,7 @@ for i,t in enumerate(catalogue):
     content = f'''<div class="wrap detail-top"><div class="crumb"><a href="/music/">Music</a> / {h(t["title"])}</div>
     <div class="feature"><div class="cover">{img(img_url,"Cover art for "+t["title"],"",False)}</div><div>
     {kicker(t["genre"])}<h1>{h(t["title"])}</h1><div class="credits">{anchor("/community/xalphyn/","XALPHYN")} <span>·</span> Presented by {anchor("/about/","SynthBeatsWaves")}</div>
-    <p>{h(t["description"])}</p>{extra}<div class="actions">{play(editions[0],"btn primary ed-play","Play track")}{anchor("#listen","Versions & downloads","btn ghost","download")}</div>
+    <p>{h(t["description"])}</p>{extra}<div class="actions">{play(editions[0],"btn primary ed-play","Play track")}{anchor("#listen","Versions & downloads","btn ghost","download")}{anchor("#lyrics-"+vid(editions[0]),"Lyrics","btn ghost","book") if vid(editions[0]) in lyrics else ""}</div>
     </div></div></div>
     <section class="wrap block" id="listen">{heading("Listen & download")}
     {"".join(edition(e) for e in editions)}
@@ -502,10 +521,11 @@ for tall in (False, True):
 gallery+='<section class="wrap block"><h2>More reels on Instagram</h2><div class="social-row">'+''.join(anchor(e["instagram"],e["title"],"social","instagram") for t in cat for e in t["editions"] if not poster(e))+'</div></section>'
 page("/artwork/","Covers & posters","Browse the square sleeves, original vertical posters and matching reels for XALPHYN’s recordings.",gallery)
 
-wiki = intro("Reference","SBW Wiki","Explore the people, artwork and stories behind 17 titles and 27 recordings.")+'''<div class="wrap wiki-tools"><label class="search">'''+icon("search")+'''<input id="lookup" type="search" aria-label="Search the wiki" placeholder="Search titles, genres, dates, people and stories"></label><span id="found" role="status"></span></div><div class="wrap directory">'''
+wiki = intro("Reference","SBW Wiki","Explore the people, artwork and stories behind 17 titles and 27 recordings.")+'''<div class="wrap wiki-tools"><label class="search">'''+icon("search")+'''<input id="lookup" type="search" aria-label="Search the wiki" placeholder="Search titles, lyrics, people and stories"></label><span id="found" role="status"></span></div><div class="wrap directory">'''
 wiki += directory("Tracks",{t["title"]:tlink(t) for t in sorted(cat,key=lambda x:x["title"].lower())})
 wiki += '<div>'+directory("People",{p["name"]:"/community/"+p["slug"]+"/" for p in people})
 wiki += directory("Articles",{a["title"]:"/articles/"+a["slug"]+"/" for a in stories})+'</div>'
+wiki += directory("Lyrics",{t["title"]:t["page"]+"#lyrics-"+t["id"] for t in tracks if t["lyrics"]})
 wiki += directory("Label",{"SBW Player":"/app/","Skadoucher’s bass-boost playlist":boost,"History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"]})+'</div>'
 wiki += '<section class="wrap block chronology" id="timeline">'+heading("Release timeline","Music catalog","/music/")+'<p>First YouTube uploads in Pakistan time. Each row opens the corresponding recording.</p>'
 for t in cat:
@@ -516,6 +536,10 @@ for item in stories+people:
     href=("/articles/" if "category" in item else "/community/")+item["slug"]+"/"
     context=" ".join([item["dek"]]+[s["heading"]+" "+" ".join(s["paragraphs"]) for s in item["sections"]])
     wiki=wiki.replace('href="'+href+'"','href="'+href+'" data-search="'+h(context)+'"')
+for t in tracks:
+    if t["lyrics"]:
+        link=t["page"]+"#lyrics-"+t["id"]
+        wiki=wiki.replace('href="'+link+'"','href="'+link+'" data-search="lyrics '+h(" ".join(t["lyrics"]["text"].split()))+'"')
 page("/wiki/","SBW Wiki","An index of all SynthBeatsWaves tracks, contributors, articles and creator resources.",wiki)
 
 contact = intro("Community channels","Contact","For collaborations, music usage questions or credit corrections, reach out on Discord or Instagram. Include the track title and a link so we can find the right version.")

@@ -158,3 +158,19 @@ print('Verified 27 unique square covers, edition notes, timeline anchors and the
 from zipfile import ZipFile
 with ZipFile(site/"SBW-Square-Covers.zip") as covers:
     assert len(covers.namelist())==27 and {covers.read(n) for n in covers.namelist()}==unique
+
+sheets=json.loads((root/"data/lyrics.json").read_text())
+assert set(sheets)=={t["id"] for t in queue if t.get("lyrics")}
+for item in queue:
+    key=item["id"]
+    target="lyrics-"+key
+    assert (target in pages[item["page"]].ids)==(key in sheets)
+    assert (item["page"]+"#"+target in pages["/wiki/"].links)==(key in sheets)
+    if key in sheets:
+        sheet=item["lyrics"]
+        assert sheet["text"].strip()==sheets[key]["text"] and sheet["text"]
+        assert sheet["source"]=="release" or "unverified" in sheet["label"]
+        assert not any(s in sheet["text"] for s in ("━━","http","#XALPHYN","OFFICIAL LYRICS"))
+for name in ("sheet-words","spot-words","read-words","words-title","words-meta","words-body"):
+    assert name in pages["/app/"].ids
+print(f"Checked {len(sheets)} lyric sheets, player data and edition-specific wiki links.")

@@ -264,7 +264,7 @@
     if(!visual.hidden) exitVisual();
     if(a.pathname===location.pathname && a.search===location.search && a.hash) {
       const hit=document.getElementById(a.hash.slice(1));
-      if(hit){e.preventDefault();history.replaceState(history.state,'',a);hit.scrollIntoView();if(hit.id==='main') hit.focus({preventScroll:true});}
+      if(hit){if(hit.matches("details"))hit.open=true;e.preventDefault();history.replaceState(history.state,'',a);hit.scrollIntoView();if(hit.id==='main') hit.focus({preventScroll:true});}
       return;
     }
     e.preventDefault();visit(new URL(a.href));
@@ -468,7 +468,13 @@
   library=window.createSBWLibrary({tracks,current:()=>current,start,playing,notify,glyph,scene:openVisual,
     choose:t=>{if(!started){current=t;syncTrack();}}
   });
+  function revealWords(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(target?.matches("details.lyric-sheet"))target.open=true;
+  }
+  window.addEventListener("hashchange",revealWords);
   function init(){
+    revealWords();
     initSearch();setupWiki();recordShelf();
     const pick=library.init();
     if(!started) current=pick||trackById($('#main').dataset.first)||tracks[0];
@@ -511,7 +517,7 @@
       body.classList.toggle('home',!!$('#player-space'));body.classList.toggle('inside',!$('#player-space'));
       init();docURL=location.pathname+location.search;
       main.focus({preventScroll:true});
-      const element=url.hash && document.getElementById(url.hash.slice(1));
+      revealWords();const element=url.hash && document.getElementById(url.hash.slice(1));
       if(pop && scrollPositions.has(activeKey))window.scrollTo(0,scrollPositions.get(activeKey));
       else if(element)element.scrollIntoView();
       else window.scrollTo(0,0);

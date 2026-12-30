@@ -24,7 +24,8 @@ def library(tracks):
      <h2><a id="spot-title" href="{tracks[0]['page']}">{escape(tracks[0]['title'])}</a></h2>
      <a href="/community/xalphyn/">XALPHYN</a>
      <div class="actions"><button class="btn primary" data-cmd="toggle">{icon("play")}<span>Play</span></button>
-       <button class="btn ghost" data-open-scene>{icon("expand")}Visualizer</button></div>
+       <button class="btn ghost" data-open-scene>{icon("expand")}Visualizer</button>
+       <button class="btn ghost" id="spot-words" hidden>{icon("book")}Lyrics</button></div>
     </div>
   </section>
   <div class="app-state"><span id="cache-state" role="status">Checking offline library…</span><button data-install>App help</button></div>
@@ -39,9 +40,9 @@ def library(tracks):
     <button class="tool" data-mode="repeat" title="Repeat track" aria-label="Repeat track" aria-pressed="false">{icon("repeat")}</button>
     <button class="tool" data-cmd="queue" aria-label="View queue">{icon("list")}</button>
    </div></div>
-   <label class="search">{icon("search")}<input id="find-song" type="search" placeholder="Search tracks or genres" aria-label="Search tracks or genres"></label>
+   <label class="search">{icon("search")}<input id="find-song" type="search" placeholder="Search tracks, genres or lyrics" aria-label="Search tracks, genres or lyrics"></label>
    <div class="shelves" role="group" aria-label="Filter library">
-    <button data-view="all" aria-pressed="true">All tracks</button><button data-view="favorites">Favorites</button><button data-view="offline">Offline</button><button data-view="recent">Recent</button>
+    <button data-view="all" aria-pressed="true">All tracks</button><button data-view="lyrics">Lyrics</button><button data-view="favorites">Favorites</button><button data-view="offline">Offline</button><button data-view="recent">Recent</button>
    </div>
    <div class="library-stats"><span id="total-tracks" aria-live="polite">{len(tracks)} recordings</span>
     <button id="play-list">{icon("play")}Play all</button></div>
@@ -50,9 +51,14 @@ def library(tracks):
    <noscript>Enable JavaScript to stream and save tracks. <a href="/music/">Browse downloads</a></noscript>
  </section>
 </div>
+<dialog class="sheet" id="read-words" aria-labelledby="words-title">
+ <form method="dialog"><button aria-label="Close lyrics" class="tool">{icon("close")}</button></form>
+ <h2 id="words-title">Lyrics</h2><p id="words-meta"></p><button id="words-play" class="ed-play">{icon("play")}<span>Play</span></button><div class="verse" id="words-body"></div>
+</dialog>
 <dialog class="sheet" id="record-info" aria-labelledby="sheet-title">
  <form method="dialog"><button aria-label="Close track options" class="tool">{icon("close")}</button></form>
  <h2 id="sheet-title">Track</h2><p id="sheet-meta"></p>
+ <button id="sheet-words" hidden>{icon("book")}Read lyrics</button>
  <a id="track-page" href="/music/">{icon("disc")}Track details &amp; videos</a>
  <button id="sheet-save">{icon("download")}<span>Save offline</span></button>
  <a id="file-link" href="{tracks[0]['file']}" download>{icon("download")}Download file</a>
