@@ -130,7 +130,7 @@ def footer():
     return f'''<footer><div class="wrap"><div class="foot-main"><div>{brandlink()}<p>Independent music community and label<br>founded by <a href="/community/xalphyn/">XALPHYN</a> in 2025.</p></div>
     <div class="foot-links"><h2>Explore</h2><a href="/app/">SBW Player</a><a href="{h(boost)}" target="_blank" rel="noopener">Bass-boost playlist</a><a href="/music/">Music</a><a href="/usage/">Music usage &amp; credits</a><a href="/about/">Our story</a><a href="/wiki/">SBW Wiki</a><a href="/artwork/">Poster gallery</a><a href="/contact/">Contact</a></div>
     <div class="foot-links platforms"><h2>Find us online</h2>{social_links}</div></div>
-    <div class="foot-note"><span>© 2026 SynthBeatsWaves</span><button id="intro-replay" type="button">Replay intro</button>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
+    <div class="foot-note"><span>© 2027 SynthBeatsWaves</span><button id="intro-replay" type="button">Replay intro</button>{anchor(artist["url"],"XALPHYN’s website")}</div></div></footer>'''
 
 initial = next(x for x in tracks if x["title"]=="Neon Dreams")
 
@@ -231,7 +231,7 @@ def profiles():
         cards += f"""<article class="member">
         <div class="portrait"><a href="{profile}" aria-label="{h(p['name'])} profile">{img(p["photo"],p["name"])}</a><span>{h(credit)}</span></div>
         <h3>{anchor(profile,p["name"])}</h3><strong>{h(p["role"])}</strong>
-        <p>{h(p["dek"])}</p><div class="member-work">{anchor(more[0],more[1])}{anchor(p["links"][0]["url"],"Website ↗" if i==0 else "YouTube ↗")}</div><div class="bylines">{anchor(profile,"Read profile →")}{anchor(link,label)}</div>
+        <p>{h(p["dek"])}</p><div class="member-work">{anchor(more[0],more[1])}{anchor(p["links"][0]["url"],"Official profile ↗" if i==0 else "YouTube ↗")}</div><div class="bylines">{anchor(profile,"Read profile →")}{anchor(link,label)}</div>
         </article>"""
     return '<div class="profiles">'+cards+'</div>'
 
@@ -314,7 +314,7 @@ filters = f'''<form id="filters" role="search"><label class="search">{icon("sear
 {select("format","Quality and format",[("","All formats"),("4k","4K video"),("mp3","MP3 audio"),("m4a","M4A audio"),("high","192 kbps or higher")])}
 {select("order","Sort tracks",[("new","Newest first"),("old","Oldest first"),("popular","Most viewed"),("quality","Highest bitrate"),("name","Title A–Z")])}
 </form>'''
-music = intro("XALPHYN","Music catalog",f'{len(cat)} tracks and {len(tracks)} recordings. Listen here, download the audio or watch the original videos.')
+music = intro("XALPHYN","Music catalog",f'{len(cat)} tracks and {len(tracks)} recordings. Every video is now on YouTube, Instagram and Threads. New videos will go up on all three together.')
 shortcuts = [
     ("/app/", "disc", "SBW Player", "Listen offline"),
     ("/app/?view=lyrics", "book", "Lyrics", "Browse by version"),
@@ -462,6 +462,8 @@ def essay(obj, path):
         title = h(s["heading"].replace(" | "," · "))
         toc += f'<a href="#part-{n+1}">{title}</a>'
         ps = "".join("<p>"+matcher.sub(cite,h(p))+"</p>" for p in s["paragraphs"])
+        if s.get("posts"):
+            ps += '<div class="actions">' + ''.join(anchor(p['url'],p['label']+' ↗','btn ghost') for p in s['posts']) + '</div>'
         clip = sample(listening.get(obj.get("slug","about"),{}).get(n))
         sections += f'<section id="part-{n+1}"><h2>{title}</h2>{ps}{clip}</section>'
     if obj in people:
@@ -489,7 +491,7 @@ for i,p in enumerate(people):
     body = f'''<div class="wrap detail-top"><div class="crumb"><a href="/community/">Community</a> / {h(p["name"])}</div>
     <div class="feature bio">{img(p["photo"],p["name"]+" profile image","avatar",False)}<div>
     {kicker(p["role"])}<h1>{h(p["name"])}</h1><p>{h(p["dek"])}</p>
-    <div class="actions">{anchor(p["links"][0]["url"],["Artist website","MetsuVR on YouTube","YouTube channel"][i],"btn primary")}
+    <div class="actions">{anchor(p["links"][0]["url"],["Official profile","MetsuVR on YouTube","YouTube channel"][i],"btn primary")}
     {anchor(["/music/","/music/dreamy-souls/",p["links"][-1]["url"]][i],["Music catalog","Dreamy Souls","Bass-boost playlist"][i],"btn ghost","music")}</div></div></div></div>'''
     schema = {"@type":"ProfilePage","url":prod+path,"mainEntity":{"@type":"Person","name":p["name"],"image":prod+p["photo"],
              "description":p["dek"],"sameAs":[a["url"] for a in p["links"] if "@" in a["url"] or a["url"]==artist["url"]]}}
@@ -537,7 +539,7 @@ wiki += directory("Tracks",{t["title"]:tlink(t) for t in sorted(cat,key=lambda x
 wiki += '<div>'+directory("People",{p["name"]:"/community/"+p["slug"]+"/" for p in people})
 wiki += directory("Articles",{a["title"]:"/articles/"+a["slug"]+"/" for a in stories})+'</div>'
 wiki += directory("Lyrics",{t["title"]:t["page"]+"#lyrics-"+t["id"] for t in tracks if t["lyrics"]})
-wiki += directory("Label",{"SBW Player":"/app/","Skadoucher’s bass-boost playlist":boost,"History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"]})+'</div>'
+wiki += directory("Label",{"SBW Player":"/app/","Skadoucher’s bass-boost playlist":boost,"History":"/about/","Telegram":socials["Telegram"],"Poster gallery":"/artwork/","Music catalog":"/music/","Music usage & credits":"/usage/","Contact":"/contact/","XALPHYN’s website":artist["url"],"Artist profile":artist["url"]+"profile/","A quieter 2027":"/articles/2027-a-quieter-chapter/","Three video channels":artist["url"]+"articles/three-channels/"})+'</div>'
 wiki += '<section class="wrap block chronology" id="timeline">'+heading("Release timeline","Music catalog","/music/")+'<p>First YouTube uploads in Pakistan time. Each row opens the corresponding recording.</p>'
 for t in cat:
     for e in t["editions"]:

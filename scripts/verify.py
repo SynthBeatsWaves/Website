@@ -174,3 +174,16 @@ for item in queue:
 for name in ("sheet-words","spot-words","read-words","words-title","words-meta","words-body"):
     assert name in pages["/app/"].ids
 print(f"Checked {len(sheets)} lyric sheets, player data and edition-specific wiki links.")
+
+# Every published version has three distinct destinations. Reposts keep the original date.
+for network in ('youtube','instagram','threads'):
+    videos = [e[network] for title in catalog for e in title['editions']]
+    assert len(videos) == len(set(videos)) == 27 and all(v.startswith('https://') for v in videos), network
+year_page = pages['/articles/2027-a-quieter-chapter/'].links
+updates = json.loads((root/'data/editorial.json').read_text())['articles']
+year = next(item for item in updates if item['slug']=='2027-a-quieter-chapter')
+posts = [post for section in year['sections'] for post in section.get('posts',[])]
+assert len(posts)==4 and all(post['url'] in year_page for post in posts)
+assert 'https://xalphyn.netlify.app/articles/plans-2027/' in year_page
+assert 'https://xalphyn.netlify.app/profile/' in pages['/community/xalphyn/'].links
+print('Checked 81 video destinations and the linked 2027 announcement pages.')

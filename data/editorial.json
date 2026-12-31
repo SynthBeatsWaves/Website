@@ -48,7 +48,7 @@
       {
         "heading": "Where the catalog lives",
         "paragraphs": [
-          "The 2025–2026 archive covers 17 song titles across 27 versions. YouTube is the reference for first publication. Instagram and Threads carry the corresponding music-video posts; a repost does not change when the work first appeared. X is for news and announcements, not a third mirror of the video archive.",
+          "All 27 recordings across 17 titles now have a video on YouTube, Instagram and Threads. The first YouTube upload supplies the original date. Instagram and Threads caught up later. Whenever a new video is ready, SBW will publish it on all three together. Follow X for news.",
           "The historical catalog used AI music tools and was published as videos and visualizers rather than formally distributed as music releases. A profile or community link on a service does not establish that this archive was distributed through that service."
         ]
       },
@@ -62,7 +62,7 @@
       {
         "heading": "2027 | A quieter chapter",
         "paragraphs": [
-          "XALPHYN is stepping back from regular social media activity in 2027 to focus on studies and other priorities. The archive keeps the work and community credits findable while the posting schedule quiets down. New tracks are possible, but there is no promised cadence."
+          "The person behind XALPHYN has taken a social media break for 2027 to focus on studies and private work. Expect little to no activity. Material already in reserve could appear through SBW while XALPHYN’s personal accounts remain quiet. There is no release calendar."
         ]
       }
     ],
@@ -126,6 +126,18 @@
       {
         "label": "Using a recording in an edit",
         "url": "/articles/crediting-the-edit/"
+      },
+      {
+        "label": "All three video channels",
+        "url": "https://xalphyn.netlify.app/articles/three-channels/"
+      },
+      {
+        "label": "XALPHYN’s 2027 announcement",
+        "url": "https://xalphyn.netlify.app/articles/plans-2027/"
+      },
+      {
+        "label": "The creator on human creativity and AI",
+        "url": "https://xalphyn.netlify.app/articles/human-creativity/"
       }
     ]
   },
@@ -151,13 +163,14 @@
         {
           "heading": "One title can contain more than one recording",
           "paragraphs": [
-            "The archive groups alternate versions under the same title. A ‘2’ identifies the alternate recording. It doesn’t imply a slowed or inferior version. Where links exist, each version points to its own YouTube, Instagram and Threads posts."
+            "The archive groups alternate versions under the same title. A ‘2’ identifies the alternate recording. It doesn’t imply a slowed or inferior version. Each version points to its own YouTube, Instagram and Threads posts."
           ]
         },
         {
           "heading": "Original publication versus repost",
           "paragraphs": [
-            "The earliest YouTube publication is the reference date for a version. Instagram and Threads are additional ways to watch or share it. The X account is reserved for project news. These distinctions let you follow the music without confusing a new upload with a new track."
+            "All 27 videos are now available on YouTube, Instagram and Threads. Some arrived on different days because the archive began on YouTube. Each recording keeps its original publication date even if a later post corrected a credit or completed the set of three links.",
+            "Future videos will go up together on all three platforms whenever a release is ready. X carries news. The next upload has no fixed date."
           ]
         },
         {
@@ -207,6 +220,18 @@
         {
           "label": "Who to credit when you share an edit",
           "url": "/articles/crediting-the-edit/"
+        },
+        {
+          "label": "All three video channels",
+          "url": "https://xalphyn.netlify.app/articles/three-channels/"
+        },
+        {
+          "label": "The creator on human creativity and AI",
+          "url": "https://xalphyn.netlify.app/articles/human-creativity/"
+        },
+        {
+          "label": "XALPHYN as a music artist",
+          "url": "https://xalphyn.netlify.app/articles/artist/"
         }
       ]
     },
@@ -278,6 +303,22 @@
         {
           "label": "The second recording",
           "url": "https://youtu.be/85myXyNc4BA"
+        },
+        {
+          "label": "XALPHYN as a music artist",
+          "url": "https://xalphyn.netlify.app/articles/artist/"
+        },
+        {
+          "label": "The name XALPHYN XINO",
+          "url": "https://xalphyn.netlify.app/articles/name/"
+        },
+        {
+          "label": "The writer and the character",
+          "url": "https://xalphyn.netlify.app/articles/creator-and-character/"
+        },
+        {
+          "label": "Read XALPHYN on Medium",
+          "url": "https://xalphyn.netlify.app/writing/"
         }
       ]
     },
@@ -352,6 +393,10 @@
         {
           "label": "Poster gallery",
           "url": "/artwork/"
+        },
+        {
+          "label": "All three video channels",
+          "url": "https://xalphyn.netlify.app/articles/three-channels/"
         }
       ]
     },
@@ -359,24 +404,27 @@
       "slug": "2027-a-quieter-chapter",
       "title": "2027: A quieter chapter",
       "category": "Project status",
-      "dek": "The archive stays open while XALPHYN takes a break from regular social media activity.",
+      "dek": "The person behind XALPHYN is taking 2027 off social media. The videos are all in place, and the music and credits remain available here.",
       "sections": [
         {
-          "heading": "A break from regular posting",
+          "heading": "A break from personal posting",
           "paragraphs": [
-            "In 2027, XALPHYN is stepping back from regular social media posting. The person who runs the project is making more room for studies and other responsibilities. This isn’t an announcement that the archive is closing or that the work is being taken down."
+            "As 2027 begins, the person behind XALPHYN has stepped away from social media to give his time to studies and other personal work. His plans beyond that are private. He expects little to no activity on his individual profiles and across the communities he started. There is no fixed return date.",
+            "The first chapter of SynthBeatsWaves runs from July 10, 2025, when Neon Dreams appeared on YouTube, through December 31, 2026. The last weeks of December went into bringing the project’s history, credits and links together so listeners can follow the music without waiting for a reply."
           ]
         },
         {
           "heading": "What may still appear",
           "paragraphs": [
-            "A new track may surface when there is time to work on it. There is no release calendar and no promise of consistent uploads. The best way to read a quiet period is simply as a quiet period."
+            "At times XALPHYN has had more recordings in reserve than time to prepare the accompanying music videos. A video from that reserve could still appear through SynthBeatsWaves. It would carry the usual XALPHYN artist credit even if his personal profiles remain quiet.",
+            "The creator also wanted to finish original music of his own by the end of 2026. That work is still in progress. No album, distribution date or regular schedule has been announced. A video from the existing reserve and a first independently produced release are two different possibilities."
           ]
         },
         {
-          "heading": "Where to look",
+          "heading": "All three channels are up to date",
           "paragraphs": [
-            "The music archive links to the videos already published on YouTube, Instagram and Threads. X may carry announcements when there is something to announce; it is not intended to duplicate the video catalog. For artist-specific writing and links, visit the separate XALPHYN website."
+            "The full set of videos is now on YouTube, Instagram and Threads. Each of the 27 recordings has a link to each platform in the catalog. The earlier gaps are part of the publication history. The oldest YouTube date stays with the recording even when a matching post arrived much later elsewhere.",
+            "Whenever a new music video is ready, SBW will upload it to all three together. A visitor can choose any of the three channels. X remains a place for announcements. The timing of a future release is open."
           ]
         },
         {
@@ -390,6 +438,30 @@
           "paragraphs": [
             "The SBW Wiki puts every recording in release order even when the channel is quiet. Each date leads back to the corresponding download, and the poster gallery keeps the vertical designs visible independently of a social feed. A creator seeking the source of a particular edit can begin at the community profiles.",
             "For a correction, the most useful details are the title, version and the address of the post in question. That makes it possible to update one platform link while keeping the rest of a release together."
+          ]
+        },
+        {
+          "heading": "The original announcements",
+          "paragraphs": [
+            "The three posts below give the community’s announcement in each place where the music videos appear. XALPHYN’s own year-end note collects his five personal announcements, his account of December and the distinction between a quiet account and a fictional character whose story may still grow."
+          ],
+          "posts": [
+            {
+              "label": "SBW on YouTube",
+              "url": "https://youtube.com/post/UgkxNuE2VZnn3OGvENcXA5p9EN8AqjgsB6Ea"
+            },
+            {
+              "label": "SBW on Threads",
+              "url": "https://www.threads.com/share/ENyXnUHfD"
+            },
+            {
+              "label": "SBW on Instagram",
+              "url": "https://www.instagram.com/p/Dhnn4w2IxjT/?jplx=cnJvYTFzazI1ZzR5"
+            },
+            {
+              "label": "XALPHYN’s 2027 announcement",
+              "url": "https://xalphyn.netlify.app/articles/plans-2027/"
+            }
           ]
         }
       ],
@@ -413,6 +485,14 @@
         {
           "label": "How to identify a version",
           "url": "/articles/originals-and-alternates/"
+        },
+        {
+          "label": "All three video channels",
+          "url": "https://xalphyn.netlify.app/articles/three-channels/"
+        },
+        {
+          "label": "The unfinished BandLab project",
+          "url": "https://xalphyn.netlify.app/articles/bandlab/"
         }
       ]
     },
@@ -1315,11 +1395,16 @@
         {
           "heading": "More about XALPHYN",
           "paragraphs": [
-            "Visit the artist’s official site for its articles, artist profile and linked public socials. The personal identity of the person behind the project is separate from the artist persona."
+            "XALPHYN is the music credit and the name of a fictional character. XINO is an optional surname that the creator chose for profiles that asked for one. The anonymous person behind the name directs the project. The boy in the fiction has his own story, including the digital world he calls XVERSE.",
+            "The artist’s site keeps the personal profile, the fiction, the essays on Medium and the 2027 announcement together. Music videos, individual versions and production credits live here. Every video is now on YouTube, Instagram and Threads. Any new video will appear on all three together, even if the personal profiles stay quiet."
           ]
         }
       ],
       "links": [
+        {
+          "label": "Official XALPHYN profile",
+          "url": "https://xalphyn.netlify.app/profile/"
+        },
         {
           "label": "Official XALPHYN website",
           "url": "https://xalphyn.netlify.app/"
@@ -1371,6 +1456,34 @@
         {
           "label": "XALPHYN on Discogs",
           "url": "https://www.discogs.com/user/XALPHYN"
+        },
+        {
+          "label": "XALPHYN as a music artist",
+          "url": "https://xalphyn.netlify.app/articles/artist/"
+        },
+        {
+          "label": "Fictional persona",
+          "url": "https://xalphyn.netlify.app/persona/"
+        },
+        {
+          "label": "XVERSE and its terminal",
+          "url": "https://xalphyn.netlify.app/xverse/"
+        },
+        {
+          "label": "Medium articles",
+          "url": "https://xalphyn.netlify.app/writing/"
+        },
+        {
+          "label": "XALPHYN’s 2027 announcement",
+          "url": "https://xalphyn.netlify.app/articles/plans-2027/"
+        },
+        {
+          "label": "All three video channels",
+          "url": "https://xalphyn.netlify.app/articles/three-channels/"
+        },
+        {
+          "label": "The creator on human creativity and AI",
+          "url": "https://xalphyn.netlify.app/articles/human-creativity/"
         }
       ],
       "photoSource": "Supplied for this site by XALPHYN"
