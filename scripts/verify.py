@@ -187,3 +187,28 @@ assert len(posts)==4 and all(post['url'] in year_page for post in posts)
 assert 'https://xalphyn.netlify.app/articles/plans-2027/' in year_page
 assert 'https://xalphyn.netlify.app/profile/' in pages['/community/xalphyn/'].links
 print('Checked 81 video destinations and the linked 2027 announcement pages.')
+
+# Release pages, the app and the public data must agree on the exact edition.
+export=json.loads((site/'wiki.json').read_text())
+assert {row['url'] for row in export['pages']}==sitemap
+assert len(export['recordings'])==len(queue)
+assert len({row['url'] for row in export['recordings']})==len(queue)
+assert export['label']['founder']['@id']=='https://xalphyn.netlify.app/profile/#artist'
+assert '/assets/people/xalphyn.webp' in pages['/community/xalphyn/'].links
+assert all('/assets/people/xalphyn.jpg' not in p.links for p in pages.values())
+assert all('scene-mode' in p.ids for p in pages.values())
+for rec in export['recordings']:
+    item=next(t for t in queue if t['id']==rec['id'])
+    route=item['detail']
+    assert urlsplit(rec['url']).path==route
+    for source in (item['page'],'/videos/','/wiki/'):
+        assert route in pages[source].links,(route,source)
+    assert set(rec['videos'].values())<=set(pages[route].links)
+    assert '/app/?track='+item['id'] in pages[route].links
+    assert item['page']+'#v-'+item['id'] in pages[route].links
+    record=json.loads(pages[route].schema)
+    assert record['byArtist']['@id']==export['label']['founder']['@id']
+    assert record['audio']['contentUrl'].endswith(item['file'])
+    assert record['video']['url']==rec['videos']['youtube']
+    assert rec['notes'] in (site/'llms-full.txt').read_text()
+print('Verified the video archive, recording pages, offline shell and artist links.')

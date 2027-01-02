@@ -31,7 +31,7 @@ def library(tracks):
   <div class="app-state"><span id="cache-state" role="status">Checking offline library…</span><button data-install>App help</button></div>
   <div class="side-links">
     <a href="/community/">{icon("users")}Community</a><a href="/wiki/">{icon("book")}SBW Wiki</a>
-    <a href="/artwork/">{icon("disc")}Posters</a><a href="/articles/">{icon("list")}Articles</a>
+    <a href="/videos/">{icon("youtube")}Videos</a><a href="/artwork/">{icon("disc")}Posters</a><a href="/articles/">{icon("list")}Articles</a>
   </div>
  </div>
  <section class="collection">

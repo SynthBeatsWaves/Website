@@ -77,6 +77,37 @@ window.sbwDrive = function(canvas, analyser, isPlaying) {
     ctx.restore();
   }
   const wave=new Uint8Array(512);
+  // A helix of spectrum bands projected along the camera's direction of travel.
+  let tunnel=false;
+  function tunnelScene(){
+    const cx=w/2,cy=h*.365;
+    const haze=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.72);
+    haze.addColorStop(0,'#080416');haze.addColorStop(.38,'#130839');
+    haze.addColorStop(.8,'#03061c');haze.addColorStop(1,'#020216');
+    ctx.fillStyle=haze;ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.translate(cx,cy);ctx.globalCompositeOperation='lighter';
+    for(let j=29;j>=0;j--){
+      const depth=1+j-shift%1, radius=unit*4.8/(depth+.75);
+      const phase=clock*.22+depth*.14;
+      const power=bins[2+j*2]/255;
+      const fade=Math.min(1,(30-depth)*.2)*.94;
+      ctx.lineWidth=Math.max(.65,4/Math.sqrt(depth));
+      ctx.strokeStyle='hsla('+(234+42*Math.sin(phase)+23*power)+' 100% 63% / '+fade*(.3+power*.43)+')';
+      ctx.beginPath();
+      for(let i=0;i<=144;i++){
+        const a=i*Math.PI/72,peak=bins[1+Math.abs(i-72)]/255;
+        const r=radius*(1+.043*Math.cos(6*a+phase)+.097*peak+.045*power);
+        const x=Math.cos(a)*r+Math.sin(phase)*r*.12;
+        const y=Math.sin(a)*r+Math.cos(phase*.6)*r*.1;
+        if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath();ctx.stroke();
+    }
+    ctx.restore();
+    const gradient=ctx.createLinearGradient(0,h*.48,0,h*.86);
+    gradient.addColorStop(0,'#03021700');gradient.addColorStop(1,'#030217f5');
+    ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);orbit();
+  }
   const rows=56, side=36;
   const mesh=Array.from({length:rows},()=>new Float32Array((side*2+1)*2));
   function paint() {
@@ -86,6 +117,7 @@ window.sbwDrive = function(canvas, analyser, isPlaying) {
     if(a && isPlaying() && !still) a.getByteFrequencyData(bins);else bins.fill(0);
     bass=bass*.8+((bins[1]+bins[2]+bins[3]+bins[4])/1020)*.2;
 
+    if(tunnel){tunnelScene();return}
     const drift=.18*Math.sin(clock*.42), cam=1.67+bass*.13;
     for(let i=0;i<rows;i++){
       const z=(i+2-shift%1)*.83 + Math.pow(Math.max(0,i-43),2)*.64;
@@ -149,6 +181,6 @@ window.sbwDrive = function(canvas, analyser, isPlaying) {
     if(!paused)frame=requestAnimationFrame(loop);
   }
   new ResizeObserver(()=>{if(!canvas.parentElement.hidden){dimensions();paint();}}).observe(canvas);
-  return {start,stop};
+  return {start,stop,setTunnel(on){tunnel=on;paint()}};
 };
 

@@ -52,7 +52,7 @@
   }
   function syncTrack() {
     $('#now-title').textContent = current.title;
-    $('#current').href = current.page+'#v-'+current.id;
+    $('#current').href = current.detail;
     $('.now-cover').src = current.cover;
     $('.visual-title h2').textContent = current.title;
     seek.max = current.length;
@@ -197,6 +197,17 @@
     const r=modal.getBoundingClientRect();
     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) modal.close();
   });
+  const sceneMode=$('#scene-mode');
+  function setScene(tunnel){
+    sceneMode.setAttribute('aria-pressed',String(tunnel));
+    sceneMode.textContent=tunnel?'Switch to highway':'Switch to tunnel';
+    fx?.setTunnel(tunnel);
+  }
+  sceneMode.onclick=()=>{
+    const tunnel=sceneMode.getAttribute('aria-pressed')!=='true';
+    setScene(tunnel);
+    try{localStorage.setItem('sbw:scene',tunnel?'tunnel':'highway')}catch{}
+  };
   function openVisual() {
     lastFocus=document.activeElement;
     glyph(cmd('visual'),'expand','Exit 3D visualizer');
@@ -207,6 +218,7 @@
     connectAnalysis();
     if (!fx) fx=window.sbwDrive($('canvas',visual),()=>analyser,playing);
     fx.start(pausedFx);
+    try{setScene(localStorage.getItem("sbw:scene")==="tunnel")}catch{}
     glyph(cmd('motion'),pausedFx?'play':'pause',pausedFx?'Animate scene':'Pause animation');
     cmd('exit').focus({preventScroll:true});
   }
@@ -247,6 +259,7 @@
   }
   document.addEventListener('click',e=>{
     const btn=e.target.closest('button');
+    if(btn?.closest('.scene-tools')&&btn.hasAttribute('data-open-scene')){openVisual();return;}
     if(btn && btn.id==='hamburger'){setNav(!$('#menu').classList.contains('open'));return;}
     if($('#menu').classList.contains('open')) setNav(false);
     if(btn?.dataset.cmd){handlers[btn.dataset.cmd]();return;}
@@ -353,6 +366,22 @@
     draw();
   }
   let frozen=false;
+  function setupFilms(){
+    const input=$('#find-film');
+    if(!input)return;
+    const tiles=all('.film-wall article');
+    $('#film-tools').hidden=false;
+    input.oninput=()=>{
+      const parts=input.value.toLowerCase().trim().split(/\s+/);
+      let found=0;
+      for(const item of tiles){
+        item.hidden=!parts.every(q=>item.dataset.filter.toLowerCase().includes(q));
+        if(!item.hidden)found++;
+      }
+      $('#film-count').textContent=found?found+' of '+tiles.length+' recordings':'No matches. Try a title or year.';
+    };
+    input.oninput();
+  }
   function setupWiki(){
     const input=$('#lookup');
     if(!input)return;
@@ -366,7 +395,7 @@
         if(!a.hidden)n++;
       }
       for(const g of groups)g.hidden=!g.querySelector(':scope > a:not([hidden])');
-      $('.directory').hidden=!$('.directory a:not([hidden])');
+      for(const grid of all('.directory'))grid.hidden=!$('a:not([hidden])',grid);
       $('#found').textContent=!input.value?'':n?n+' matching links':'No matches. Try a shorter search.';
     }
     input.value=new URLSearchParams(location.search).get('q')||history.state?.wikiQuery||'';
@@ -394,6 +423,13 @@
     if(!hero)return;
     const still=frozen||reduced.matches;
     hero.style.setProperty('--travel',still?0:clamp(scrollY/hero.offsetHeight,0,1));
+    const historyBlock=$('.history');
+    if(historyBlock){
+      const bounds=historyBlock.getBoundingClientRect();
+      historyBlock.style.setProperty('--elapsed',clamp((innerHeight*.54-bounds.top)/bounds.height,0,1));
+      const current=Math.max(0,all('.moment').filter(m=>m.getBoundingClientRect().top<innerHeight*.54).length-1);
+      all('.route-rail a').forEach((a,i)=>{if(i===current)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+    }
     all('.moment').forEach((m,i)=>{
       const r=m.getBoundingClientRect();
       const z=still?0:clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1);
@@ -480,6 +516,7 @@
   }
   window.addEventListener("hashchange",revealWords);
   function init(){
+    setupFilms();
     revealWords();
     initSearch();setupWiki();recordShelf();
     const pick=library.init();

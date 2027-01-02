@@ -49,7 +49,8 @@
         "heading": "Where the catalog lives",
         "paragraphs": [
           "All 27 recordings across 17 titles now have a video on YouTube, Instagram and Threads. The first YouTube upload supplies the original date. Instagram and Threads caught up later. Whenever a new video is ready, SBW will publish it on all three together. Follow X for news.",
-          "The historical catalog used AI music tools and was published as videos and visualizers rather than formally distributed as music releases. A profile or community link on a service does not establish that this archive was distributed through that service."
+          "The historical catalog used AI music tools and was published as videos and visualizers rather than formally distributed as music releases. A profile or community link on a service does not establish that this archive was distributed through that service.",
+          "The archive follows the work at three levels. A title such as Neon Dreams brings the editions together. Each recording has a page of its own with a sleeve, listening notes, a running time and links to the three video posts. The video archive puts those recordings in upload order. A listener can follow two releases eight days apart in July 2025 without mistaking their six social posts for six songs."
         ]
       },
       {
@@ -1356,13 +1357,14 @@
       "name": "XALPHYN",
       "initials": "X",
       "role": "Founder · Artist",
-      "photo": "/assets/people/xalphyn.jpg",
+      "photo": "/assets/people/xalphyn.webp",
       "dek": "Independent electronic artist and founder of SynthBeatsWaves.",
       "sections": [
         {
           "heading": "Artist and founder",
           "paragraphs": [
-            "XALPHYN is an independent artist and public digital identity working across synthwave, retrowave and other electronic styles. The music credit is XALPHYN; SynthBeatsWaves is the presenting label and community."
+            "XALPHYN is an independent artist and public digital identity working across synthwave, retrowave and other electronic styles. The music credit is XALPHYN; SynthBeatsWaves is the presenting label and community.",
+            "The name came out of a spare-time experiment. Its creator wanted to find out how far someone could follow a name through search results, public profiles and credits while its owner stayed anonymous. He reserved XALPHYN for an emerging synthwave artist. The label gave that name a place to appear beside a recording, and listeners a way to find the next one."
           ]
         },
         {
@@ -1396,7 +1398,8 @@
           "heading": "More about XALPHYN",
           "paragraphs": [
             "XALPHYN is the music credit and the name of a fictional character. XINO is an optional surname that the creator chose for profiles that asked for one. The anonymous person behind the name directs the project. The boy in the fiction has his own story, including the digital world he calls XVERSE.",
-            "The artist’s site keeps the personal profile, the fiction, the essays on Medium and the 2027 announcement together. Music videos, individual versions and production credits live here. Every video is now on YouTube, Instagram and Threads. Any new video will appear on all three together, even if the personal profiles stay quiet."
+            "The artist’s site keeps the personal profile, the fiction, the essays on Medium and the 2027 announcement together. Music videos, individual versions and production credits live here. Every video is now on YouTube, Instagram and Threads. Any new video will appear on all three together, even if the personal profiles stay quiet.",
+            "The same name belongs to a fictional boy in XVERSE, a world the creator outlined on December 31, 2026. The room, the computers and the events of that story belong to the character. The person answering listeners and preparing these releases was the anonymous creator."
           ]
         }
       ],
@@ -1484,6 +1487,14 @@
         {
           "label": "The creator on human creativity and AI",
           "url": "https://xalphyn.netlify.app/articles/human-creativity/"
+        },
+        {
+          "label": "XALPHYN encyclopedia",
+          "url": "https://xalphyn.netlify.app/articles/xalphyn/"
+        },
+        {
+          "label": "XVERSE · the fiction",
+          "url": "https://xalphyn.netlify.app/xverse/"
         }
       ],
       "photoSource": "Supplied for this site by XALPHYN"

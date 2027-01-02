@@ -100,7 +100,7 @@
       const cover=$('#big-cover');
       if(cover.getAttribute('src')!==t.cover)cover.src=t.cover;
       const title=$('#spot-title');
-      title.href=t.page+'#v-'+t.id;
+      title.href=t.detail;
       title.textContent=t.title;
       $('#spot-words').hidden=!t.lyrics;
       $('#source-label').textContent=playing()?(saved.has(t.id)?'Playing offline copy':'Now playing'):(saved.has(t.id)?'Saved offline':'Ready to play');
@@ -167,7 +167,7 @@
       $('#sheet-words').hidden=!t.lyrics;
       $('#sheet-title').textContent=t.title;
       $('#sheet-meta').textContent='XALPHYN · '+t.file.split('.').pop().toUpperCase()+' · '+mb(t.size);
-      $('#track-page').href=t.page+'#v-'+t.id;
+      $('#track-page').href=t.detail;
       const file=$('#file-link');
       file.href=t.file;
       file.download='XALPHYN - '+t.title+'.'+t.file.split('.').pop();
